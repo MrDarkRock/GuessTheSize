@@ -1609,7 +1609,7 @@ body.spy-app .bg i:nth-child(3) { background: #08d9d6; opacity: .25; }
   .gamebar { gap: 6px; }
   .gamebar .pill { padding: 7px 11px; font-size: 13px; }
   /* Die Spielmarke steht schon im Logo oben links */
-  .gamebar .spybrand, .gamebar .rxbrand, .gamebar .geobrand, .gamebar .hitbrand, .gamebar .drawbrand, .gamebar .wordbrand { display: none; }
+  .gamebar .spybrand, .gamebar .rxbrand, .gamebar .geobrand, .gamebar .hitbrand, .gamebar .drawbrand, .gamebar .wordbrand, .gamebar .mimicbrand { display: none; }
 }
 /* Geo-Karte im Vollbild auf dem Handy: deckend, nichts scheint durch */
 @media (max-width: 760px) {
@@ -1884,6 +1884,42 @@ body.word-app .bg i:nth-child(3) { background: #ffcc33; opacity: .18; }
 .hitq, .wordq { grid-template-columns: minmax(0, 1fr); }
 .wordcard, .wordsol { grid-template-columns: minmax(0, 1fr); }
 .wordform { justify-self: center; }
+
+/* ===== Price Clash ===== */
+body.price-app { --acc1: #2fd27a; --acc2: #ffd24a; --grad: linear-gradient(100deg, #2fd27a, #0fb5ae 50%, #ffd24a); }
+body.price-app .bg i:nth-child(1) { background: #0f9d58; }
+body.price-app .bg i:nth-child(2) { background: #0b3d2e; }
+body.price-app .bg i:nth-child(3) { background: #ffd24a; opacity: .18; }
+
+/* ===== Mimic Clash ===== */
+body.mimic-app { --acc1: #ff7a59; --acc2: #c77dff; --grad: linear-gradient(100deg, #ff7a59, #ff4fa3 50%, #c77dff); }
+body.mimic-app .bg i:nth-child(1) { background: #ff7a59; }
+body.mimic-app .bg i:nth-child(2) { background: #3c096c; }
+body.mimic-app .bg i:nth-child(3) { background: #c77dff; opacity: .2; }
+.mimicbrand { font-weight: 800; letter-spacing: .08em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mimicq { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.mimicstage { display: grid; justify-items: center; gap: 14px; padding: 24px 20px; text-align: center; grid-template-columns: minmax(0, 1fr); }
+.mcard { display: grid; gap: 8px; justify-items: center; width: min(100%, 620px); padding: 22px; border-radius: 22px; background: linear-gradient(160deg, color-mix(in srgb, var(--acc1) 26%, transparent), color-mix(in srgb, var(--acc2) 20%, transparent)); border: 1px solid color-mix(in srgb, var(--acc2) 50%, transparent); }
+.mcard small { color: var(--muted); font-weight: 700; }
+.mc-e { font-size: 56px; line-height: 1; }
+.mc-task { font-family: var(--head); font-size: clamp(19px, 3vw, 26px); line-height: 1.3; }
+.mc-ans { font-size: 14px; color: var(--muted); }
+.mc-ans b { color: var(--acc2); }
+.mhint { margin: 0; color: var(--muted); font-size: 14px; }
+.mbtns2 { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+.mwho { display: grid; gap: 4px; justify-items: center; }
+.mwho span { font-size: 52px; line-height: 1; filter: drop-shadow(0 0 18px var(--pc)); animation: bob 1.6s ease-in-out infinite; }
+.mwho b { font-family: var(--head); font-size: 24px; }
+.mwho small { color: var(--acc2); font-weight: 700; font-size: 15px; }
+@keyframes bob { 50% { transform: translateY(-6px) rotate(-4deg); } }
+.mclip audio { width: min(100%, 420px); }
+.mimicstage .mopts { width: min(100%, 760px); margin-top: 4px; }
+.mimicsol { display: grid; gap: 6px; justify-items: center; padding: 22px; text-align: center; }
+.mimicsol small { color: var(--muted); font-weight: 600; }
+.msolw { font-family: var(--head); font-size: clamp(30px, 5.5vw, 50px); line-height: 1.1; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; overflow-wrap: anywhere; }
+.btn.pmend { border-color: rgba(255, 110, 130, .5); color: #ff9aa8; }
+@media (max-width: 400px) { #endBtn { display: none; } }
+.mclip { display: grid; gap: 8px; justify-items: center; width: 100%; }
 </style>
 </head>
 <body>
@@ -1895,6 +1931,7 @@ body.word-app .bg i:nth-child(3) { background: #ffcc33; opacity: .18; }
     <button class="iconbtn" id="langBtn"></button>
     <button class="iconbtn" id="muteBtn" title="Ton an/aus">🔊</button>
     <button class="iconbtn" id="playersBtn" hidden title="Spieler">👥</button>
+    <button class="iconbtn" id="endBtn" hidden title="Spiel beenden">🏁</button>
     <button class="iconbtn" id="leaveBtn" hidden title="Raum verlassen">🚪</button>
   </div>
 </header>
@@ -2093,10 +2130,37 @@ window.I18N = (() => {
       wordHint: 'Tippe die Lösung ein. Jeder genommene Buchstabe und jeder Fehler kostet 100.', wordSolved: '✓ Richtig! Warte auf die anderen …',
       wordWrong: '„{w}“ ist falsch (−100)', wordWas: 'Gesucht war', wordTaken: '{n} Buchst.', wordClean: 'ohne Hilfe',
       wordCleanA: 'Wortprofi', wordCleanX: 'löste {n} Wörter ganz ohne Buchstaben.', wordOkA: 'Wörterbuch', wordOkX: 'löste {n} Wörter.', wordLetA: 'Buchstabensammler', wordLetX: 'nahm {n} Buchstaben.',
+      priceTagline: 'Was kostet das? Vom Döner bis zur Villa, vom Akkuschrauber bis zum Porsche: echte Preise aus Deutschland.<br><b>Wer am nächsten dran ist, räumt ab.</b>',
+      priceRules: [
+        '🏷️ Jede Runde zeigt einen echten Gegenstand: Supermarkt, Haushalt, Technik, Werkzeug, Autos, Häuser oder Luxus.',
+        '💶 Schätze den <b>Preis in Euro</b> mit dem Regler oder tippe die Zahl ein. Gewertet wird streng: 20 % daneben gibt noch rund 800 Punkte, doppelt so teuer nur noch etwa 250.',
+        '🎯 Bis 5 % daneben ist ein Volltreffer (+150). Joker und Bann funktionieren wie bei Size Clash.',
+        '📌 Alle Preise sind echte, recherchierte Preise aus Deutschland (UVP, Grundpreis oder Durchschnitt, steht in der Frage).',
+      ],
+      pcats: { all: 'Alles gemischt', p_alltag: 'Supermarkt & Alltag', p_haushalt: 'Haushalt & Möbel', p_technik: 'Technik & Geräte', p_werkzeug: 'Werkzeug & Material', p_fahrzeug: 'Autos & Fahrzeuge', p_wohnen: 'Haus & Wohnen', p_luxus: 'Luxus & Kurioses' },
+      mimicTagline: 'Einer spielt vor, alle raten: Filmszenen, Figuren nachmachen oder Lieder vorsingen. Live am Tisch oder per Sprachaufnahme.<br><b>Bühne frei, wer errät es zuerst?</b>',
+      mimicRules: [
+        '🎭 Reihum ist jeder einmal dran und bekommt eine <b>geheime Karte</b>: eine Filmszene, eine Figur zum Nachmachen oder ein Lied zum Vorsingen.',
+        '🎙️ Spielt ihr zusammen am Tisch, einfach vorspielen. Seid ihr verteilt (z. B. im Call), kann der Vorspieler eine <b>Sprachaufnahme</b> bis 15 s an alle schicken.',
+        '🔢 Die anderen wählen aus <b>4 Antworten</b>: ein Klick, ein Versuch. Je schneller richtig, desto mehr Punkte (bis 1000, Schnellster +100).',
+        '🌟 Der Vorspieler bekommt Punkte, wenn viele es erraten. Einmal pro Runde darf er die Karte tauschen, solange noch keiner geraten hat.',
+      ],
+      mimicKinds: { all: 'Alles gemischt', scene: 'Filmszenen', imit: 'Figuren nachmachen', sing: 'Lieder vorsingen' },
+      mimicWhatIs: { scene: 'Welcher Film oder welche Serie ist das?', imit: 'Wen macht er nach?', sing: 'Welches Lied ist das?' },
+      mimicPasses: 'Jeder ist dran', mimicTime: 'Zeit pro Runde', mimicWhat: 'Karten', mimicNCards: '{n} Karten',
+      mimicIntro: '{name} spielt vor', mimicYouAct: 'Du bist dran! Spiel das vor:', mimicAnswerIs: 'Die anderen müssen erraten:',
+      mimicActHint: 'Nicht den Titel sagen! Spiel es vor, mach die Stimme nach oder sing.', mimicSingTask: 'Sing oder summ das Lied (ohne den Titel zu verraten): {s}',
+      mimicRec: 'Aufnahme senden (max. {s} s)', mimicStop: 'Stopp und senden', mimicSkip: 'Andere Karte', mimicRecHint: 'Aufnahme nur nötig, wenn ihr nicht am selben Ort seid.',
+      mimicClipSent: '{n}× Aufnahme gesendet', mimicGuessed: '{n} von {m} haben geraten', mimicWaitCard: 'Deine Karte kommt …',
+      mimicActing: '{name} spielt vor', mimicLiveHint: 'Schau und hör genau hin. Ist der Vorspieler nicht bei dir, kommt gleich eine Sprachaufnahme.',
+      mimicPickHint: 'Ein Klick, ein Versuch: je schneller, desto mehr Punkte.', mimicClipNew: 'Neue Sprachaufnahme', mimicPlay: 'Sprachnachricht abspielen', mimicNoMic: 'Mikrofon nicht verfügbar oder nicht erlaubt.', mimicSent: 'Aufnahme gesendet',
+      mimicWas: '{name} hat vorgespielt:', mimicFans: '{n}× erraten', mimicActor: 'Vorspieler',
+      mimicStarA: 'Bühnenstar', mimicStarX: 'wurde {n}× erraten.', mimicFastX: 'erriet einen Auftritt nach {s} s.', mimicRightA: 'Durchschauer', mimicRightX: 'lag {n}× richtig.',
+      endGame: 'Spiel beenden', endGameQ: 'Das laufende Spiel beenden? Alle kommen zurück in die Lobby, der Raum und alle Spieler bleiben.', endGameYes: 'Beenden', cancel: 'Abbrechen', gameEnded: '🏁 Der Host hat das Spiel beendet.',
       hitTagline: 'Ein Song-Ausschnitt läuft: <b>Wer singt das?</b> Bonus, wenn du auch das Jahr triffst. Von Elvis bis heute, Welthits und türkische Hits.<br><b>Wer die Musikgeschichte im Ohr hat, gewinnt.</b>',
       hitRules: [
         '🎵 Ein <b>Song-Ausschnitt</b> läuft. Tippe auf den richtigen <b>Interpreten</b>: <b>ein Klick, ein Versuch</b>. Bis <b>1000 Punkte</b>, je schneller desto mehr (am Ende noch 500).',
-        '📅 Extra-Spiel: Schieb den Regler auf das <b>Erscheinungsjahr</b> und leg es fest. Genau getroffen <b>+300</b>, je weiter daneben desto weniger, ab 15 Jahren nichts.',
+        '📅 Extra-Spiel: Schieb den Regler auf das <b>Erscheinungsjahr</b> und leg es fest. Genau getroffen <b>+300</b>, je weiter daneben desto weniger, ab 25 Jahren nichts.',
         '👑 Wer den Interpreten am schnellsten richtig hat, gewinnt die Runde (+100). Ein nicht festgelegtes Jahr zählt trotzdem mit dem letzten Stand.',
       ],
       hitQ: 'Bonus: Aus welchem Jahr?', hitIntro: 'Wer singt?', hitArtistQ: 'Wer singt?', hitHint: 'Interpret antippen, für den Bonus das Jahr schätzen, dann einloggen.', hitArtistNote: 'Ein Klick zählt sofort, je schneller desto mehr Punkte.', hitArtistDone: '✓ Festgelegt. Jetzt noch das Jahr schätzen!', hitYearLock: 'Jahr festlegen',
@@ -2106,7 +2170,7 @@ window.I18N = (() => {
       drawTagline: 'Einer zeichnet, alle anderen raten, so schnell sie können. Reihum ist jeder mal dran.<br><b>Kritzeln, raten, lachen.</b>',
       drawRules: [
         '🎨 Reihum ist jeder einmal <b>Zeichner</b> und wählt eines von <b>drei Wörtern</b>.',
-        '✏️ Zeichne es. Buchstaben, Zahlen oder Wörter malen ist unfair! Mit der Zeit werden einzelne Buchstaben als Hinweis aufgedeckt.',
+        '✏️ Zeichne es. Buchstaben, Zahlen oder Wörter malen ist unfair! <b>Alle 5 Sekunden</b> wird ein Buchstabe als Hilfe aufgedeckt (einer bleibt immer verdeckt).',
         '⌨️ Alle anderen tippen ihre Tipps ins <b>Ratefeld</b>, auf Deutsch oder Türkisch. Kleine Tippfehler zählen.',
         '🏆 Je schneller du es errätst, desto mehr Punkte (bis 1000, der Erste +100). Der Zeichner punktet, wenn viele es erraten.',
       ],
@@ -2177,7 +2241,7 @@ window.I18N = (() => {
       youBanned: '{who} hat dich gebannt!', youBannedSub: 'Diese Runde setzt du aus. Rache ist süß …',
       streakT: 'Heißer Lauf', streakX: 'hatte {n} starke Runden in Folge.', victimT: 'Prügelknabe', victimX: 'wurde {n}× gebannt.',
       setBans: 'Bann (pro 5 Runden 1×)', setBonus: 'Bonusrunden & Serien', on: 'an', off: 'aus',
-      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret erkennen, Jahr schätzen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen' }, isNew: 'NEU',
+      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret erkennen, Jahr schätzen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen', price: 'Was kostet das? Echte Preise schätzen', mimic: 'Vorspielen, nachmachen, vorsingen: alle raten' }, isNew: 'NEU',
       geoTagline: 'Du landest irgendwo auf der Welt. Schau dich um, lauf die Straße entlang und tipp auf der Karte, wo du bist.<br><b>Wer am nächsten dran ist, gewinnt. 2 bis 10 Spieler.</b>',
       chooseGame: 'Spiel', geoRegion: 'Region',
       geoRegions: { world: 'Ganze Welt', eu: 'Europa', am: 'Amerika', as: 'Asien', afoc: 'Afrika & Ozeanien', detr: 'Deutschland & Türkei' },
@@ -2318,10 +2382,37 @@ window.I18N = (() => {
       wordHint: 'Cevabı yaz. Alınan her harf ve her yanlış cevap 100 puan götürür.', wordSolved: '✓ Doğru! Diğerleri bekleniyor …',
       wordWrong: '„{w}“ yanlış (−100)', wordWas: 'Aranan kelime', wordTaken: '{n} harf', wordClean: 'harf almadan',
       wordCleanA: 'Kelime ustası', wordCleanX: '{n} kelimeyi hiç harf almadan bildi.', wordOkA: 'Sözlük', wordOkX: '{n} kelime bildi.', wordLetA: 'Harf koleksiyoncusu', wordLetX: '{n} harf aldı.',
+      priceTagline: 'Bu kaç para? Dönerden villaya, matkaptan Porsche’ye: Almanya’dan gerçek fiyatlar.<br><b>En yakın tahmin eden kazanır.</b>',
+      priceRules: [
+        '🏷️ Her turda gerçek bir ürün çıkar: market, ev, teknoloji, alet, araba, ev-emlak ya da lüks.',
+        '💶 <b>Euro cinsinden fiyatı</b> sürgüyle tahmin et ya da sayıyı yaz. Puanlama sıkı: %20 sapma yaklaşık 800 puan, iki katı ise sadece 250 civarı.',
+        '🎯 %5’e kadar sapma tam isabet (+150). Joker ve ban Size Clash’teki gibi çalışır.',
+        '📌 Bütün fiyatlar Almanya’dan araştırılmış gerçek fiyatlar (tavsiye edilen satış fiyatı, baz fiyat ya da ortalama; soruda yazar).',
+      ],
+      pcats: { all: 'Hepsi karışık', p_alltag: 'Market & günlük', p_haushalt: 'Ev & mobilya', p_technik: 'Teknoloji & cihaz', p_werkzeug: 'Alet & malzeme', p_fahrzeug: 'Araba & taşıt', p_wohnen: 'Ev & emlak', p_luxus: 'Lüks & ilginç' },
+      mimicTagline: 'Biri canlandırır, herkes tahmin eder: film sahneleri, karakter taklidi ya da şarkı söyleme. Aynı masada canlı ya da sesli mesajla.<br><b>Sahne senin, ilk kim bilecek?</b>',
+      mimicRules: [
+        '🎭 Sırayla herkes bir kez sahneye çıkar ve <b>gizli bir kart</b> alır: bir film sahnesi, taklit edilecek bir karakter ya da söylenecek bir şarkı.',
+        '🎙️ Aynı masadaysanız canlı oynayın. Farklı yerlerdeyseniz (mesela görüşmede) canlandıran kişi herkese 15 saniyeye kadar <b>sesli mesaj</b> gönderebilir.',
+        '🔢 Diğerleri <b>4 cevaptan</b> birini seçer: tek tık, tek hak. Ne kadar hızlı doğru bilirsen o kadar puan (1000’e kadar, en hızlı +100).',
+        '🌟 Canlandıran, çok kişi bilirse puan alır. Kimse tahmin etmeden önce turda bir kez kartını değiştirebilir.',
+      ],
+      mimicKinds: { all: 'Hepsi karışık', scene: 'Film sahneleri', imit: 'Karakter taklidi', sing: 'Şarkı söyle' },
+      mimicWhatIs: { scene: 'Hangi film ya da dizi?', imit: 'Kimi taklit ediyor?', sing: 'Hangi şarkı?' },
+      mimicPasses: 'Herkes sahneye çıkar', mimicTime: 'Tur süresi', mimicWhat: 'Kartlar', mimicNCards: '{n} kart',
+      mimicIntro: 'Sahnede: {name}', mimicYouAct: 'Sıra sende! Bunu canlandır:', mimicAnswerIs: 'Diğerleri bunu bilmeli:',
+      mimicActHint: 'Adını söyleme! Canlandır, sesini taklit et ya da şarkıyı söyle.', mimicSingTask: 'Şarkıyı söyle ya da mırıldan (adını söylemeden): {s}',
+      mimicRec: 'Sesli mesaj gönder (en fazla {s} sn)', mimicStop: 'Durdur ve gönder', mimicSkip: 'Başka kart', mimicRecHint: 'Sesli mesaj sadece aynı yerde değilseniz gerekli.',
+      mimicClipSent: '{n} kez sesli mesaj gönderildi', mimicGuessed: '{m} kişiden {n} tahmin etti', mimicWaitCard: 'Kartın geliyor …',
+      mimicActing: 'Sahnede: {name}', mimicLiveHint: 'İyi bak ve dinle. Canlandıran yanında değilse birazdan sesli mesaj gelir.',
+      mimicPickHint: 'Tek tık, tek hak: ne kadar hızlı o kadar puan.', mimicClipNew: 'Yeni sesli mesaj', mimicPlay: 'Sesli mesajı dinle', mimicNoMic: 'Mikrofon yok ya da izin verilmedi.', mimicSent: 'Sesli mesaj gönderildi',
+      mimicWas: '{name} şunu canlandırdı:', mimicFans: '{n} kişi bildi', mimicActor: 'Canlandıran',
+      mimicStarA: 'Sahne yıldızı', mimicStarX: '{n} kez bilindi.', mimicFastX: 'bir performansı {s} sn’de bildi.', mimicRightA: 'Çözücü', mimicRightX: '{n} kez doğru bildi.',
+      endGame: 'Oyunu sonlandır', endGameQ: 'Devam eden oyun bitsin mi? Herkes lobiye döner, oda ve oyuncular kalır.', endGameYes: 'Sonlandır', cancel: 'Vazgeç', gameEnded: '🏁 Oda sahibi oyunu sonlandırdı.',
       hitTagline: 'Bir şarkıdan bir parça çalıyor: <b>Kim söylüyor?</b> Yılı da bilirsen bonus. Elvis’ten bugüne, dünya hitleri ve Türk hitleri.<br><b>Müzik tarihini kulağında taşıyan kazanır.</b>',
       hitRules: [
         '🎵 Bir <b>şarkı parçası</b> çalıyor. Doğru <b>şarkıcıya</b> dokun: <b>tek tık, tek hak</b>. <b>1000 puana</b> kadar, ne kadar hızlıysan o kadar çok (en sonda bile 500).',
-        '📅 Ek oyun: Sürgüyü <b>çıkış yılına</b> getir ve kilitle. Tam isabet <b>+300</b>, ne kadar uzaksan o kadar az, 15 yıldan sonrası sıfır.',
+        '📅 Ek oyun: Sürgüyü <b>çıkış yılına</b> getir ve kilitle. Tam isabet <b>+300</b>, ne kadar uzaksan o kadar az, 25 yıldan sonrası sıfır.',
         '👑 Şarkıcıyı en hızlı doğru bilen turu kazanır (+100). Kilitlenmeyen yıl da son ayarıyla sayılır.',
       ],
       hitQ: 'Bonus: Hangi yıldan?', hitIntro: 'Kim söylüyor?', hitArtistQ: 'Kim söylüyor?', hitHint: 'Şarkıcıya dokun, bonus için yılı tahmin et, sonra kilitle.', hitArtistNote: 'Tek tık hemen sayılır, ne kadar hızlıysan o kadar çok puan.', hitArtistDone: '✓ Kilitlendi. Şimdi yılı tahmin et!', hitYearLock: 'Yılı kilitle',
@@ -2331,7 +2422,7 @@ window.I18N = (() => {
       drawTagline: 'Biri çiziyor, diğerleri olabildiğince hızlı tahmin ediyor. Herkes sırayla çizer.<br><b>Karala, tahmin et, gül.</b>',
       drawRules: [
         '🎨 Sırayla herkes bir kez <b>çizer</b> ve <b>üç kelimeden</b> birini seçer.',
-        '✏️ Onu çiz. Harf, rakam ya da kelime yazmak haksızlık! Zamanla bazı harfler ipucu olarak açılır.',
+        '✏️ Onu çiz. Harf, rakam ya da kelime yazmak haksızlık! <b>Her 5 saniyede</b> bir harf yardım olarak açılır (biri hep kapalı kalır).',
         '⌨️ Diğerleri tahminlerini <b>tahmin kutusuna</b> yazar, Türkçe ya da Almanca. Küçük yazım hataları sayılır.',
         '🏆 Ne kadar hızlı bilirsen o kadar puan (1000’e kadar, ilk bilen +100). Çizen, çok kişi bilirse puan alır.',
       ],
@@ -2402,7 +2493,7 @@ window.I18N = (() => {
       youBanned: '{who} seni banladı!', youBannedSub: 'Bu turu pas geçiyorsun. İntikam tatlıdır …',
       streakT: 'Ateşli seri', streakX: 'üst üste {n} güçlü tur yaptı.', victimT: 'Günah keçisi', victimX: '{n} kez banlandı.',
       setBans: 'Ban (her 5 turda 1)', setBonus: 'Bonus turlar ve seriler', on: 'açık', off: 'kapalı',
-      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı bil, yılı tahmin et', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al' }, isNew: 'YENİ',
+      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı bil, yılı tahmin et', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al', price: 'Bu kaç para? Gerçek fiyatları tahmin et', mimic: 'Canlandır, taklit et, şarkı söyle: herkes tahmin etsin' }, isNew: 'YENİ',
       geoTagline: 'Dünyanın herhangi bir yerine düşüyorsun. Etrafına bak, sokakta yürü ve haritada nerede olduğunu işaretle.<br><b>En yakın tahmin kazanır. 2 ila 10 oyuncu.</b>',
       chooseGame: 'Oyun', geoRegion: 'Bölge',
       geoRegions: { world: 'Tüm dünya', eu: 'Avrupa', am: 'Amerika', as: 'Asya', afoc: 'Afrika ve Okyanusya', detr: 'Almanya ve Türkiye' },
@@ -5023,6 +5114,144 @@ NQ("internet", [
   ["🎮", 154020000, "", "Verkaufte Nintendo DS", "Wie viele Nintendo-DS-Konsolen wurden verkauft?", "Lange war der DS Nintendos meistverkaufte Konsole, bis die Switch ihn einholte.", "Zwei Bildschirme", "Satılan Nintendo DS sayısı", "Kaç adet Nintendo DS konsolu satıldı?", "Switch yetişene kadar uzun süre Nintendo’nun en çok satan konsoluydu.", "İki ekran"],
   ["👍", 3070000000, "", "Facebook-Nutzer", "Wie viele Menschen nutzten Facebook monatlich Ende 2023?", "Danach hörte Meta auf, die Zahl einzeln zu melden.", "Größtes soziales Netzwerk", "Facebook kullanıcıları", "2023 sonunda Facebook’u ayda kaç kişi kullanıyordu?", "Meta daha sonra bu sayıyı ayrı açıklamayı bıraktı.", "En büyük sosyal ağ"],
   ["📱", 4, "", "Speicher des ersten iPhones", "Wie viele Gigabyte Speicher hatte das erste iPhone von 2007 in der kleinsten Version?", "Die größere Version hatte 8 GB.", "Anfänge des Smartphones", "İlk iPhone’un hafızası", "2007’deki ilk iPhone’un en küçük modelinde kaç GB hafıza vardı?", "Büyük modelde 8 GB vardı.", "Akıllı telefonun başlangıcı"],
+]);
+
+</script>
+<script>
+// Price Clash: echte Preise aus Deutschland in € (recherchiert, Quelle je Frage im Repo-Verlauf/Recherche).
+// Zeile wie bei den Zahlenfragen: [Emoji, Wert, Einheit, Name DE, Frage DE, Fakt DE, Kontext DE, Name TR, Frage TR, Fakt TR, Kontext TR]
+NQ("p_alltag", [
+  ["🥙", 7.11, "€", "Döner", "Was kostete ein Döner mit Fleisch 2025 im Schnitt in Deutschland (YouGov-Kaufdaten)?", "2021 lag der Durchschnitt noch bei 4,85 € – ein Plus von fast 50 %.", "Imbiss-Klassiker 2025", "Döner", "2025'te Almanya'da etli bir döner ortalama kaç euroydu (YouGov alışveriş verileri)?", "2021'de ortalama hâlâ 4,85 €'ydu – neredeyse %50 artış.", "Büfe klasiği 2025"],
+  ["🚆", 63, "€", "Deutschlandticket", "Wie viel kostet das Deutschlandticket 2026 pro Monat?", "Gestartet ist es 2023 als „49-Euro-Ticket“.", "ÖPNV-Abo 2026", "Deutschlandticket", "Deutschlandticket 2026'da aylık kaç euro?", "2023'te „49 Euro bileti“ olarak başladı.", "Toplu taşıma aboneliği 2026"],
+  ["✉️", 0.95, "€", "Briefmarke Standardbrief", "Was kostet 2026 das Porto für einen Standardbrief der Deutschen Post?", "Ab 1. Januar 2027 steigt es auf 1,15 € – die stärkste Erhöhung aller Zeiten.", "Deutsche Post 2026", "Standart mektup pulu", "2026'da Deutsche Post ile standart bir mektup göndermek kaç euro?", "1 Ocak 2027'den itibaren 1,15 €'ya çıkıyor – tarihin en büyük zammı.", "Deutsche Post 2026"],
+  ["🎬", 10.05, "€", "Kinokarte", "Wie teuer war eine Kinokarte in Deutschland 2025 im Durchschnitt (FFA)?", "2024 waren es noch 9,64 €.", "Durchschnitt FFA 2025", "Sinema bileti", "2025'te Almanya'da bir sinema bileti ortalama kaç euroydu (FFA)?", "2024'te hâlâ 9,64 €'ydu.", "FFA ortalaması 2025"],
+  ["🍺", 15.8, "€", "Maß Bier auf der Wiesn", "Was kostete 2025 die teuerste Maß Bier auf dem Münchner Oktoberfest?", "Die günstigste Maß lag 2025 bei 14,50 €.", "Oktoberfest 2025, Höchstpreis", "Oktoberfest'te 1 litre bira", "2025 Münih Oktoberfest'inde en pahalı 1 litrelik bira (Maß) kaç euroydu?", "2025'te en ucuz Maß 14,50 €'ydu.", "Oktoberfest 2025, en yüksek fiyat"],
+  ["🪪", 46, "€", "Personalausweis", "Was kostet 2026 ein neuer Personalausweis für Personen ab 24 Jahren?", "Unter 24 zahlt man 27,60 € – dafür gilt er nur 6 statt 10 Jahre.", "Gebühr ab 24 Jahre, 2026", "Kimlik kartı (Personalausweis)", "2026'da 24 yaş üstü biri için yeni bir Alman kimlik kartı kaç euro?", "24 yaş altı 27,60 € öder – ama kart 10 değil sadece 6 yıl geçerli.", "24 yaş üstü harç, 2026"],
+  ["📺", 18.36, "€", "Rundfunkbeitrag", "Wie hoch ist der Rundfunkbeitrag 2026 pro Monat und Wohnung?", "Egal wie viele Menschen in der Wohnung leben – es sind 220,32 € im Jahr.", "„GEZ“ 2026", "Yayın katkı payı (GEZ)", "2026'da konut başına aylık yayın katkı payı (Rundfunkbeitrag) ne kadar?", "Evde kaç kişi yaşarsa yaşasın – yılda 220,32 €.", "„GEZ“ 2026"],
+  ["⛽", 1.69, "€", "1 Liter Super E10", "Was kostete ein Liter Super E10 in Deutschland 2025 im Jahresdurchschnitt (ADAC)?", "2024 waren es noch knapp 1,74 €.", "ADAC-Jahresschnitt 2025", "1 litre Super E10 benzin", "2025'te Almanya'da bir litre Super E10 benzin yıllık ortalama kaç euroydu (ADAC)?", "2024'te yaklaşık 1,74 €'ydu.", "ADAC yıllık ortalama 2025"],
+  ["🧈", 0.99, "€", "Butter 250 g", "Was kostet ein 250-g-Päckchen Deutsche Markenbutter bei Aldi und Lidl seit Ende November 2026?", "Im März 2026 kostete dieselbe Butter noch 1,19 €.", "Discounter, Dezember 2026", "Tereyağı 250 g", "Kasım 2026 sonundan beri Aldi ve Lidl'de 250 gramlık tereyağı kaç euro?", "Mart 2026'da aynı tereyağı hâlâ 1,19 €'ydu.", "Discounter, Aralık 2026"],
+  ["🥛", 0.95, "€", "1 Liter Vollmilch", "Was kostet 1 Liter Milsani Frische Vollmilch 3,5 % bei Aldi nach der Preissenkung im November 2025?", "Vor der Senkung kostete der Liter 1,09 €.", "Aldi-Eigenmarke", "1 litre tam yağlı süt", "Kasım 2025 indiriminden sonra Aldi'de 1 litre Milsani taze tam yağlı süt (%3,5) kaç euro?", "İndirimden önce litresi 1,09 €'ydu.", "Aldi kendi markası"],
+  ["🥚", 2.49, "€", "10 Eier", "Was kosten 10 Eier aus Bodenhaltung bei Aldi Nord seit Anfang 2026?", "Lange kosteten sie stabil 1,99 € – das Plus beträgt 25 %.", "Bodenhaltung, Aldi Nord 2026", "10 yumurta", "2026 başından beri Aldi Nord'da 10 adet kümes (Bodenhaltung) yumurtası kaç euro?", "Uzun süre sabit 1,99 €'ydu – artış %25.", "Kümes yumurtası, Aldi Nord 2026"],
+  ["🐻", 1.19, "€", "Haribo Goldbären 175 g", "Was kostet eine 175-g-Tüte Haribo Goldbären regulär bei Rossmann (2026)?", "2022 schrumpfte die Tüte von 200 g auf 175 g.", "Regulärer Preis 2026", "Haribo Goldbären 175 g", "Rossmann'da 175 gramlık bir paket Haribo Goldbären normalde kaç euro (2026)?", "2022'de paket 200 gramdan 175 grama küçüldü.", "Normal fiyat 2026"],
+  ["🍿", 15.99, "€", "Netflix Standard", "Was kostet das Netflix-Standard-Abo (ohne Werbung) in Deutschland 2026 pro Monat?", "Mit Werbung gibt es Netflix schon für 6,99 €.", "Streaming-Abo 2026", "Netflix Standart", "2026'da Almanya'da reklamsız Netflix Standart aboneliği aylık kaç euro?", "Reklamlı paket sadece 6,99 €.", "Dizi-film aboneliği 2026"],
+  ["💶", 13.9, "€", "Mindestlohn", "Wie hoch ist der gesetzliche Mindestlohn in Deutschland 2026 pro Stunde (brutto)?", "2027 steigt er auf 14,60 €.", "Pro Stunde, brutto 2026", "Asgari ücret", "2026'da Almanya'da yasal asgari ücret saat başı (brüt) ne kadar?", "2027'de 14,60 €'ya çıkıyor.", "Saatlik, brüt 2026"],
+  ["🍫", 3.79, "€", "Nutella 450 g", "Was kostet ein 450-g-Glas Nutella laut Preisvergleich ohne Angebot?", "Das sind rund 27 % mehr als 2022 – schuld sind u. a. schlechte Haselnussernten.", "Normalpreis Supermarkt", "Nutella 450 g", "Fiyat karşılaştırmasına göre 450 gramlık bir kavanoz Nutella indirimsiz kaç euro?", "2022'ye göre yaklaşık %27 daha pahalı – sebeplerden biri kötü fındık hasadı.", "Süpermarket normal fiyatı"],
+  ["💡", 0.37, "€", "1 kWh Strom", "Was kostet 1 Kilowattstunde Strom für Haushalte 2026 im Durchschnitt (BDEW)?", "Bei 3.500 kWh im Jahr macht das rund 1.295 € Stromkosten.", "Haushaltsstrom 2026", "1 kWh elektrik", "2026'da hane elektriğinin 1 kilovatsaati ortalama kaç euro (BDEW)?", "Yılda 3.500 kWh tüketen bir hane yaklaşık 1.295 € öder.", "Hane elektriği 2026"],
+  ["🍷", 4.6, "€", "Tasse Glühwein", "Was kostet 2026 eine Tasse Glühwein auf deutschen Weihnachtsmärkten im Durchschnitt (ohne Pfand)?", "Dazu kommen fast überall noch 3 € Tassenpfand.", "Weihnachtsmarkt 2026", "Bir bardak Glühwein", "2026'da Alman Noel pazarlarında bir bardak sıcak şarap (Glühwein) ortalama kaç euro (depozito hariç)?", "Üstüne neredeyse her yerde 3 € bardak depozitosu ekleniyor.", "Noel pazarı 2026"],
+  ["♻️", 0.25, "€", "Pfand Einwegflasche", "Wie viel Pfand bekommt man in Deutschland für eine Einwegflasche oder Getränkedose?", "Für eine Mehrweg-Bierflasche gibt es nur 8 Cent.", "Pfand Einweg", "Tek kullanımlık şişe depozitosu (Pfand)", "Almanya'da tek kullanımlık bir şişe veya içecek kutusu için ne kadar depozito (Pfand) alırsın?", "Depozitolu cam bira şişesi için sadece 8 sent alırsın.", "Tek kullanımlık depozito"],
+  ["🎫", 62.9, "€", "BahnCard 25", "Was kostet eine BahnCard 25 für die 2. Klasse regulär pro Jahr (2026)?", "Die BahnCard 100 für die 2. Klasse kostet 4.899 €.", "Deutsche Bahn 2026", "BahnCard 25", "2026'da 2. sınıf BahnCard 25 normalde yıllık kaç euro?", "2. sınıf BahnCard 100 ise 4.899 €.", "Deutsche Bahn 2026"],
+  ["🎧", 12.99, "€", "Spotify Premium", "Was kostet Spotify Premium Individual in Deutschland 2026 pro Monat?", "Bis August 2025 waren es noch 10,99 €.", "Musik-Abo 2026", "Spotify Premium", "2026'da Almanya'da Spotify Premium Individual aylık kaç euro?", "Ağustos 2025'e kadar 10,99 €'ydu.", "Müzik aboneliği 2026"],
+]);
+NQ("p_haushalt", [
+  ["📚", 49.99, "€", "IKEA BILLY Regal", "Was kostet das IKEA-Bücherregal BILLY (weiß, 80×28×202 cm) im IKEA-Onlineshop Deutschland?", "Jeder Regalboden darf mit bis zu 30 kg belastet werden.", "IKEA Deutschland 2026", "IKEA BILLY kitaplık", "IKEA Almanya online mağazasında BILLY kitaplık (beyaz, 80×28×202 cm) kaç euro?", "Her rafa 30 kg'a kadar yük konabilir.", "IKEA Almanya 2026"],
+  ["🪑", 9.99, "€", "IKEA LACK Beistelltisch", "Was kostet der IKEA-Beistelltisch LACK (weiß, 55×55 cm) in Deutschland?", "Die Tischplatte trägt laut IKEA bis zu 10 kg.", "IKEA Deutschland 2026", "IKEA LACK sehpa", "Almanya'da IKEA LACK yan sehpa (beyaz, 55×55 cm) kaç euro?", "IKEA'ya göre tabla 10 kg'a kadar taşıyor.", "IKEA Almanya 2026"],
+  ["🛋️", 79, "€", "IKEA POÄNG Sessel", "Was kostet der IKEA-Sessel POÄNG (Birkenfurnier/Knisa hellbeige) in Deutschland?", "IKEA gibt auf den Sessel 10 Jahre Garantie.", "IKEA Deutschland 2026", "IKEA POÄNG koltuk", "Almanya'da IKEA POÄNG koltuk (huş kaplama/Knisa açık bej) kaç euro?", "IKEA bu koltuğa 10 yıl garanti veriyor.", "IKEA Almanya 2026"],
+  ["🗄️", 159, "€", "IKEA MALM Kommode", "Was kostet die IKEA-Kommode MALM mit 6 Schubladen (weiß, 160×78 cm) in Deutschland?", "Die Variante in Eichenfurnier kostet nur 10 € mehr.", "IKEA Deutschland 2026", "IKEA MALM şifonyer", "Almanya'da 6 çekmeceli IKEA MALM şifonyer (beyaz, 160×78 cm) kaç euro?", "Meşe kaplama versiyonu sadece 10 € daha pahalı.", "IKEA Almanya 2026"],
+  ["🛋️", 229, "€", "IKEA KLIPPAN 2er-Sofa", "Was kostet das IKEA-Sofa KLIPPAN (2er, Bezug Vissle grau) in Deutschland?", "Mit anderen Bezügen kostet dasselbe Sofa bis zu 299 €.", "IKEA Deutschland 2026", "IKEA KLIPPAN ikili kanepe", "Almanya'da IKEA KLIPPAN ikili kanepe (Vissle gri kılıf) kaç euro?", "Başka kılıflarla aynı kanepe 299 €'ya kadar çıkıyor.", "IKEA Almanya 2026"],
+  ["🛏️", 199, "€", "IKEA MALM Bett", "Was kostet das IKEA-Bettgestell MALM hoch (weiß, 160×200 cm) in Deutschland?", "Lattenrost und Matratze sind nicht dabei.", "IKEA Deutschland 2026", "IKEA MALM karyola", "Almanya'da IKEA MALM yüksek karyola (beyaz, 160×200 cm) kaç euro?", "Baza (ızgara) ve yatak dahil değil.", "IKEA Almanya 2026"],
+  ["🦈", 27.99, "€", "IKEA BLÅHAJ Hai", "Was kostet der IKEA-Stoffhai BLÅHAJ (100 cm) in Deutschland regulär?", "Der Kult-Hai darf bei 40 °C in die Waschmaschine.", "IKEA Deutschland 2026", "IKEA BLÅHAJ köpekbalığı", "Almanya'da IKEA'nın peluş köpekbalığı BLÅHAJ (100 cm) normalde kaç euro?", "Kült köpekbalığı 40 °C'de makinede yıkanabiliyor.", "IKEA Almanya 2026"],
+  ["💡", 14.99, "€", "IKEA TERTIAL Arbeitsleuchte", "Was kostet die IKEA-Arbeitsleuchte TERTIAL (dunkelgrau) in Deutschland?", "Die Glühbirne ist nicht im Preis enthalten.", "IKEA Deutschland 2026", "IKEA TERTIAL çalışma lambası", "Almanya'da IKEA TERTIAL çalışma lambası (koyu gri) kaç euro?", "Ampul fiyata dahil değil.", "IKEA Almanya 2026"],
+  ["🍲", 1549, "€", "Thermomix TM7", "Was kostet der Thermomix TM7 von Vorwerk in Deutschland (Preis 2026)?", "Der Vorgänger TM6 kostete 1.499 € – für Anfang 2027 ist eine weitere Erhöhung angekündigt.", "Vorwerk-Preis 2026", "Thermomix TM7", "Vorwerk Thermomix TM7 Almanya'da kaç euro (2026 fiyatı)?", "Önceki model TM6 1.499 €'ydu – 2027 başı için yeni zam açıklandı.", "Vorwerk fiyatı 2026"],
+  ["🧹", 799, "€", "Dyson V15 Detect Absolute", "Wie hoch ist die UVP des Akkusaugers Dyson V15 Detect Absolute in Deutschland?", "Ein grüner Laser macht feinsten Staub auf dem Boden sichtbar.", "UVP Deutschland", "Dyson V15 Detect Absolute", "Dyson V15 Detect Absolute şarjlı süpürgenin Almanya'daki tavsiye edilen satış fiyatı ne?", "Yeşil bir lazer yerdeki en ince tozu görünür yapıyor.", "Almanya tavsiye fiyatı"],
+  ["🎂", 819, "€", "KitchenAid Artisan", "Wie hoch ist die UVP der Küchenmaschine KitchenAid Artisan 5KSM175PS (4,8 l)?", "Im Handel gibt es sie oft schon für rund 450–540 €.", "UVP Küchenmaschine", "KitchenAid Artisan", "KitchenAid Artisan 5KSM175PS mutfak robotunun (4,8 l) tavsiye edilen satış fiyatı ne?", "Mağazalarda çoğu zaman 450–540 € civarına bulunabiliyor.", "Mutfak robotu tavsiye fiyatı"],
+  ["🫕", 299, "€", "Le Creuset Bräter 24 cm", "Wie hoch ist die UVP des Le Creuset Signature Bräters, rund, 24 cm (Gusseisen)?", "Er fasst rund 4,2 Liter.", "UVP Gusseisen-Bräter", "Le Creuset döküm tencere 24 cm", "Le Creuset Signature yuvarlak döküm tencerenin (24 cm) tavsiye edilen satış fiyatı ne?", "Yaklaşık 4,2 litre alıyor.", "Döküm tencere tavsiye fiyatı"],
+  ["💨", 499, "€", "Dyson Supersonic Nural", "Was kostete der Föhn Dyson Supersonic Nural bei Dyson zum Marktstart in Deutschland?", "Die kleine Reiseversion Supersonic Travel kostet 299 €.", "Preis zum Marktstart", "Dyson Supersonic Nural", "Dyson Supersonic Nural saç kurutma makinesi Almanya'da piyasaya çıktığında Dyson'da kaç euroydu?", "Küçük seyahat modeli Supersonic Travel 299 €.", "Çıkış fiyatı"],
+  ["🪑", 440, "€", "Vitra Eames Plastic Side Chair", "Was kostet ein Vitra Eames Plastic Side Chair DSW (Standard, ohne Polster) im deutschen Fachhandel?", "Charles und Ray Eames entwarfen die Stuhlform schon 1950.", "Designklassiker", "Vitra Eames Plastic Side Chair", "Vitra Eames Plastic Side Chair DSW (standart, döşemesiz) Alman mağazalarında kaç euro?", "Charles ve Ray Eames bu sandalye formunu 1950'de tasarladı.", "Tasarım klasiği"],
+  ["🧽", 199, "€", "Vorwerk Kobold VM7", "Was kostet der Handstaubsauger Vorwerk Kobold VM7?", "Der große Akkusauger Kobold VK7 kostet im Set ein Vielfaches davon.", "Vorwerk-Preis", "Vorwerk Kobold VM7", "Vorwerk Kobold VM7 el süpürgesi kaç euro?", "Büyük şarjlı süpürge Kobold VK7 set halinde bunun katlarına mal oluyor.", "Vorwerk fiyatı"],
+  ["☕", 99.99, "€", "Nespresso Vertuo Pop", "Wie hoch ist die UVP der Kapselmaschine Nespresso Vertuo Pop in Deutschland?", "Die Maschine liest einen Barcode auf jeder Kapsel und passt die Zubereitung an.", "UVP Kapselmaschine", "Nespresso Vertuo Pop", "Nespresso Vertuo Pop kapsül makinesinin Almanya'daki tavsiye edilen satış fiyatı ne?", "Makine her kapsüldeki barkodu okuyup demlemeyi ona göre ayarlıyor.", "Kapsül makinesi tavsiye fiyatı"],
+  ["🚰", 26.99, "€", "Brita Marella Wasserfilter", "Wie hoch ist die UVP der Brita-Filterkanne Marella (2,4 l, mit 1 MAXTRA PRO Kartusche)?", "Die Kanne fasst insgesamt 2,4 Liter.", "UVP Filterkanne", "Brita Marella su filtresi", "Brita Marella filtreli sürahinin (2,4 l, 1 MAXTRA PRO kartuşlu) tavsiye edilen satış fiyatı ne?", "Sürahi toplam 2,4 litre alıyor.", "Filtreli sürahi tavsiye fiyatı"],
+  ["🧊", 1499, "€", "Smeg Retro-Kühlschrank FAB28", "Wie hoch ist die UVP des Smeg-Retro-Kühlschranks FAB28 im 50's Style (creme)?", "Er hat 270 Liter Fassungsvermögen.", "UVP Retro-Kühlschrank", "Smeg retro buzdolabı FAB28", "Smeg'in 50'ler tarzı retro buzdolabı FAB28'in (krem) tavsiye edilen satış fiyatı ne?", "270 litre hacmi var.", "Retro buzdolabı tavsiye fiyatı"],
+  ["🔊", 1099, "€", "Sonos Arc Ultra", "Was kostet die Soundbar Sonos Arc Ultra im deutschen Sonos-Shop?", "Zum Marktstart lag die UVP noch bei 999 €.", "Sonos-Shop Deutschland", "Sonos Arc Ultra", "Sonos Arc Ultra soundbar Alman Sonos mağazasında kaç euro?", "Piyasaya çıktığında tavsiye fiyatı 999 €'ydu.", "Sonos Almanya mağazası"],
+  ["🤖", 1799, "€", "Roborock Saros Z70", "Wie hoch war die UVP des Saugroboters Roborock Saros Z70 mit Greifarm zum Marktstart in Deutschland?", "Er ist der erste Saugroboter mit einem Greifarm, der z. B. Socken wegräumt.", "UVP Marktstart 2025", "Roborock Saros Z70", "Kollu robot süpürge Roborock Saros Z70'in Almanya'daki çıkış tavsiye fiyatı neydi?", "Örneğin çorapları toplayabilen kollu ilk robot süpürge.", "2025 çıkış tavsiye fiyatı"],
+]);
+NQ("p_technik", [
+  ["📱", 1299, "€", "iPhone 17 Pro (256 GB)", "Was kostete das iPhone 17 Pro mit 256 GB zum Marktstart im September 2025 in Deutschland (UVP)?", "Das größte Modell, das iPhone 17 Pro Max mit 2 TB, knackte als erstes iPhone die 2.000-€-Marke.", "Apple, Marktstart 2025", "iPhone 17 Pro (256 GB)", "iPhone 17 Pro 256 GB, Eylül 2025'te Almanya'da piyasaya çıktığında kaç euroydu (tavsiye edilen fiyat)?", "En büyük model iPhone 17 Pro Max 2 TB, 2.000 € sınırını aşan ilk iPhone oldu.", "Apple, 2025 çıkışı"],
+  ["📱", 949, "€", "iPhone 17 (256 GB)", "Was kostete das Basis-iPhone 17 zum Marktstart im September 2025 in Deutschland (UVP)?", "Das iPhone 17 startete direkt mit 256 GB Speicher – doppelt so viel wie das Basismodell des iPhone 16.", "Apple, Marktstart 2025", "iPhone 17 (256 GB)", "Standart iPhone 17, Eylül 2025'te Almanya'da piyasaya çıktığında kaç euroydu?", "iPhone 17 doğrudan 256 GB hafızayla başladı – iPhone 16'nın temel modelinin iki katı.", "Apple, 2025 çıkışı"],
+  ["📱", 1449, "€", "Samsung Galaxy S25 Ultra (256 GB)", "Wie hoch war die UVP des Samsung Galaxy S25 Ultra (256 GB) zum Marktstart im Februar 2025 in Deutschland?", "Die 1-TB-Version kostete sogar 1.809 € – mehr als viele Gebrauchtwagen.", "Samsung, Marktstart 2025", "Samsung Galaxy S25 Ultra (256 GB)", "Samsung Galaxy S25 Ultra 256 GB, Şubat 2025'te Almanya'da çıktığında tavsiye edilen fiyatı neydi?", "1 TB'lık versiyonu 1.809 € idi – birçok ikinci el arabadan pahalı.", "Samsung, 2025 çıkışı"],
+  ["🎮", 799.99, "€", "PlayStation 5 Pro", "Was kostete die PlayStation 5 Pro zum Marktstart im November 2024 in Deutschland (UVP)?", "Die PS5 Pro wird ohne Laufwerk geliefert – das Disc-Laufwerk kostet extra.", "Sony, Marktstart 2024", "PlayStation 5 Pro", "PlayStation 5 Pro, Kasım 2024'te Almanya'da çıktığında kaç euroydu?", "PS5 Pro disk sürücüsüz geliyor – disk sürücüsü ayrıca satılıyor.", "Sony, 2024 çıkışı"],
+  ["🕹️", 469.99, "€", "Nintendo Switch 2", "Was kostete die Nintendo Switch 2 (ohne Spiel) zum Marktstart am 5. Juni 2025 in Deutschland (UVP)?", "Das Bundle mit Mario Kart World kostete nur 40 € mehr: 509,99 €.", "Nintendo, Marktstart 2025", "Nintendo Switch 2", "Nintendo Switch 2 (oyunsuz), 5 Haziran 2025'te Almanya'da çıktığında kaç euroydu?", "Mario Kart World paketi sadece 40 € fazlaydı: 509,99 €.", "Nintendo, 2025 çıkışı"],
+  ["🥽", 3999, "€", "Apple Vision Pro (256 GB)", "Was kostete die Apple Vision Pro (256 GB) beim Deutschlandstart am 12. Juli 2024?", "Brillenträger mussten zusätzlich ZEISS-Linsen ab 115 € kaufen.", "Apple, Deutschlandstart 2024", "Apple Vision Pro (256 GB)", "Apple Vision Pro (256 GB), 12 Temmuz 2024'te Almanya'da satışa çıktığında kaç euroydu?", "Gözlük kullananlar ayrıca 115 €'dan başlayan ZEISS lensler almak zorundaydı.", "Apple, Almanya çıkışı 2024"],
+  ["💻", 1199, "€", "MacBook Air 13\" mit M4", "Was kostete das MacBook Air 13 Zoll mit M4-Chip (16 GB / 256 GB) zum Marktstart im März 2025 in Deutschland?", "Es war 100 € günstiger als sein Vorgänger – bei Apple eine Seltenheit.", "Apple, Marktstart 2025", "MacBook Air 13\" (M4)", "M4 çipli 13 inç MacBook Air (16 GB / 256 GB), Mart 2025'te Almanya'da kaç euroya çıktı?", "Bir önceki modelden 100 € daha ucuzdu – Apple'da nadir görülen bir şey.", "Apple, 2025 çıkışı"],
+  ["🎧", 249, "€", "AirPods Pro 3", "Wie hoch ist der Apple-Preis der AirPods Pro 3 (Marktstart September 2025) in Deutschland?", "Die AirPods Pro 3 können beim Sport sogar den Puls messen.", "Apple, Marktstart 2025", "AirPods Pro 3", "AirPods Pro 3'ün (Eylül 2025) Almanya'daki Apple fiyatı kaç euro?", "AirPods Pro 3 spor yaparken nabzınızı bile ölçebiliyor.", "Apple, 2025 çıkışı"],
+  ["📍", 35, "€", "Apple AirTag (2. Generation)", "Was kostet ein einzelner Apple AirTag der 2. Generation (Januar 2026) in Deutschland?", "Im Viererpack kostet ein AirTag nur noch knapp 30 € (119 € für 4).", "Apple, 2026", "Apple AirTag (2. nesil)", "2. nesil tek bir Apple AirTag (Ocak 2026) Almanya'da kaç euro?", "Dörtlü pakette tanesi 30 €'nun altına düşüyor (4'ü 119 €).", "Apple, 2026"],
+  ["✏️", 149, "€", "Apple Pencil Pro", "Was kostet der Apple Pencil Pro im deutschen Apple Store?", "Ein Stift für den Preis eines ganzen Einsteiger-Tablets.", "Apple Store Deutschland", "Apple Pencil Pro", "Apple Pencil Pro, Almanya Apple Store'da kaç euro?", "Giriş seviyesi bir tabletin fiyatına bir kalem.", "Apple Store Almanya"],
+  ["⌚", 899, "€", "Apple Watch Ultra 3", "Was kostete die Apple Watch Ultra 3 zum Marktstart im September 2025 in Deutschland (UVP)?", "Die Ultra 3 kann vor Bluthochdruck warnen.", "Apple, Marktstart 2025", "Apple Watch Ultra 3", "Apple Watch Ultra 3, Eylül 2025'te Almanya'da kaç euroya çıktı?", "Ultra 3 yüksek tansiyon konusunda uyarı verebiliyor.", "Apple, 2025 çıkışı"],
+  ["🧽", 25, "€", "Apple Poliertuch", "Was kostete Apples Poliertuch (ja, ein Putztuch!) zum Marktstart im Oktober 2021 in Deutschland?", "Im August 2026 senkte Apple den Preis auf 10 €.", "Apple-Zubehör 2021", "Apple temizlik bezi", "Apple'ın temizlik bezi (evet, bir bez!) Ekim 2021'de Almanya'da kaç euroydu?", "Apple Ağustos 2026'da fiyatı 10 €'ya indirdi.", "Apple aksesuarı 2021"],
+  ["🚁", 799, "€", "DJI Mini 4 Pro (mit RC-N2)", "Was kostete die Drohne DJI Mini 4 Pro mit Standard-Fernsteuerung RC-N2 zum Marktstart 2023 in Deutschland?", "Sie wiegt unter 249 g – damit gilt sie in der EU als Kleinstdrohne.", "DJI, Marktstart 2023", "DJI Mini 4 Pro (RC-N2 ile)", "DJI Mini 4 Pro drone (standart RC-N2 kumandayla), 2023'te Almanya'da kaç euroya çıktı?", "249 gramın altında – AB'de en hafif drone sınıfında sayılıyor.", "DJI, 2023 çıkışı"],
+  ["🎮", 569, "€", "Steam Deck OLED (512 GB)", "Was kostete das Steam Deck OLED mit 512 GB zum Marktstart im November 2023 in Europa?", "Wegen der Speicherkrise stieg der Preis im Mai 2026 auf 779 €.", "Valve, Marktstart 2023", "Steam Deck OLED (512 GB)", "512 GB Steam Deck OLED, Kasım 2023'te Avrupa'da çıktığında kaç euroydu?", "Bellek krizi yüzünden fiyatı Mayıs 2026'da 779 €'ya çıktı.", "Valve, 2023 çıkışı"],
+  ["📺", 3299, "€", "LG OLED evo C4, 65 Zoll", "Wie hoch war die UVP des LG OLED evo C4 mit 65 Zoll zum Marktstart im April 2024 in Deutschland?", "Schon einen Monat später gab es ihn im Handel mit Rabatt für unter 1.800 €.", "LG, Marktstart 2024", "LG OLED evo C4, 65 inç", "65 inç LG OLED evo C4, Nisan 2024'te Almanya'da çıktığında tavsiye edilen fiyatı neydi?", "Sadece bir ay sonra indirimle 1.800 €'nun altına düştü.", "LG, 2024 çıkışı"],
+  ["⌚", 649.99, "€", "Garmin Forerunner 965", "Was kostete die Laufuhr Garmin Forerunner 965 zum Marktstart im März 2023 in Deutschland (UVP)?", "Sie war 100 € teurer als ihr Vorgänger Forerunner 955.", "Garmin, Marktstart 2023", "Garmin Forerunner 965", "Garmin Forerunner 965 koşu saati, Mart 2023'te Almanya'da kaç euroya çıktı?", "Bir önceki model Forerunner 955'ten 100 € pahalıydı.", "Garmin, 2023 çıkışı"],
+  ["📖", 169.99, "€", "Kindle Paperwhite (12. Gen., 2024)", "Wie hoch ist die UVP des Kindle Paperwhite der 12. Generation (Oktober 2024) in Deutschland?", "Laut Amazon hält der Akku bis zu 12 Wochen.", "Amazon, Marktstart 2024", "Kindle Paperwhite (12. nesil, 2024)", "12. nesil Kindle Paperwhite'ın (Ekim 2024) Almanya'daki tavsiye edilen fiyatı kaç euro?", "Amazon'a göre pili 12 haftaya kadar dayanıyor.", "Amazon, 2024 çıkışı"],
+  ["🔊", 59.99, "€", "Amazon Echo Dot (5. Gen.)", "Was kostete der Amazon Echo Dot der 5. Generation zum Marktstart im Oktober 2022 in Deutschland?", "Bei Angeboten gab es ihn später schon für rund 35 €.", "Amazon, Marktstart 2022", "Amazon Echo Dot (5. nesil)", "5. nesil Amazon Echo Dot, Ekim 2022'de Almanya'da kaç euroya çıktı?", "Kampanyalarda sonradan 35 € civarına düştü.", "Amazon, 2022 çıkışı"],
+  ["🎮", 799.99, "€", "Xbox Series X (mit Laufwerk)", "Was kostet die Xbox Series X mit Laufwerk laut Microsoft-UVP seit dem 1. August 2026 in Deutschland?", "Zum Marktstart 2020 kostete sie noch 300 € weniger.", "Microsoft, UVP 2026", "Xbox Series X (diskli)", "Diskli Xbox Series X'in 1 Ağustos 2026'dan beri Almanya'daki Microsoft fiyatı kaç euro?", "2020'deki çıkışında 300 € daha ucuzdu.", "Microsoft, 2026 fiyatı"],
+  ["🎧", 449, "€", "Sony WH-1000XM6", "Wie hoch ist die UVP der Noise-Cancelling-Kopfhörer Sony WH-1000XM6 in Deutschland?", "Der Vorgänger WH-1000XM5 kostete zum Start 30 € weniger.", "Sony, Marktstart 2025", "Sony WH-1000XM6", "Sony WH-1000XM6 gürültü engelleyici kulaklığın Almanya'daki tavsiye edilen fiyatı kaç euro?", "Önceki model WH-1000XM5 çıkışta 30 € daha ucuzdu.", "Sony, 2025 çıkışı"],
+]);
+NQ("p_werkzeug", [
+  ["🛢️", 7.75, "€", "WD-40 Classic, 400 ml", "Was kostet eine Dose WD-40 Classic (400 ml) bei Hornbach Deutschland?", "„WD-40“ steht für „Water Displacement, 40. Versuch“ – die Formel klappte 1953 erst beim 40. Anlauf.", "Preis bei Hornbach", "WD-40 Classic, 400 ml", "Bir kutu WD-40 Classic (400 ml) Hornbach Almanya'da kaç euro?", "„WD-40“ = „Water Displacement, 40. deneme“ – formül 1953'te ancak 40. denemede tuttu.", "Hornbach fiyatı"],
+  ["🧱", 5.29, "€", "Zement chromatarm, 25-kg-Sack", "Was kostet ein 25-kg-Sack Zement (chromatarm) bei OBI Deutschland?", "Das sind nur rund 21 Cent pro Kilo – billiger als Kartoffeln.", "Preis bei OBI", "Çimento (kromatsız), 25 kg torba", "25 kg'lık bir torba çimento (düşük kromatlı) OBI Almanya'da kaç euro?", "Kilosu sadece 21 sent civarı – patatesten ucuz.", "OBI fiyatı"],
+  ["🔩", 14.19, "€", "Fischer Dübel SX Plus 6×30, Dose mit 200 Stück", "Was kostet eine Dose mit 200 Fischer-Dübeln SX Plus 6×30 bei OBI Deutschland?", "Artur Fischer erfand den grauen Spreizdübel 1958 – er meldete über 1.100 Patente an.", "Preis bei OBI", "Fischer dübel SX Plus 6×30, 200'lük kutu", "200 adet Fischer SX Plus 6×30 dübel içeren kutu OBI Almanya'da kaç euro?", "Artur Fischer gri dübeli 1958'de icat etti – 1.100'den fazla patenti vardı.", "OBI fiyatı"],
+  ["🧱", 13.15, "€", "Rigips Bauplatte 2000×1250×12,5 mm", "Was kostet eine Rigips-Gipskartonplatte (2000 × 1250 × 12,5 mm) bei BAUHAUS Deutschland?", "Das sind nur etwa 5,26 € pro Quadratmeter Wand.", "Preis bei BAUHAUS", "Rigips alçıpan 2000×1250×12,5 mm", "Bir Rigips alçıpan levha (2000 × 1250 × 12,5 mm) BAUHAUS Almanya'da kaç euro?", "Metrekaresi sadece yaklaşık 5,26 €.", "BAUHAUS fiyatı"],
+  ["⬜", 7.15, "€", "Ytong Planblock 599×199×240 mm", "Was kostet ein einzelner Ytong-Porenbetonstein (Planblock 599 × 199 × 240 mm) bei OBI Deutschland?", "Trotz seiner Größe wiegt der Stein nur etwa 15 kg – er besteht zum Großteil aus Luftporen.", "Preis bei OBI", "Ytong gazbeton blok 599×199×240 mm", "Tek bir Ytong gazbeton blok (599 × 199 × 240 mm) OBI Almanya'da kaç euro?", "Büyüklüğüne rağmen sadece 15 kg civarı – çoğu hava gözeneği.", "OBI fiyatı"],
+  ["🪵", 6.99, "€", "Laminat „Millenium Oak“ 6 mm, 1 m²", "Was kostet 1 m² Laminat „Millenium Oak“ (eichefarben, 6 mm) bei toom Deutschland?", "Laminat besteht meist aus Holzfaserplatte mit einem Foto von Holz obendrauf.", "Preis bei toom", "Laminat „Millenium Oak“ 6 mm, 1 m²", "1 m² „Millenium Oak“ laminat parke (meşe görünümlü, 6 mm) toom Almanya'da kaç euro?", "Laminat çoğunlukla üstüne ahşap fotoğrafı basılmış lif levhadır.", "toom fiyatı"],
+  ["🎨", 39.95, "€", "Alpina Wand- und Deckenfarbe weiß, 10 l", "Was kostet ein 10-Liter-Eimer Alpina Wand- und Deckenfarbe weiß bei Hornbach Deutschland?", "Die Premium-Variante „Alpinaweiß“ kostet bei Hornbach rund 15 € mehr.", "Preis bei Hornbach", "Alpina duvar ve tavan boyası beyaz, 10 l", "10 litrelik Alpina beyaz duvar ve tavan boyası Hornbach Almanya'da kaç euro?", "Premium „Alpinaweiß“ Hornbach'ta yaklaşık 15 € daha pahalı.", "Hornbach fiyatı"],
+  ["🩹", 10.45, "€", "tesa extra Power Gewebeband, 50 m × 50 mm", "Was kostet eine Rolle tesa extra Power Universal Gewebeband (silber, 50 m × 50 mm) bei Hornbach?", "Das sind nur rund 21 Cent pro Meter Panzertape.", "Preis bei Hornbach", "tesa extra Power bant, 50 m × 50 mm", "Bir rulo tesa extra Power Universal bez bant (gümüş, 50 m × 50 mm) Hornbach'ta kaç euro?", "Metresi sadece 21 sent civarı.", "Hornbach fiyatı"],
+  ["🪜", 134.99, "€", "Hailo L100 TopLine Stehleiter, 6 Stufen", "Was kostet die Alu-Sicherheits-Stehleiter Hailo L100 TopLine mit 6 Stufen bei OBI Deutschland?", "Ihre XXL-Stufen sind 13 cm tief – fast so bequem wie eine Treppe.", "Preis bei OBI", "Hailo L100 TopLine merdiven, 6 basamak", "6 basamaklı Hailo L100 TopLine alüminyum güvenlik merdiveni OBI Almanya'da kaç euro?", "XXL basamakları 13 cm derinliğinde – neredeyse merdiven gibi rahat.", "OBI fiyatı"],
+  ["🪛", 49.99, "€", "Bosch IXO 7 Akkuschrauber", "Wie hoch ist die UVP des Mini-Akkuschraubers Bosch IXO (7. Generation) in Deutschland?", "Der IXO ist einer der meistverkauften Akkuschrauber überhaupt – im Angebot gibt es ihn oft für rund 35 €.", "Bosch, UVP", "Bosch IXO 7 şarjlı tornavida", "Mini şarjlı tornavida Bosch IXO (7. nesil) Almanya'da tavsiye edilen fiyatı kaç euro?", "IXO en çok satan şarjlı tornavidalardan biri – kampanyada genelde 35 € civarı.", "Bosch, tavsiye fiyatı"],
+  ["🔋", 24.99, "€", "Parkside 20V Akku-Bohrschrauber PABS 20-Li G8 (Set)", "Was kostete bei Lidl im September 2025 das Jubiläums-Set Parkside Akku-Bohrschrauber PABS 20-Li G8 inklusive Akku und Ladegerät?", "Ohne Akku und Ladegerät gab es den Schrauber zuvor schon für 19,99 €.", "Lidl-Prospekt 2025", "Parkside 20V şarjlı matkap PABS 20-Li G8 (set)", "Eylül 2025'te Lidl'de pil ve şarj aletiyle birlikte Parkside PABS 20-Li G8 jübile seti kaç euroydu?", "Pilsiz ve şarj aletsiz hali daha önce 19,99 €'ya satılmıştı.", "Lidl broşürü 2025"],
+  ["🛠️", 99.95, "€", "Makita DHP485Z (ohne Akku)", "Was kostet der Makita 18V Akku-Schlagbohrschrauber DHP485Z (ohne Akku und Ladegerät) bei Hornbach?", "Die UVP liegt bei 144 € – und Akkus kosten extra.", "Preis bei Hornbach", "Makita DHP485Z (pilsiz)", "Makita 18V darbeli matkap DHP485Z (pil ve şarj aleti hariç) Hornbach'ta kaç euro?", "Tavsiye fiyatı 144 € – piller ayrıca satılıyor.", "Hornbach fiyatı"],
+  ["🔨", 279, "€", "Bosch Professional Bohrhammer GBH 2-28 F", "Was kostet der Bohrhammer Bosch Professional GBH 2-28 F (880 W) bei BAUHAUS Deutschland?", "Mit 3,2 Joule Schlagenergie bohrt er mühelos durch Beton.", "Preis bei BAUHAUS", "Bosch Professional kırıcı-delici GBH 2-28 F", "Bosch Professional GBH 2-28 F kırıcı-delici (880 W) BAUHAUS Almanya'da kaç euro?", "3,2 joule darbe gücüyle betonu rahatça deler.", "BAUHAUS fiyatı"],
+  ["💦", 299.95, "€", "Kärcher K 5 Power Control Flex Home", "Was kostet der Hochdruckreiniger Kärcher K 5 Power Control Flex Home bei BAUHAUS Deutschland?", "Er schafft bis zu 145 bar – rund 60-mal so viel Druck wie ein Autoreifen.", "Preis bei BAUHAUS", "Kärcher K 5 Power Control Flex Home", "Kärcher K 5 Power Control Flex Home basınçlı yıkama makinesi BAUHAUS Almanya'da kaç euro?", "145 bar'a kadar basınç – bir araba lastiğinin yaklaşık 60 katı.", "BAUHAUS fiyatı"],
+  ["🪚", 199, "€", "STIHL MS 162 Benzin-Kettensäge", "Was kostet die Einsteiger-Benzinkettensäge STIHL MS 162 (30 cm Schwert) im STIHL-Shop Deutschland?", "Sie wiegt nur 4,5 kg und ist STIHLs Einstiegsmodell für Brennholz.", "STIHL, UVP", "STIHL MS 162 benzinli testere", "Giriş seviyesi benzinli zincirli testere STIHL MS 162 (30 cm pala) STIHL Almanya mağazasında kaç euro?", "Sadece 4,5 kg – STIHL'in odun kesmek için giriş modeli.", "STIHL, tavsiye fiyatı"],
+  ["🪓", 2069, "€", "STIHL MS 500i (50 cm)", "Wie hoch ist die UVP der Profi-Kettensäge STIHL MS 500i mit 50-cm-Schwert laut Hornbach?", "Sie war die erste Kettensäge der Welt mit elektronisch gesteuerter Benzineinspritzung.", "STIHL, UVP", "STIHL MS 500i (50 cm)", "50 cm palalı profesyonel testere STIHL MS 500i'nin tavsiye edilen fiyatı (Hornbach'a göre) kaç euro?", "Elektronik yakıt enjeksiyonlu dünyanın ilk zincirli testeresi.", "STIHL, tavsiye fiyatı"],
+  ["🤖", 1099, "€", "Husqvarna Automower Aspire R6V", "Wie hoch ist die UVP des Mähroboters Husqvarna Automower Aspire R6V (bis 600 m², ohne Begrenzungskabel)?", "Er braucht kein Begrenzungskabel und erkennt Hindernisse per KI-Kamera.", "Husqvarna, UVP", "Husqvarna Automower Aspire R6V", "Husqvarna Automower Aspire R6V robot çim biçme makinesinin (600 m²'ye kadar, sınır kablosuz) tavsiye edilen fiyatı kaç euro?", "Sınır kablosu gerekmiyor, engelleri yapay zekâ kamerasıyla algılıyor.", "Husqvarna, tavsiye fiyatı"],
+  ["🪚", 659, "€", "Bosch Professional GTS 18V-216 (ohne Akku)", "Was kostet die Akku-Tischkreissäge Bosch Professional GTS 18V-216 (ohne Akku, ohne Untergestell) bei BAUHAUS und Hornbach?", "Eine Tischkreissäge, die ganz ohne Steckdose läuft – mit 18-V-Akku.", "Preis bei BAUHAUS", "Bosch Professional GTS 18V-216 (pilsiz)", "Şarjlı tezgah testeresi Bosch Professional GTS 18V-216 (pilsiz, sehpasız) BAUHAUS ve Hornbach'ta kaç euro?", "Prize hiç gerek duymayan bir tezgah testeresi – 18 V pille çalışıyor.", "BAUHAUS fiyatı"],
+  ["📦", 12, "€", "Neue Euro-Palette (EPAL 1)", "Was kostete eine neue Euro-Palette (EUR 1, 120 × 80 cm) im Juni 2026 im Großhandel in Deutschland ungefähr?", "In einer neuen Palette stecken rund 22 kg Nadelholz – darum steigt ihr Preis mit dem Holzpreis.", "Großhandel, Juni 2026", "Yeni Euro palet (EPAL 1)", "Yeni bir Euro paletin (EUR 1, 120 × 80 cm) Haziran 2026'da Almanya'da toptan fiyatı yaklaşık kaç euroydu?", "Yeni bir palette yaklaşık 22 kg iğne yapraklı ağaç var – fiyatı odun fiyatıyla yükseliyor.", "Toptan, Haziran 2026"],
+]);
+NQ("p_fahrzeug", [
+  ["🚲", 3298, "€", "VanMoof S6 (E-Bike)", "Was kostete das E-Bike VanMoof S6 bei seiner Vorstellung 2025 in Euro?", "VanMoof ging 2023 pleite und wurde danach von einer Schwesterfirma von McLaren Applied übernommen.", "Niederländisches Design-E-Bike", "VanMoof S6 (elektrikli bisiklet)", "VanMoof S6 elektrikli bisiklet 2025'te tanıtıldığında kaç euro'ya satışa çıktı?", "VanMoof 2023'te iflas etti, ardından McLaren Applied'ın kardeş şirketi tarafından satın alındı.", "Hollanda tasarımı e-bisiklet"],
+  ["🛵", 5350, "€", "Vespa Primavera 125 (Modelljahr 2026)", "Was kostet die überarbeitete Vespa Primavera 125 (Modelljahr 2026) laut Preisliste in Deutschland?", "„Vespa“ heißt auf Italienisch „Wespe“ – den Roller gibt es seit 1946.", "Italienischer Kultroller", "Vespa Primavera 125 (2026 model yılı)", "Yenilenen Vespa Primavera 125 (2026 model yılı) Almanya'da liste fiyatı olarak kaç euro?", "„Vespa“ İtalyanca'da „eşek arısı“ demek – bu scooter 1946'dan beri üretiliyor.", "İtalyan kült scooter"],
+  ["🚙", 7990, "€", "Citroën Ami", "Ab welchem Preis war das Elektro-Leichtfahrzeug Citroën Ami zum Marktstart 2024 in Deutschland zu haben?", "Der Ami fährt höchstens 45 km/h und darf in Deutschland schon ab 15 Jahren mit Führerschein AM gefahren werden.", "Mini-Stromer für die Stadt", "Citroën Ami", "Elektrikli mini araç Citroën Ami, 2024'te Almanya'da satışa çıktığında kaç euro'dan başlıyordu?", "Ami en fazla 45 km/s gidiyor ve Almanya'da AM ehliyetiyle 15 yaşından itibaren kullanılabiliyor.", "Şehir için mini elektrikli"],
+  ["🚗", 12490, "€", "Dacia Sandero SCe 65 Essential", "Wie hoch war der Grundpreis des Dacia Sandero SCe 65 Essential (Bauzeit 04/24–12/25) laut ADAC?", "Der Sandero war 2024 das meistverkaufte Auto Europas.", "Günstigster Kleinwagen-Klassiker", "Dacia Sandero SCe 65 Essential", "Dacia Sandero SCe 65 Essential'in (üretim 04/24–12/25) ADAC'a göre baz fiyatı kaç euro'ydu?", "Sandero, 2024'te Avrupa'nın en çok satan otomobiliydi.", "Uygun fiyatlı küçük otomobil"],
+  ["🔌", 16900, "€", "Dacia Spring Electric 45 Essential", "Was kostete der Dacia Spring Electric 45 Essential (Bauzeit 07/24–12/25) laut ADAC-Grundpreis?", "Der Spring wird in China gebaut und gehört zu den günstigsten Elektroautos Deutschlands.", "Billigstes Elektroauto", "Dacia Spring Electric 45 Essential", "Dacia Spring Electric 45 Essential (üretim 07/24–12/25) ADAC baz fiyatına göre kaç euro'ydu?", "Spring Çin'de üretiliyor ve Almanya'nın en ucuz elektrikli otomobilleri arasında.", "En ucuz elektrikli araç"],
+  ["🚘", 19990, "€", "Fiat 500 Hybrid POP", "Ab welchem Preis startet der neue Fiat 500 Hybrid in der Basisversion POP in Deutschland (Preisliste November 2025)?", "Der neue 500 Hybrid wird in Turin-Mirafiori gebaut – im selben Werk wie der elektrische 500e.", "Retro-Kleinwagen mit Mildhybrid", "Fiat 500 Hybrid POP", "Yeni Fiat 500 Hybrid'in POP baz versiyonu Almanya'da kaç euro'dan başlıyor (Kasım 2025 fiyat listesi)?", "Yeni 500 Hybrid, elektrikli 500e ile aynı fabrikada, Torino-Mirafiori'de üretiliyor.", "Hafif hibrit retro otomobil"],
+  ["🚗", 29395, "€", "VW Golf 1.5 TSI (116 PS)", "Wie hoch ist der Grundpreis des VW Golf 1.5 TSI mit 116 PS (Golf 8 Facelift, Bauzeit 07/24–07/26) laut ADAC?", "Seit 1974 wurden mehr als 37 Millionen Golf gebaut.", "Deutschlands Kompakt-Bestseller", "VW Golf 1.5 TSI (116 PS)", "116 PS'lik VW Golf 1.5 TSI'nin (Golf 8 makyajlı, üretim 07/24–07/26) ADAC'a göre baz fiyatı kaç euro?", "1974'ten bu yana 37 milyondan fazla Golf üretildi.", "Almanya'nın kompakt efsanesi"],
+  ["⚡", 39990, "€", "Tesla Model Y Standard", "Zu welchem Einstiegspreis startete das abgespeckte Tesla Model Y Standard im Oktober 2025 in Deutschland?", "Das Model Y war 2023 das meistverkaufte Auto der Welt.", "Günstigster Tesla-SUV", "Tesla Model Y Standard", "Sadeleştirilmiş Tesla Model Y Standard, Ekim 2025'te Almanya'da kaç euro'dan satışa çıktı?", "Model Y, 2023'te dünyanın en çok satan otomobiliydi.", "En uygun Tesla SUV"],
+  ["🇹🇷", 41200, "€", "Togg T10X V2 RWD Long Range", "Welchen Listenpreis nannte Togg zum Deutschlandstart im September 2025 für den T10X V2 RWD Long Range?", "Togg steht für „Türkiye'nin Otomobili Girişim Grubu“ – gebaut wird in Gemlik bei Bursa.", "Türkischer Elektro-SUV", "Togg T10X V2 RWD Long Range", "Togg, Eylül 2025'teki Almanya lansmanında T10X V2 RWD Long Range için hangi liste fiyatını açıkladı?", "Togg, „Türkiye'nin Otomobili Girişim Grubu“ demek – araçlar Bursa Gemlik'te üretiliyor.", "Yerli elektrikli SUV"],
+  ["🚙", 52200, "€", "BMW 320i Limousine Steptronic", "Was kostet ein BMW 320i Steptronic (Limousine, ab 07/25) laut ADAC-Grundpreis?", "Die BMW 3er-Reihe gibt es seit 1975.", "Klassische Business-Limousine", "BMW 320i Sedan Steptronic", "BMW 320i Steptronic (sedan, 07/25'ten itibaren) ADAC baz fiyatına göre kaç euro?", "BMW 3 Serisi 1975'ten beri üretiliyor.", "Klasik iş sedanı"],
+  ["🛻", 133578, "€", "Mercedes-Benz G 500", "Wie hoch ist der Grundpreis des Mercedes-Benz G 500 (9G-TRONIC, ab 01/25) laut ADAC?", "Die G-Klasse wird seit 1979 in Graz (Österreich) gebaut.", "Kult-Geländewagen", "Mercedes-Benz G 500", "Mercedes-Benz G 500'ün (9G-TRONIC, 01/25'ten itibaren) ADAC'a göre baz fiyatı kaç euro?", "G-Serisi 1979'dan beri Avusturya'nın Graz şehrinde üretiliyor.", "Kült arazi aracı"],
+  ["🏎️", 137800, "€", "Porsche 911 Carrera Coupé (992.2)", "Was kostet der Basis-Porsche 911 Carrera Coupé mit PDK (Modell ab 04/25) in Deutschland?", "2017 lief bereits der einmillionste Porsche 911 vom Band.", "Sportwagen-Ikone", "Porsche 911 Carrera Coupé (992.2)", "Temel Porsche 911 Carrera Coupé PDK (04/25'ten itibaren) Almanya'da kaç euro?", "2017'de bir milyonuncu Porsche 911 banttan indi.", "Spor otomobil ikonu"],
+  ["👑", 389000, "€", "Rolls-Royce Spectre", "Wie hoch war der Grundpreis des Rolls-Royce Spectre (Bauzeit 10/23–06/26) laut ADAC?", "Der Spectre ist der erste vollelektrische Rolls-Royce.", "Elektrisches Luxus-Coupé", "Rolls-Royce Spectre", "Rolls-Royce Spectre'nin (üretim 10/23–06/26) ADAC'a göre baz fiyatı kaç euro'ydu?", "Spectre, tamamen elektrikli ilk Rolls-Royce.", "Elektrikli lüks coupé"],
+  ["🐎", 395000, "€", "Ferrari 12Cilindri", "Wie hoch ist der Grundpreis des Ferrari 12Cilindri Coupé (ab 10/24) laut ADAC?", "Sein V12-Saugmotor leistet 830 PS und dreht bis 9.500 Umdrehungen pro Minute.", "V12-Supersportwagen", "Ferrari 12Cilindri", "Ferrari 12Cilindri Coupé'nin (10/24'ten itibaren) ADAC'a göre baz fiyatı kaç euro?", "Atmosferik V12 motoru 830 PS güç üretiyor ve dakikada 9.500 devire çıkıyor.", "V12 süper spor otomobil"],
+  ["🚀", 2400000, "€", "Bugatti Chiron", "Was kostete der Bugatti Chiron bei seiner Vorstellung 2016 (Nettopreis ohne Mehrwertsteuer)?", "Der Chiron hat 1.500 PS und ist nach dem Rennfahrer Louis Chiron benannt.", "Hypercar mit 1.500 PS", "Bugatti Chiron", "Bugatti Chiron 2016'da tanıtıldığında net (KDV hariç) kaç euro'ydu?", "Chiron 1.500 PS güce sahip ve adını yarış pilotu Louis Chiron'dan alıyor.", "1.500 PS'lik hiper otomobil"],
+]);
+NQ("p_wohnen", [
+  ["🔥", 2.67, "€", "Nebenkosten pro m²", "Wie hoch waren die durchschnittlichen Betriebskosten pro Quadratmeter und Monat in Deutschland (Betriebskostenspiegel des Mieterbunds, Abrechnungsjahr 2024)?", "Das sind gut 6 % mehr als im Vorjahr (2,51 €).", "Die „zweite Miete“", "Metrekare başına yan giderler", "Almanya'da metrekare başına aylık ortalama işletme giderleri (yan giderler) ne kadardı (Kiracılar Birliği Betriebskostenspiegel, 2024 hesap yılı)?", "Bu, bir önceki yıla (2,51 €) göre %6'dan fazla artış demek.", "„İkinci kira“"],
+  ["🏙️", 7.21, "€", "Miete pro m² in Berlin", "Wie hoch ist laut Berliner Mietspiegel 2024 die mittlere ortsübliche Nettokaltmiete pro Quadratmeter?", "Gegenüber dem Mietspiegel 2023 waren das nur 0,7 % mehr.", "Berliner Mietspiegel 2024", "Berlin'de metrekare kirası", "Berlin Kira Endeksi 2024'e göre metrekare başına ortalama (medyan) net soğuk kira kaç euro?", "Bu, 2023 kira endeksine göre sadece %0,7'lik bir artış.", "Berlin kira endeksi 2024"],
+  ["⚓", 9.94, "€", "Miete pro m² in Hamburg", "Wie hoch ist die mittlere Nettokaltmiete pro Quadratmeter laut Hamburger Mietenspiegel 2025?", "Seit 2025 weist Hamburg den Median statt des Durchschnitts aus.", "Hamburger Mietenspiegel 2025", "Hamburg'da metrekare kirası", "Hamburg Kira Endeksi 2025'e göre metrekare başına ortalama net soğuk kira kaç euro?", "Hamburg 2025'ten beri aritmetik ortalama yerine medyan değeri yayımlıyor.", "Hamburg kira endeksi 2025"],
+  ["⛪", 14.7, "€", "Angebotsmiete pro m² in Köln", "Wie hoch war 2025 die mittlere Angebotsmiete (nettokalt) pro Quadratmeter in Köln laut Stadt Köln?", "Das waren 4,8 % mehr als im Vorjahr (14,00 €).", "Neue Mietverträge in Köln", "Köln'de ilan kirası (m²)", "Köln Belediyesi'ne göre 2025'te Köln'de metrekare başına ortalama ilan kirası (net soğuk) kaç euro'ydu?", "Bu, bir önceki yıla (14,00 €) göre %4,8 artış demek.", "Köln'de yeni kiralar"],
+  ["🥨", 15.38, "€", "Miete pro m² in München", "Wie hoch ist die durchschnittliche Nettokaltmiete pro Quadratmeter laut Münchner Mietspiegel 2025?", "Das sind 5,5 % mehr als im Mietspiegel 2023 (14,58 €).", "Münchner Mietspiegel 2025", "Münih'te metrekare kirası", "Münih Kira Endeksi 2025'e göre metrekare başına ortalama net soğuk kira kaç euro?", "Bu, 2023 kira endeksine (14,58 €) göre %5,5 daha fazla.", "Münih kira endeksi 2025"],
+  ["📺", 18.36, "€", "Rundfunkbeitrag pro Wohnung", "Wie hoch ist der monatliche Rundfunkbeitrag pro Wohnung in Deutschland (gültig von 2021 bis Ende 2026)?", "Er wird pro Wohnung fällig – egal wie viele Fernseher oder Radios dort stehen.", "Pflichtbeitrag pro Haushalt", "Ev başına yayın katkı payı (GEZ)", "Almanya'da ev başına aylık yayın katkı payı (Rundfunkbeitrag) ne kadar (2021'den 2026 sonuna kadar geçerli)?", "Evde kaç televizyon veya radyo olursa olsun, ücret ev başına bir kez ödeniyor.", "Ev başına zorunlu ücret"],
+  ["🛏️", 493, "€", "WG-Zimmer in Deutschland", "Wie viel kostete ein WG-Zimmer in deutschen Hochschulstädten im Sommersemester 2025 im Durchschnitt pro Monat (Warmmiete, WG-Gesucht)?", "Im Wintersemester 2025/26 lag der Schnitt erstmals über 500 €.", "Studentisches Wohnen", "Almanya'da öğrenci evinde oda (WG)", "2025 yaz döneminde Almanya'daki üniversite şehirlerinde bir WG odası aylık ortalama kaç euro'ydu (sıcak kira, WG-Gesucht)?", "2025/26 kış döneminde ortalama ilk kez 500 €'yu aştı.", "Öğrenci konutu"],
+  ["🏡", 2400, "€", "Einfamilienhaus pro m² (Deutschland)", "Was kostete ein freistehendes Ein- oder Zweifamilienhaus in Deutschland im Mittel pro Quadratmeter Wohnfläche (Immobilienmarktbericht Deutschland 2025)?", "Regional reicht die Spanne von unter 600 €/m² bis etwa 9.500 €/m² im Landkreis Miesbach.", "Bundesweiter Hauspreis", "Müstakil ev m² fiyatı (Almanya)", "Almanya'da müstakil bir tek veya iki aileli evin metrekare başına ortalama fiyatı neydi (Almanya Gayrimenkul Piyasası Raporu 2025)?", "Bölgeye göre fiyat 600 €/m²'nin altından Miesbach ilçesinde yaklaşık 9.500 €/m²'ye kadar çıkıyor.", "Almanya geneli ev fiyatı"],
+  ["🏢", 5251, "€", "Eigentumswohnung pro m² in Berlin", "Wie hoch war 2024 der mittlere Kaufpreis pro Quadratmeter für eine Eigentumswohnung in Berlin (Gutachterausschuss Berlin)?", "2024 wechselten in Berlin 16.631 Wohnungen den Besitzer – 19 % mehr als im Vorjahr.", "Berliner Immobilienmarkt 2024", "Berlin'de satılık daire (m²)", "Berlin Bilirkişi Komitesi'ne göre 2024'te Berlin'de bir dairenin metrekare başına ortalama satış fiyatı kaç euro'ydu?", "2024'te Berlin'de 16.631 daire el değiştirdi – bir önceki yıla göre %19 fazla.", "Berlin konut piyasası 2024"],
+  ["🏗️", 10900, "€", "Neubauwohnung pro m² in München", "Was kostete eine neu gebaute Eigentumswohnung (Erstverkauf) in München 2025 pro Quadratmeter laut Immobilienmarktbericht Bayern 2026?", "Gebrauchte Wohnungen kosteten in München im selben Bericht „nur“ 7.900 €/m².", "Teuerste Stadt Bayerns", "Münih'te sıfır daire (m²)", "Bavyera Gayrimenkul Raporu 2026'ya göre 2025'te Münih'te yeni yapılmış bir dairenin metrekare fiyatı kaç euro'ydu?", "Aynı rapora göre Münih'te ikinci el daireler „sadece“ 7.900 €/m².", "Bavyera'nın en pahalı şehri"],
+  ["🏖️", 20311, "€", "Wohnung pro m² in Kampen (Sylt)", "Wie hoch war der durchschnittliche Angebotspreis pro Quadratmeter für Eigentumswohnungen in Kampen auf Sylt (Immowelt-Ferienort-Ranking, Juli 2025)?", "Kampen ist Deutschlands teuerster Ferienort – Platz 2 Norderney liegt bei „nur“ 13.411 €/m².", "Teuerster Ferienort Deutschlands", "Kampen'de (Sylt) daire m² fiyatı", "Immowelt tatil yerleri sıralamasına (Temmuz 2025) göre Sylt adasındaki Kampen'de dairelerin metrekare başına ortalama ilan fiyatı kaç euro'ydu?", "Kampen Almanya'nın en pahalı tatil yeri – ikinci sıradaki Norderney'de fiyat „sadece“ 13.411 €/m².", "Almanya'nın en pahalı tatil yeri"],
+  ["🧾", 26000, "€", "Grunderwerbsteuer in NRW", "Wie viel Grunderwerbsteuer zahlt man in Nordrhein-Westfalen (6,5 %) beim Kauf eines Hauses für 400.000 €?", "In Bayern (3,5 %) wären es für dasselbe Haus nur 14.000 €.", "Steuer beim Hauskauf", "NRW'de tapu harcı (Grunderwerbsteuer)", "Kuzey Ren-Vestfalya'da (%6,5) 400.000 €'luk bir ev alırken ne kadar emlak alım vergisi ödenir?", "Bavyera'da (%3,5) aynı ev için sadece 14.000 € ödenirdi.", "Ev alırken vergi"],
+  ["🏕️", 49000, "€", "Tiny House aus dem Baumarkt", "Ab welchem Preis gibt es die Tiny Houses der Marke Wanderlust bei hagebau (laut Immowelt)?", "In den meisten Fällen braucht man in Deutschland auch für ein Tiny House eine Baugenehmigung.", "Mini-Haus vom Baumarkt", "Yapı marketinden tiny house", "Immowelt'e göre hagebau'da satılan Wanderlust marka tiny house'lar kaç euro'dan başlıyor?", "Almanya'da çoğu durumda bir tiny house için de yapı ruhsatı gerekiyor.", "Yapı marketinden mini ev"],
+  ["🏠", 238750, "€", "Town & Country Flair 125", "Was ist der Richtpreis für das Massivhaus „Flair 125“ von Town & Country (schlüsselfertig, ohne Grundstück)?", "Das entspricht laut fertighaus.de rund 1.900 € pro Quadratmeter Wohnfläche.", "Typenhaus schlüsselfertig", "Town & Country Flair 125", "Town & Country'nin „Flair 125“ model evinin anahtar teslim tavsiye fiyatı ne kadar (arsa hariç)?", "fertighaus.de'ye göre bu, metrekare başına yaklaşık 1.900 € demek.", "Anahtar teslim model ev"],
+  ["🏰", 47200000, "€", "Villa im Münchner Herzogpark", "Für wie viel Euro wurde 2024 eine Villa im Münchner Herzogpark verkauft – ein Münchner Rekord?", "Der Herzogpark in Bogenhausen gilt als Münchens teuerste Wohnlage.", "Münchner Rekord-Verkauf", "Münih Herzogpark'ta villa", "2024'te Münih'in Herzogpark semtinde bir villa kaç euro'ya satıldı – Münih rekoru?", "Bogenhausen'daki Herzogpark, Münih'in en pahalı konut bölgesi sayılıyor.", "Münih rekor satışı"],
+]);
+NQ("p_luxus", [
+  ["🍺", 15.8, "€", "Teuerste Maß auf der Wiesn 2025", "Wie viel kostete die teuerste Maß Bier auf dem Münchner Oktoberfest 2025?", "2025 lagen alle Maßpreise zwischen 14,50 € und 15,80 €.", "Oktoberfest-Bierpreis", "Oktoberfest 2025'in en pahalı biri", "2025 Münih Oktoberfest'inde en pahalı bir litrelik bira (Maß) kaç euro'ydu?", "2025'te tüm Maß fiyatları 14,50 € ile 15,80 € arasındaydı.", "Oktoberfest bira fiyatı"],
+  ["🍽️", 240, "€", "Jubiläumsmenü im Rutz (Berlin)", "Was kostete 2025 das Geburtstagsmenü zum 24-jährigen Jubiläum im Drei-Sterne-Restaurant Rutz in Berlin pro Person (ohne Getränke)?", "Das Rutz war 2020 das erste Berliner Restaurant mit drei Michelin-Sternen.", "Drei-Sterne-Küche", "Rutz'da (Berlin) yıldönümü menüsü", "Berlin'deki üç Michelin yıldızlı Rutz restoranında 2025'teki 24. yıl dönümü menüsü kişi başı kaç euro'ydu (içecekler hariç)?", "Rutz, 2020'de üç Michelin yıldızı alan ilk Berlin restoranı oldu.", "Üç yıldızlı mutfak"],
+  ["📱", 2449, "€", "iPhone 17 Pro Max 2 TB", "Was kostete das iPhone 17 Pro Max mit 2 TB Speicher zum Marktstart im September 2025 in Deutschland?", "Es war das erste iPhone, das die 2.000-Euro-Marke überschritt.", "Teuerstes iPhone aller Zeiten", "iPhone 17 Pro Max 2 TB", "2 TB hafızalı iPhone 17 Pro Max, Eylül 2025'te Almanya'da satışa çıktığında kaç euro'ydu?", "2.000 euro sınırını aşan ilk iPhone oldu.", "Tüm zamanların en pahalı iPhone'u"],
+  ["⌚", 10950, "€", "Rolex Submariner Date (126610LN)", "Wie hoch ist der offizielle Listenpreis der Rolex Submariner Date 126610LN in Deutschland seit Januar 2026?", "Die Submariner kam 1953 auf den Markt und ist bis 300 Meter wasserdicht.", "Taucheruhr-Klassiker", "Rolex Submariner Date (126610LN)", "Rolex Submariner Date 126610LN'nin Ocak 2026'dan beri Almanya'daki resmi liste fiyatı kaç euro?", "Submariner 1953'te piyasaya çıktı ve 300 metreye kadar su geçirmiyor.", "Klasik dalgıç saati"],
+  ["₿", 107000, "€", "Bitcoin-Rekordhoch in Euro", "Wie hoch stand ein Bitcoin bei seinem Rekordhoch Anfang Oktober 2025 umgerechnet in Euro (rund)?", "Es wird nie mehr als 21 Millionen Bitcoin geben.", "Krypto-Allzeithoch", "Bitcoin'in euro bazında rekoru", "Bir Bitcoin, Ekim 2025 başındaki rekor seviyesinde euro olarak yaklaşık ne kadardı?", "Toplamda hiçbir zaman 21 milyondan fazla Bitcoin olmayacak.", "Kripto tüm zamanların zirvesi"],
+  ["🥇", 120350, "€", "1 kg Gold Ende 2025", "Wie viel war 1 Kilogramm Gold zum Jahresschlusskurs 2025 von Xetra-Gold (120,35 € pro Gramm) wert?", "2025 war für Gold das beste Jahr seit 1979.", "Goldbarren zum Jahresende", "2025 sonunda 1 kg altın", "Xetra-Gold'un 2025 yıl sonu kapanış fiyatıyla (gram başına 120,35 €) 1 kilogram altın kaç euro ediyordu?", "2025, altın için 1979'dan beri en iyi yıl oldu.", "Yıl sonunda altın külçe"],
+  ["👜", 8600000, "€", "Original-Birkin-Bag von Jane Birkin", "Für wie viel Euro (inklusive Gebühren) wurde die Original-Birkin-Tasche von Jane Birkin im Juli 2025 bei Sotheby's in Paris versteigert?", "Hermès fertigte die Tasche 1984/85 extra für die Sängerin – mit ihren Initialen J.B.", "Rekord für eine Handtasche", "Jane Birkin'in orijinal Birkin çantası", "Jane Birkin'in orijinal Birkin çantası Temmuz 2025'te Sotheby's Paris'te kaç euro'ya (komisyon dahil) satıldı?", "Hermès çantayı 1984/85'te şarkıcı için özel olarak yaptı – üzerinde baş harfleri J.B. var.", "Çanta için dünya rekoru"],
+  ["🥚", 26000000, "€", "Fabergé „Winter-Ei“", "Wie viel brachte das Fabergé-„Winter-Ei“ im Dezember 2025 bei Christie's in London – umgerechnet in Euro inklusive Gebühren (rund)?", "Das Ei aus Bergkristall und Platin war 1913 ein Ostergeschenk von Zar Nikolaus II. an seine Mutter.", "Fabergé-Weltrekord", "Fabergé „Kış Yumurtası“", "Fabergé „Kış Yumurtası“ Aralık 2025'te Christie's Londra'da komisyon dahil yaklaşık kaç euro'ya satıldı?", "Kaya kristali ve platinden yapılan yumurta, 1913'te Çar II. Nikolay'ın annesine Paskalya hediyesiydi.", "Fabergé dünya rekoru"],
+  ["🏁", 135000000, "€", "Mercedes-Benz 300 SLR Uhlenhaut-Coupé", "Für wie viel Euro wurde das Mercedes-Benz 300 SLR Uhlenhaut-Coupé (1955) im Mai 2022 versteigert – das teuerste Auto der Welt?", "Es wurden nur zwei Exemplare gebaut – das zweite steht im Mercedes-Benz-Museum.", "Teuerstes Auto aller Zeiten", "Mercedes-Benz 300 SLR Uhlenhaut Coupé", "Mercedes-Benz 300 SLR Uhlenhaut Coupé (1955) Mayıs 2022'de kaç euro'ya satıldı – dünyanın en pahalı otomobili?", "Sadece iki adet üretildi – ikincisi Mercedes-Benz Müzesi'nde duruyor.", "Tüm zamanların en pahalı otomobili"],
+  ["🖼️", 380000000, "€", "„Salvator Mundi“ (Leonardo da Vinci zugeschrieben)", "Für wie viel wurde das Gemälde „Salvator Mundi“ 2017 bei Christie's in New York versteigert – umgerechnet in Euro (450 Mio. US-Dollar)?", "Es ist das teuerste je versteigerte Gemälde – und seit der Auktion nicht mehr öffentlich gezeigt worden.", "Teuerstes Gemälde der Welt", "„Salvator Mundi“ (Leonardo da Vinci'ye atfedilen)", "„Salvator Mundi“ tablosu 2017'de Christie's New York'ta kaç euro'ya (450 milyon dolar) satıldı?", "Açık artırmada satılan en pahalı tablo – ve satıştan beri kamuoyuna gösterilmedi.", "Dünyanın en pahalı tablosu"],
 ]);
 
 </script>
@@ -14447,6 +14676,79 @@ window.WORDW = {
 
 </script>
 <script>
+// Mimic Clash: Karten zum Vorspielen. Pro Karte: [Emoji, Aufgabe DE, Aufgabe TR, Lösung DE, Lösung TR]
+// scene = Film- oder Serienszene nachspielen (Lösung: Titel), imit = Figur nachmachen (Lösung: Figur).
+// Lieder zum Vorsingen kommen aus den Musik-Kategorien des Spiels.
+window.MIMICW = {
+  scene: [
+    ['🚢', 'Stell dich mit ausgebreiteten Armen an den Bug eines Schiffes und ruf: „Ich bin der König der Welt!“', 'Kollarını açıp geminin burnunda dur ve „Dünyanın kralıyım!“ diye bağır.', 'Titanic', 'Titanik'],
+    ['🦁', 'Heb ein unsichtbares Löwenbaby hoch über deinen Kopf, damit alle Tiere es sehen.', 'Görünmez bir yavru aslanı başının üstüne kaldır, bütün hayvanlar görsün.', 'Der König der Löwen', 'Aslan Kral'],
+    ['🌌', 'Atme schwer wie Darth Vader und sag mit tiefer Stimme: „Ich bin dein Vater.“', 'Darth Vader gibi hırıltılı nefes al ve kalın sesle „Ben senin babanım“ de.', 'Star Wars', 'Yıldız Savaşları'],
+    ['🕶️', 'Setz eine unsichtbare Sonnenbrille auf und sag mit Roboterstimme: „Hasta la vista, Baby.“', 'Görünmez bir güneş gözlüğü tak ve robot sesiyle „Hasta la vista, baby“ de.', 'Terminator 2', 'Terminatör 2'],
+    ['💍', 'Kauere dich hin, streichle einen unsichtbaren Ring und flüstere: „Mein Schatz!“', 'Çömel, görünmez bir yüzüğü okşa ve „Kıymetlim!“ diye fısılda.', 'Der Herr der Ringe', 'Yüzüklerin Efendisi'],
+    ['🍫', 'Sitz auf einer Bank, halt eine Pralinenschachtel und erzähl Fremden dein ganzes Leben.', 'Bir bankta otur, elinde çikolata kutusu, yabancılara bütün hayatını anlat.', 'Forrest Gump', 'Forrest Gump'],
+    ['🕷️', 'Schieß Netze aus deinen Handgelenken und kletter eine Hauswand hoch.', 'Bileklerinden ağ fırlat ve bir binanın duvarına tırman.', 'Spider-Man', 'Örümcek Adam'],
+    ['💊', 'Weiche Kugeln in Zeitlupe aus, indem du dich weit nach hinten beugst.', 'Ağır çekimde geriye doğru eğilerek kurşunlardan kaç.', 'Matrix', 'Matrix'],
+    ['👽', 'Zeig mit leuchtendem Zeigefinger in den Himmel und sag: „Nach Hause telefonieren.“', 'Parlayan işaret parmağınla gökyüzünü göster ve „Evi ara“ de.', 'E.T. – Der Außerirdische', 'E.T. – Dünya Dışı'],
+    ['🥊', 'Renn eine lange Treppe hoch, reiß oben die Arme hoch und box in die Luft.', 'Uzun bir merdiveni koşarak çık, yukarıda kollarını kaldır ve havaya yumruk at.', 'Rocky', 'Rocky'],
+    ['🪄', 'Schwing einen Zauberstab und ruf: „Expelliarmus!“', 'Bir asa salla ve „Expelliarmus!“ diye bağır.', 'Harry Potter', 'Harry Potter'],
+    ['😱', 'Klatsch dir After-Shave auf beide Wangen und schrei mit offenem Mund in den Spiegel.', 'Yanaklarına tıraş losyonu sür ve ağzın açık aynaya bakıp çığlık at.', 'Kevin – Allein zu Haus', 'Evde Tek Başına'],
+    ['💃', 'Nimm Anlauf, spring jemandem in die Arme und lass dich hoch in die Luft heben.', 'Koşarak birinin kollarına atla ve havaya kaldırıl.', 'Dirty Dancing', 'Dirty Dancing'],
+    ['🏴‍☠️', 'Torkle wie ein betrunkener Pirat mit wedelnden Händen und frag: „Warum ist der Rum immer alle?“', 'Sarhoş bir korsan gibi elleri sallanarak yalpala ve „Rom neden hep bitiyor?“ diye sor.', 'Fluch der Karibik', 'Karayip Korsanları'],
+    ['🕵️', 'Schwebe an Seilen von der Decke herab und weiche dabei Laserstrahlen aus.', 'Tavandan halatlarla sarkıt ve lazer ışınlarından kaçın.', 'Mission: Impossible', 'Mission: Impossible'],
+    ['🦑', 'Spiel „Rotes Licht, grünes Licht“: Dreh dich schnell um, alle müssen sofort erstarren.', '„Kırmızı ışık, yeşil ışık“ oyna: hızlıca arkanı dön, herkes donup kalmalı.', 'Squid Game', 'Squid Game'],
+    ['🎭', 'Setz eine Dalí-Maske auf, hol Geldscheine aus einem Tresor und sing „Bella Ciao“.', 'Dalí maskesi tak, kasadan para çıkar ve „Bella Ciao“ söyle.', 'Haus des Geldes', 'La Casa de Papel'],
+    ['🧪', 'Setz einen Hut auf, schau finster und sag: „Ich bin derjenige, der klopft.“', 'Şapkanı tak, sert bak ve „Kapıyı çalan benim“ de.', 'Breaking Bad', 'Breaking Bad'],
+    ['🔔', 'Läute eine Glocke, geh langsam durch die Menge und ruf: „Schande! Schande!“', 'Bir çan çal, kalabalığın içinden yavaşça yürü ve „Utan! Utan!“ diye bağır.', 'Game of Thrones', 'Game of Thrones'],
+    ['🚗', 'Zieh dich ohne ein Wort in einem kleinen Auto um, nur mit Grimassen.', 'Küçük bir arabanın içinde hiç konuşmadan, sadece mimiklerle üstünü değiştir.', 'Mr. Bean', 'Mr. Bean'],
+    ['👕', 'Lauf breitbeinig mit Bauch raus durch die Gegend und motz jeden an, der dir begegnet.', 'Göbeğini öne çıkarıp bacaklarını aça aça yürü ve karşına çıkan herkese söylen.', 'Recep İvedik', 'Recep İvedik'],
+    ['🐺', 'Betritt cool einen Raum, setz dich langsam hin und starr alle schweigend an.', 'Bir odaya havalı bir şekilde gir, yavaşça otur ve herkese sessizce bak.', 'Kurtlar Vadisi', 'Kurtlar Vadisi'],
+    ['🏫', 'Spiel einen faulen Schüler, der in der Klasse alles falsch versteht und alle zum Lachen bringt.', 'Sınıfta her şeyi yanlış anlayıp herkesi güldüren tembel bir öğrenciyi oyna.', 'Hababam Sınıfı', 'Hababam Sınıfı'],
+    ['🛸', 'Spiel einen Teppichhändler, der von Außerirdischen auf einen fremden Planeten entführt wird.', 'Uzaylılar tarafından başka bir gezegene kaçırılan bir halıcıyı oyna.', 'G.O.R.A.', 'G.O.R.A.'],
+    ['👑', 'Schreite wie ein Sultan durch den Palast, alle verneigen sich vor dir.', 'Sarayda bir padişah gibi yürü, herkes önünde eğilsin.', 'Das prächtige Jahrhundert', 'Muhteşem Yüzyıl'],
+    ['⚔️', 'Reite auf einem unsichtbaren Pferd in die Schlacht und schwinge dein Schwert.', 'Görünmez bir atla savaşa gir ve kılıcını savur.', 'Diriliş: Ertuğrul', 'Diriliş: Ertuğrul'],
+    ['🍑', 'Spiel einen genervten Lehrer, der zu seiner Schülerin sagt: „Chantal, heul leise!“', 'Öğrencisine „Chantal, sessiz ağla!“ diyen bıkkın bir öğretmeni oyna.', 'Fack ju Göhte', 'Fack ju Göhte'],
+    ['🤠', 'Reitet zu zweit auf einem unsichtbaren Pferd durch die Prärie und zankt euch wie Blutsbrüder.', 'İki kişi görünmez bir atla çayırda dolaşın ve kan kardeşleri gibi atışın.', 'Der Schuh des Manitu', 'Der Schuh des Manitu'],
+    ['👻', 'Fang mit einem Protonenstrahler einen Geist in einer Falle.', 'Proton tabancasıyla bir hayaleti tuzağa yakala.', 'Ghostbusters', 'Hayalet Avcıları'],
+    ['🪓', 'Schlag mit einer Axt ein Loch in eine Tür, steck den Kopf durch und ruf: „Hier ist Johnny!“', 'Baltayla kapıda delik aç, kafanı uzat ve „İşte Johnny!“ diye bağır.', 'Shining', 'Cinnet'],
+    ['🐟', 'Schwimm vergesslich herum und sing: „Einfach schwimmen, einfach schwimmen!“', 'Unutkan bir balık gibi yüz ve „Yüzmeye devam, yüzmeye devam!“ diye şarkı söyle.', 'Findet Nemo', 'Kayıp Balık Nemo'],
+    ['❄️', 'Lass Eis aus deinen Händen schießen und sing aus voller Kehle „Lass jetzt los“.', 'Ellerinden buz fırlat ve avazın çıktığı kadar „Aldırma“ şarkısını söyle.', 'Die Eiskönigin', 'Karlar Ülkesi'],
+    ['🦖', 'Renn schreiend vor einem riesigen Dinosaurier weg, der dich verfolgt.', 'Seni kovalayan dev bir dinozordan çığlık atarak kaç.', 'Jurassic Park', 'Jurassic Park'],
+    ['🧤', 'Zieh einen riesigen Handschuh an, schnipse mit den Fingern und die Hälfte aller verschwindet.', 'Dev bir eldiven tak, parmaklarını şıklat ve herkesin yarısı yok olsun.', 'Avengers', 'Yenilmezler'],
+  ],
+  imit: [
+    ['🦆', 'Rede wütend und unverständlich mit quakender Stimme.', 'Vakvaklayan bir sesle sinirli ve anlaşılmaz konuş.', 'Donald Duck', 'Donald Duck'],
+    ['🟢', 'Sprich mit verdrehtem Satzbau und alter, kratziger Stimme: „Möge die Macht mit dir sein.“', 'Ters cümlelerle ve yaşlı, cızırtılı bir sesle konuş: „Güç seninle olsun.“', 'Yoda', 'Yoda'],
+    ['🍌', 'Ruf aufgeregt „Banana!“ und kicher in einer Fantasiesprache.', 'Heyecanla „Banana!“ diye bağır ve uydurma bir dilde kıkırda.', 'Minion', 'Minyon'],
+    ['🧽', 'Lach und rede hoch und quietschig wie ein gelber Schwamm aus dem Meer.', 'Denizdeki sarı bir sünger gibi ince ve cırtlak sesle konuş ve gül.', 'SpongeBob', 'SüngerBob'],
+    ['🍩', 'Sag „Nein!“ wie ein dicker gelber Familienvater und träum sabbernd von Donuts.', 'Şişman sarı bir aile babası gibi „Hayır!“ de ve salyalar akarak donut hayal et.', 'Homer Simpson', 'Homer Simpson'],
+    ['🧅', 'Brüll wie ein grüner Oger und erklär, dass Oger wie Zwiebeln Schichten haben.', 'Yeşil bir dev gibi kükre ve devlerin soğan gibi katman katman olduğunu anlat.', 'Shrek', 'Shrek'],
+    ['🐻', 'Brüll und grunze wie ein riesiger, haariger Copilot eines Raumschiffs.', 'Bir uzay gemisinin dev, tüylü yardımcı pilotu gibi kükre ve hırla.', 'Chewbacca', 'Chewbacca'],
+    ['🌴', 'Trommle auf deine Brust und lass den Dschungelschrei los.', 'Göğsüne vur ve orman çığlığını at.', 'Tarzan', 'Tarzan'],
+    ['🐭', 'Sprich mit hoher Stimme, wink fröhlich und lach: „Ha-ha!“', 'İnce bir sesle konuş, neşeyle el salla ve „Ha-ha!“ diye gül.', 'Micky Maus', 'Mickey Mouse'],
+    ['🐶', 'Sprich wie ein ängstlicher Hund: „Ruh-roh!“ und versteck dich vor Gespenstern.', 'Korkak bir köpek gibi „Ruh-roh!“ de ve hayaletlerden saklan.', 'Scooby-Doo', 'Scooby-Doo'],
+    ['🥕', 'Knabber an einer Karotte und frag lässig: „Was gibt’s Neues, Doc?“', 'Bir havucu kemir ve rahat bir şekilde „Naber doktor?“ diye sor.', 'Bugs Bunny', 'Bugs Bunny'],
+    ['🐸', 'Rede quäkend und wedle aufgeregt mit den Armen.', 'Vıraklar gibi konuş ve heyecanla kollarını salla.', 'Kermit der Frosch', 'Kurbağa Kermit'],
+    ['🍪', 'Stopf dir Kekse in den Mund und brüll schmatzend: „Kekse!“', 'Ağzına kurabiyeleri tıkıştır ve şapırdatarak „Kurabiye!“ diye bağır.', 'Krümelmonster', 'Kurabiye Canavarı'],
+    ['⚡', 'Sag immer nur „Pika, Pika!“ und verpass allen einen Stromschlag.', 'Sadece „Pika, pika!“ de ve herkese elektrik çarptır.', 'Pikachu', 'Pikachu'],
+    ['🫏', 'Reite verkehrt herum auf einem Esel und erzähl schlagfertig eine kleine Geschichte.', 'Eşeğe ters bin ve hazırcevap bir fıkra anlat.', 'Nasreddin Hoca', 'Nasreddin Hoca'],
+    ['🎎', 'Spielt zu zweit ein Schattentheater-Duo, das sich ständig missversteht und streitet.', 'İki kişi, sürekli birbirini yanlış anlayıp atışan gölge oyunu ikilisini oynayın.', 'Karagöz und Hacivat', 'Karagöz ile Hacivat'],
+    ['🐟', 'Erzähl einen Witz mit starkem Schwarzmeer-Akzent, wie der berühmteste Witzheld der Türkei.', 'Türkiye’nin en ünlü fıkra kahramanı gibi koyu Karadeniz şivesiyle bir fıkra anlat.', 'Temel', 'Temel'],
+    ['🤥', 'Erzähl eine Lüge nach der anderen und lass dabei deine Nase immer länger werden.', 'Arka arkaya yalan söyle ve burnun her seferinde uzasın.', 'Pinocchio', 'Pinokyo'],
+    ['🧛', 'Schleich mit Umhang durch die Nacht und sag mit Akzent: „Ich will dein Blut!“', 'Pelerinle gecede süzül ve aksanla „Kanını istiyorum!“ de.', 'Dracula', 'Drakula'],
+    ['💚', 'Werd grün vor Wut, zerreiß dein Hemd und brüll: „Hulk zerschmettert!“', 'Öfkeden yeşile dön, gömleğini yırt ve „Hulk ezer!“ diye kükre.', 'Hulk', 'Hulk'],
+    ['🦇', 'Sag mit ganz tiefer, rauer Stimme: „Ich bin Batman.“', 'Çok kalın ve boğuk bir sesle „Ben Batman’im“ de.', 'Batman', 'Batman'],
+    ['☂️', 'Schwebe mit einem Regenschirm vom Himmel und sing, dass ein Löffel Zucker alles leichter macht.', 'Şemsiyeyle gökten süzül ve bir kaşık şekerin her şeyi kolaylaştırdığını söyle.', 'Mary Poppins', 'Mary Poppins'],
+    ['🔴', 'Sei ein frecher roter Kobold, mach Unsinn und reime: „Hurra, hurra, der … ist da!“', 'Yaramaz kırmızı bir cin ol, haylazlık yap ve kafiyeli şarkı söyle.', 'Pumuckl', 'Pumuckl'],
+    ['🐝', 'Summ fröhlich durch die Blumenwiese und ruf nach deinem faulen Freund: „Willi!“', 'Çiçekli çayırda neşeyle vızılda ve tembel arkadaşına „Willi!“ diye seslen.', 'Biene Maja', 'Arı Maya'],
+    ['🤖', 'Beweg dich steif und abgehackt und sprich wie eine Maschine.', 'Kaskatı ve kesik kesik hareket et, bir makine gibi konuş.', 'Robocop', 'Robocop'],
+    ['🧞', 'Steig blau und riesig aus einer Lampe und biete drei Wünsche an.', 'Bir lambadan mavi ve dev olarak çık ve üç dilek hakkı sun.', 'Dschinni aus Aladdin', 'Alaaddin’in Cini'],
+    ['🐷', 'Quiek und wirf deine Haare zurück wie eine eitle Diva aus der Muppet-Show.', 'Domuz gibi cıyakla ve Muppet Show’daki kibirli diva gibi saçını savur.', 'Miss Piggy', 'Miss Piggy'],
+  ],
+};
+
+</script>
+<script>
 // =====================================================================
 //  LAUNCH-COUNTDOWN: Bis zum Starttermin liegt ein Countdown über der Seite,
 //  das Spiel startet erst danach (wer die Seite offen hat, erlebt den Start live).
@@ -14745,7 +15047,7 @@ window.__launchGate = (() => {
   const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch { /* privater Modus */ } return ''; };
   const MAX_PLAYERS = 10;
   const INTRO_MS = 1800;
-  const BUILD = 'fac76302fd';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
+  const BUILD = 'ca3ceee779';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
   const REVEAL_MS = 22000;
   const HIT = Math.log10(1.05);       // Volltreffer: max. 5 % daneben
   const JOKER_MIN = 700;              // Joker gewinnt ab 700 Grundpunkten (≈ Faktor 2)
@@ -14766,7 +15068,9 @@ window.__launchGate = (() => {
   const MODES = { mix: { e: '🎲' }, guess: { e: '📏' }, cmp: { e: '⚖️' }, num: { e: '🔢' }, quiz: { e: '🧩' } };
   const NCATS = { all: { e: '🎲' }, auge: { e: '👀' }, detr: { e: '🤝' }, diziler: { e: '📺' }, essen: { e: '🥙' }, welt: { e: '🌍' }, geld: { e: '💶' }, sport: { e: '⚽' }, internet: { e: '📱' }, wissen: { e: '🧠' } };
   const NUMQ = window.NUMQ || [];
-  const ncatName = k => T('ncats')[k] || k;
+  // Price Clash: eigene Kategorien (Fragen liegen ebenfalls in NUMQ, Kategorie mit „p_“)
+  const PCATS = { all: { e: '🎲' }, p_alltag: { e: '🛒' }, p_haushalt: { e: '🛋️' }, p_technik: { e: '📱' }, p_werkzeug: { e: '🔧' }, p_fahrzeug: { e: '🚗' }, p_wohnen: { e: '🏠' }, p_luxus: { e: '💎' } };
+  const ncatName = k => T('ncats')[k] || (T('pcats') || {})[k] || k;
   const CATS = {
     all: { e: '🎲' }, bau: { e: '🏛️' }, technik: { e: '🚀' }, natur: { e: '🏔️' }, mensch: { e: '🧍' },
     sport: { e: '⚽' }, essen: { e: '🥙' }, alltag: { e: '🏠' }, space: { e: '🪐' }, geo: { e: '🗺️' }, pop: { e: '🎮' },
@@ -15102,10 +15406,10 @@ window.__launchGate = (() => {
   // =====================================================================
   // Zwei Spiele auf einer Seite: Size Clash (Quiz) und Geo Clash (Street View)
   const APP_DEF = { size: { app: 'size', rounds: 10, time: 25 }, geo: { app: 'geo', rounds: 5, time: 120 }, reflex: { app: 'reflex', rounds: 7, time: 30 }, spy: { app: 'spy', rounds: 5, time: 30, teams: 0 },
-    hit: { app: 'hit', rounds: 10, time: 25 }, draw: { app: 'draw', time: 80, teams: 0, drawpass: 1 }, word: { app: 'word', rounds: 14, time: 45 } };
-  const APPS = ['size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word'];
-  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'] };
-  const NEW_APPS = ['hit', 'draw', 'word'];
+    hit: { app: 'hit', rounds: 10, time: 25 }, price: { app: 'price', rounds: 10, time: 25 }, mimic: { app: 'mimic', time: 60, teams: 0, mimicpass: 1 }, draw: { app: 'draw', time: 80, teams: 0, drawpass: 1 }, word: { app: 'word', rounds: 14, time: 45 } };
+  const APPS = ['size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word', 'price', 'mimic'];
+  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'], price: ['🏷️', 'PRICE'], mimic: ['🎭', 'MIMIC'] };
+  const NEW_APPS = ['word', 'price', 'mimic'];
   me.app = APPS.includes(store.get('app', 'size')) ? store.get('app', 'size') : 'size';
   const curApp = () => (S ? S.settings.app : me.app) || 'size';
   const isGeoApp = () => (S ? S.settings.app === 'geo' : me.app === 'geo');
@@ -15119,7 +15423,7 @@ window.__launchGate = (() => {
     peer.on('open', () => {
       roomCode = code;
       H = {
-        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], spycat: [], spypass: 2, hitcat: [], drawcat: [], drawpass: 1, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
+        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], spycat: [], spypass: 2, hitcat: [], drawcat: [], drawpass: 1, pcat: [], mimickind: [], mimicpass: 1, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
         order: [], used: new Set(), q: null, range: null, guesses: {}, reveal: null, final: null,
         deadlineAt: 0, timer: null, best: null, worst: null, fast: null, qStart: 0,
       };
@@ -15193,6 +15497,7 @@ window.__launchGate = (() => {
       if (H.phase === 'question' && H.q?.type === 'spy') spySecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'draw') drawSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'word') wordSecrets(pid);
+      if (H.phase === 'question' && H.q?.type === 'mimic') mimicSecret(pid);
       return;
     }
     const pid = conn.pid;
@@ -15250,6 +15555,8 @@ window.__launchGate = (() => {
     if (H.phase === 'question' && H.q?.type === 'spy' && pid !== H.q.spy && H.q.order.includes(pid) && spyLeak(txt, spyForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     // Draw Clash: das Wort darf niemand in den Chat schreiben (Raten geht über das Ratefeld)
     if (H.phase === 'question' && H.q?.type === 'draw' && H.q.cat && spyLeak(txt, drawForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
+    // Mimic Clash: der Vorspieler darf die Lösung nicht in den Chat schreiben
+    if (H.phase === 'question' && H.q?.type === 'mimic' && pid === H.q.actor && spyLeak(txt, [mimicAnswer(H.q.card, 0), mimicAnswer(H.q.card, 1)].flatMap(a => a.split(/\s+[–-]\s+/)).map(qnorm).filter(x => x.length >= 3))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     const msg = { t: 'chat', pid, text: txt };
     broadcast(msg); onClientMsg(msg);
   }
@@ -15326,9 +15633,10 @@ window.__launchGate = (() => {
       <div class="pmlist">${list.map(p => `<div class="pmrow ${p.online ? '' : 'off'}"><span class="pmav">${p.avatar}</span>
         <span class="pmname"><b>${esc(p.name)}</b><small>${p.online ? T('pmIdle', { s: Math.round((now - (p.lastAct || now)) / 1000) }) : T('pmOff')}</small></span>
         <button class="btn pmkick" data-pk="${esc(p.pid)}">${T('kick')}</button></div>`).join('') || `<p class="pmhint">${T('pmEmpty')}</p>`}</div>
-      <div class="mbtns"><button class="btn primary" id="pmClose">OK</button></div></div>`;
+      <div class="mbtns"><button class="btn pmend" id="pmEnd">🏁 ${T('endGame')}</button><button class="btn primary" id="pmClose">OK</button></div></div>`;
     o.hidden = false;
     $('#pmClose').onclick = closeOverlay;
+    $('#pmEnd').onclick = () => $('#endBtn').click();
     $$('[data-pk]', o).forEach(b => b.onclick = () => {
       if (!b.classList.contains('sure')) { b.classList.add('sure'); b.textContent = T('pmSure'); return; }
       kickPlayer(b.dataset.pk, 'host'); playersPanel();
@@ -15345,6 +15653,7 @@ window.__launchGate = (() => {
     if (H.q.type === 'draw') return drawIn(pid, d);
     if (H.q.type === 'hit') return hitGuessIn(pid, d);
     if (H.q.type === 'word') return wordIn(pid, d);
+    if (H.q.type === 'mimic') return mimicIn(pid, d);
     if (H.q.type === 'quiz' && (H.q.kind === 'music' || H.q.mc)) {
       // Musik und Serien/Filme: 4 Antworten, genau ein Versuch pro Spieler; ob richtig, verrät der Feed erst bei der Auflösung
       const pick = Math.floor(+d.pick);
@@ -15418,6 +15727,7 @@ window.__launchGate = (() => {
   function checkAllLocked() {
     if (H.q?.type === 'spy') return spyCheck();
     if (H.q?.type === 'draw') return drawCheck();
+    if (H.q?.type === 'mimic') return mimicCheck();
     const on = H.players.filter(p => p.online);
     if (on.length && on.every(p => H.guesses[p.pid]?.locked || H.banned?.[p.pid])) {
       clearTimeout(H.timer);
@@ -15497,6 +15807,18 @@ window.__launchGate = (() => {
       if (!q) continue;
       taken.add(q.id);
       rounds.push({ type: 'num', id: q.id });
+    }
+    return rounds;
+  }
+
+  // Price Clash: Preisfragen aus den gewählten Preis-Kategorien, Kategorien reihum
+  function buildPriceRounds() {
+    const st = H.settings, cats = pickedCats(st.pcat, PCATS), nextCat = catBag(cats), taken = new Set(), rounds = [];
+    const pool = Object.fromEntries(cats.map(c => [c, shuffle(NUMQ.filter(q => q.cat === c)).sort((a, b) => H.used.has(a.id) - H.used.has(b.id))]));
+    for (let tries = 0; rounds.length < st.rounds && tries < st.rounds * 20; tries++) {
+      const q = (pool[nextCat()] || []).find(x => !taken.has(x.id));
+      if (!q) continue;
+      taken.add(q.id); rounds.push({ type: 'num', id: q.id });
     }
     return rounds;
   }
@@ -15696,9 +16018,10 @@ window.__launchGate = (() => {
   async function startGame() {
     if (starting) return;
     if (H.settings.app === 'spy' && H.players.filter(p => p.online).length < SPY_MIN) { overlay(T('error'), T('spyMin', { n: SPY_MIN }), [{ t: 'OK', primary: true }]); return; }
+    if (H.settings.app === 'mimic' && H.players.filter(p => p.online).length < MIMIC_MIN) { overlay(T('error'), T('drawMin').replace('Draw Clash', 'Mimic Clash'), [{ t: 'OK', primary: true }]); return; }
     if (H.settings.app === 'draw' && H.players.filter(p => p.online).length < DRAW_MIN) { overlay(T('error'), T('drawMin'), [{ t: 'OK', primary: true }]); return; }
     const app = H.settings.app;
-    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : app === 'word' ? buildWordRounds() : buildRounds();
+    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : app === 'word' ? buildWordRounds() : app === 'price' ? buildPriceRounds() : app === 'mimic' ? buildMimicRounds() : buildRounds();
     if (!H.order.length) { overlay(T('error'), T(H.settings.app === 'geo' ? 'geoNoSpots' : 'noRounds'), [{ t: 'OK', primary: true }]); return; }
     if (H.order.some(r => QZBYID[r.id]?.kind === 'music')) {
       starting = true; busy(T('musicLoading'));
@@ -15710,7 +16033,7 @@ window.__launchGate = (() => {
       try { await prepareScenes(); } finally { starting = false; unbusy(); }
     }
     H.gid = (H.gid || 0) + 1;
-    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {}; H.wordStats = {};
+    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {}; H.wordStats = {}; H.mimicStats = {};
     H.players = H.players.filter(p => p.online);
     H.players.forEach(p => Object.assign(p, { score: 0, joker: true, wins: 0, hits: 0, lastAct: Date.now() }));
     resetExtras();
@@ -15727,6 +16050,7 @@ window.__launchGate = (() => {
     H.ttot = 0;
     if (spec.type === 'spy') return startSpyRound(spec);
     if (spec.type === 'draw') return startDrawRound(spec);
+    if (spec.type === 'mimic') return startMimicRound(spec);
     let rxDur = 0;
     if (spec.type === 'geo') nextGeoRound(spec);
     else if (spec.type === 'hit') startHitRound(spec);
@@ -15840,6 +16164,7 @@ window.__launchGate = (() => {
     if (H.q.type === 'draw') return drawTimeout();
     if (H.q.type === 'hit') return endHitRound();
     if (H.q.type === 'word') return endWordRound();
+    if (H.q.type === 'mimic') return endMimicRound();
     const a = H.q.v;
     const before = rankOf(H.players);
     const res = [];
@@ -15847,7 +16172,8 @@ window.__launchGate = (() => {
       const g = H.guesses[p.pid];
       if (!g) { if (p.online) res.push({ pid: p.pid, v: null, err: 99, base: 0, pts: 0 }); continue; }
       const err = Math.abs(Math.log10(g.v / a));
-      const base = Math.round(1000 * Math.max(0, 1 - err));
+      // Price Clash wertet strenger: 20 % daneben ≈ 800, doppelt so teuer ≈ 250
+      const base = Math.round(1000 * Math.max(0, 1 - err * (H.settings.app === 'price' ? 2.5 : 1)));
       const hit = err <= HIT;
       let pts = base + (hit ? 150 : 0);
       let joker = null;
@@ -15896,13 +16222,13 @@ window.__launchGate = (() => {
     clearTimeout(H.timer);
     H.phase = 'final'; H.deadlineAt = 0;
     const victim = H.players.slice().sort((a, b) => (b.bannedN || 0) - (a.bannedN || 0))[0];
-    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, word: H.wordStats, streak: H.maxStreak,
+    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, word: H.wordStats, mimic: H.mimicStats, streak: H.maxStreak,
       victim: victim && victim.bannedN ? { pid: victim.pid, n: victim.bannedN } : null };
     publish();
   }
 
   function toLobby() {
-    clearTimeout(H.timer);
+    clearTimeout(H.timer); clearTimeout(H.q?.hintT);
     H.phase = 'lobby'; H.q = null; H.reveal = null; H.final = null; H.deadlineAt = 0; H.round = 0;
     H.players = H.players.filter(p => p.online);
     H.players.forEach(p => Object.assign(p, { score: 0, joker: true, wins: 0, hits: 0 }));
@@ -15917,7 +16243,7 @@ window.__launchGate = (() => {
       banned: H.phase === 'question' || H.phase === 'reveal' ? H.banned || {} : {},
       dbl: !!(H.q && H.q.double && H.phase !== 'lobby'),
       ttot: H.phase === 'question' && (H.q?.type === 'spy' || H.q?.type === 'draw') ? H.ttot || 0 : 0,
-      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'word' ? wordPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' ? { type: 'rx', id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
+      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'word' ? wordPublic(H.q) : H.q.type === 'mimic' ? mimicPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' ? { type: 'rx', id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
         ? { type: 'num', id: H.q.id, e: H.q.e, n: H.q.n, p: H.q.p, cat: H.q.cat, u: H.q.u, lo: H.range.lo, hi: H.range.hi }
         : H.q.type === 'quiz'
         ? { type: 'quiz', id: H.q.id, cat: H.q.cat, kind: H.q.kind, opts: H.q.opts, audio: H.q.audio, mc: !!H.q.mc, img: H.q.img || '' }
@@ -16018,6 +16344,8 @@ window.__launchGate = (() => {
       case 'drawsec': drawSecIn(d); break;
       case 'draw': drawMsgIn(d); break;
       case 'wordL': case 'wordOk': case 'wordNo': wordMsgIn(d); break;
+      case 'mimicCard': mimicCardIn(d); break;
+      case 'mimicClip': mimicClipIn(d); break;
       case 'drawClose': toast('🤏 ' + T('drawCloseYou')); Sound.beep(520, 0.12, 'triangle', 0.08); break;
       case 'reject':
         // Andere Spielversion: einmal frisch laden (am Cache vorbei) und automatisch wieder beitreten; hilft es nicht, ist der Host veraltet
@@ -16030,7 +16358,7 @@ window.__launchGate = (() => {
         else overlay(T('kickedTitle'), T('kickedText'), [{ t: 'OK', primary: true }]);
         break;
       }
-      case 'note': if (d.k === 'afkKickedOther' || d.k === 'kickedOther') toast(T(d.k, { who: esc(String(d.who || '')) })); break;
+      case 'note': if (d.k === 'afkKickedOther' || d.k === 'kickedOther' || d.k === 'gameEnded') toast(T(d.k, { who: esc(String(d.who || '')) })); break;
       case 'bye': leaving = true; teardown(true); S = null; mounted = ''; render(); overlay(T('byeTitle'), T('byeText'), [{ t: 'OK', primary: true }]); break;
     }
   }
@@ -16120,6 +16448,8 @@ window.__launchGate = (() => {
     $('#roomChip').hidden = !inRoom;
     $('#leaveBtn').hidden = !inRoom;
     $('#playersBtn').hidden = !(inRoom && role === 'host' && S.phase !== 'lobby');
+    $('#endBtn').hidden = !(inRoom && role === 'host' && S.phase !== 'lobby');
+    $('#endBtn').title = T('endGame');
     $('#playersBtn').title = T('pmTitle');
     $('#reactbar').hidden = !inRoom;
     if (!inRoom && (chat.log.length || chat.open)) resetChat();
@@ -16141,7 +16471,7 @@ window.__launchGate = (() => {
       <section class="screen home">
         <div class="hero">
           <div class="logo-big"><span class="l1">${APP_UI[me.app][1]}</span><span class="l2">CLASH</span></div>
-          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline', word: 'wordTagline' }[me.app])}</p>
+          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline', word: 'wordTagline', price: 'priceTagline', mimic: 'mimicTagline' }[me.app])}</p>
         </div>
         <div class="apps">
           ${APPS.map(a => `<button class="appcard ${a} ${me.app === a ? 'on' : ''}" data-app="${a}">
@@ -16229,7 +16559,8 @@ window.__launchGate = (() => {
       </div>`;
     const catCount = c => window.QUESTIONS.filter(q => c === 'all' || q.cat === c).length;
     const qcatCount = c => QUIZ.filter(q => c === 'all' || q.cat === c).length;
-    const ncatCount = c => (NUMQ.filter(q => c === 'all' || q.cat === c).length);
+    const ncatCount = c => (NUMQ.filter(q => (c === 'all' ? NCATS[q.cat] : q.cat === c)).length);
+    const pcatCount = c => (NUMQ.filter(q => (c === 'all' ? PCATS[q.cat] : q.cat === c)).length);
     const isOn = (sel, k) => (k === 'all' ? !sel.length : sel.includes(k));
     const catBtns = (key, DEF, sel, name, count) => Object.entries(DEF).map(([k, c]) =>
       `<button class="${isOn(sel, k) ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="${key}" data-val="${k}"><span>${c.e}</span>${name(k)}<small>${T('nQuestions', { n: (n => (n === Infinity ? '∞' : n))(k === 'all' && sel.length ? sel.reduce((a, x) => a + count(x), 0) : count(k)) })}</small></button>`).join('');
@@ -16281,6 +16612,22 @@ window.__launchGate = (() => {
               <div class="slabel">${T('drawWords')} <em class="smuted">${T('multiHint')}</em></div>
               <div class="cats">${Object.entries(DRAWCATS).map(([k, c]) => `<button class="${isOn(st.drawcat || [], k) ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="drawcat" data-val="${k}"><span>${c.e}</span>${k === 'all' ? T('spyAllCats') : esc(drawCatName(k))}<small>${T('spyNWords', { n: k === 'all' ? drawTotal : DRAWW[k].w.length })}</small></button>`).join('')}</div>
             </div>`;
+    const mimicSettings = `
+            ${seg('mimicpass', [[1, '1×'], [2, '2×'], [3, '3×']], T('mimicPasses'))}
+            ${seg('time', [[45, '45 s'], [60, '60 s'], [90, '90 s']], T('mimicTime'))}
+            <div class="setting">
+              <div class="slabel">${T('mimicWhat')} <em class="smuted">${T('multiHint')}</em></div>
+              <div class="cats">${Object.entries(MIMIC_KINDS).map(([k, c]) => `<button class="${isOn(st.mimickind || [], k) ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="mimickind" data-val="${k}"><span>${c.e}</span>${mimicKindName(k)}<small>${k === 'all' ? '' : k === 'sing' ? T('hitNSongs', { n: QUIZ.filter(x => x.kind === 'music').length }) : T('mimicNCards', { n: MIMICW[k].length })}</small></button>`).join('')}</div>
+            </div>`;
+    const priceSettings = `
+            ${seg('rounds', [[5, '5'], [10, '10'], [15, '15'], [20, '20'], [30, '30']], T('rounds'))}
+            ${seg('time', [[15, '15 s'], [25, '25 s'], [40, '40 s']], T('time'))}
+            ${teamSeg}
+            ${seg('bans', [[1, '🚫 ' + T('on')], [0, T('off')]], T('setBans'))}
+            <div class="setting">
+              <div class="slabel">${T('category')} <em class="smuted">${T('multiHint')}</em></div>
+              <div class="cats">${catBtns('pcat', PCATS, st.pcat || [], ncatName, pcatCount)}</div>
+            </div>`;
     const wordSettings = `
             <div class="setting">
               <div class="slabel">${T('wordLang')}</div>
@@ -16323,7 +16670,7 @@ window.__launchGate = (() => {
           <div class="card settings">
             <div class="card-head"><h3>${T('settings')}</h3>${host ? '' : `<span class="count">${T('hostOnly')}</span>`}</div>
             ${appSwitch}
-            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : st.app === 'word' ? wordSettings : geo ? geoSettings : `<div class="setting">
+            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : st.app === 'word' ? wordSettings : st.app === 'price' ? priceSettings : st.app === 'mimic' ? mimicSettings : geo ? geoSettings : `<div class="setting">
               <div class="slabel">${T('mode')}</div>
               <div class="cats modes">${Object.entries(MODES).map(([k, m]) => `<button class="${st.mode === k ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="mode" data-val="${k}"><span>${m.e}</span>${T('modes')[k][0]}<small>${T('modes')[k][1]}</small></button>`).join('')}</div>
             </div>
@@ -16346,12 +16693,12 @@ window.__launchGate = (() => {
           </div>
           <div class="card rules">
             <h3>${T('rulesTitle')}</h3>
-            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules', word: 'wordRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
+            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules', word: 'wordRules', price: 'priceRules', mimic: 'mimicRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
           </div>
         </div>
         <div class="lobby-cta">
           ${host
-            ? `<button class="btn primary huge" id="startBtn">${T('start')}</button><div class="hint">${st.app === 'spy' && S.players.length < SPY_MIN ? T('spyMin', { n: SPY_MIN }) : st.app === 'draw' && S.players.length < DRAW_MIN ? T('drawMin') : S.players.length < 2 ? T('alone') : T('allThere')}</div>`
+            ? `<button class="btn primary huge" id="startBtn">${T('start')}</button><div class="hint">${st.app === 'spy' && S.players.length < SPY_MIN ? T('spyMin', { n: SPY_MIN }) : (st.app === 'draw' || st.app === 'mimic') && S.players.length < DRAW_MIN ? T('drawMin').replace('Draw Clash', st.app === 'mimic' ? 'Mimic Clash' : 'Draw Clash') : S.players.length < 2 ? T('alone') : T('allThere')}</div>`
             : `<div class="waiting"><span class="dots"><i></i><i></i><i></i></span> ${T('waitHost')}</div>`}
         </div>
       </section>`;
@@ -16363,7 +16710,7 @@ window.__launchGate = (() => {
     if (host) {
       $$('[data-set]').forEach(b => b.onclick = () => {
         const k = b.dataset.set;
-        const DEF = { cat: CATS, qcat: QCATS, ncat: NCATS, rxg: RXDEF, spycat: SPYCATS, hitcat: HITCATS, drawcat: DRAWCATS }[k];
+        const DEF = { cat: CATS, qcat: QCATS, ncat: NCATS, rxg: RXDEF, spycat: SPYCATS, hitcat: HITCATS, drawcat: DRAWCATS, pcat: PCATS, mimickind: MIMIC_KINDS }[k];
         if (DEF) {
           // Mehrfachauswahl: antippen schaltet um, „Alles gemischt“ setzt zurück
           const val = b.dataset.val;
@@ -16390,7 +16737,7 @@ window.__launchGate = (() => {
 
   function questionShell(q, body, kicker, keep) {
     const isQuiz = q.type === 'quiz';
-    const cat = (isQuiz ? QCATS[q.cat] : isNum(q) ? NCATS[q.cat] : CATS[q.cat]) || CATS.all;
+    const cat = (isQuiz ? QCATS[q.cat] : isNum(q) ? NCATS[q.cat] || PCATS[q.cat] : CATS[q.cat]) || CATS.all;
     const label = q.type === 'cmp' ? `⚖️ ${T('cmpTitle')}` : `${cat.e} ${isQuiz ? qcatName(q.cat) : isNum(q) ? ncatName(q.cat) : catName(q.cat)}`;
     const introE = q.type === 'cmp' ? '⚖️' : isQuiz ? cat.e : q.e;
     return `
@@ -16735,7 +17082,7 @@ window.__launchGate = (() => {
     if (fresh) {
       const keep = G.round === S.round && G.gid === S.gid; // z. B. nach Sprachwechsel: Eingabe behalten
       if (!keep) G = { gid: S.gid, round: S.round, cur: 1, touched: false, locked: S.locked.includes(me.pid), known: false, joker: false, sendT: null };
-      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'word') mountWord(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
+      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'word') mountWord(q, keep); else if (q.type === 'mimic') mountMimic(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
     }
     if (S.locked.includes(me.pid)) G.locked = true;
     if (q.type === 'geo') { updateGeoUi(); updateLockstrip(); return; }
@@ -16744,6 +17091,7 @@ window.__launchGate = (() => {
     if (q.type === 'draw') { drawRender(); return; }
     if (q.type === 'hit') { hitUi(); updateLockstrip(); return; }
     if (q.type === 'word') { wordUi(); updateLockstrip(); return; }
+    if (q.type === 'mimic') { mimicRender(); updateLockstrip(); return; }
     applyBan();
     updateGuessUi();
     updateLockstrip();
@@ -16966,6 +17314,7 @@ window.__launchGate = (() => {
     if (S.q.type === 'hit') return renderHitReveal();
     if (S.q.type === 'draw') return renderDrawReveal();
     if (S.q.type === 'word') return renderWordReveal();
+    if (S.q.type === 'mimic') return renderMimicReveal();
     const q = S.q; const R = S.reveal;
     const isCmp = q.type === 'cmp';
     const tx = qtext(isCmp ? q.tgt.id : q.id);
@@ -17088,7 +17437,7 @@ window.__launchGate = (() => {
     const F = S.final || {};
     const award = (icon, title, info, text) => info && pById(info.pid) ? `<div class="award"><div class="aicon">${icon}</div><div><div class="atitle">${title}</div><div><b>${esc(pById(info.pid).name)}</b> ${text}</div></div></div>` : '';
     const mostWins = S.players.slice().sort((a, b) => b.wins - a.wins)[0];
-    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : S.settings.app === 'word' ? wordAwards(F, award, mostWins) : [
+    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : S.settings.app === 'word' ? wordAwards(F, award, mostWins) : S.settings.app === 'mimic' ? mimicAwards(F, award, mostWins) : [
       award('🎯', T('sharp'), F.best, F.best ? (Math.abs(F.best.v / F.best.a - 1) < 0.005 ? T('sharpExact', { q: esc(qLabel(F.best)) }) : T('sharpOff', { q: esc(qLabel(F.best)), off: offText(F.best.v, F.best.a) })) : ''),
       award('🤡', T('worst'), F.worst, F.worst ? T('worstText', { q: esc(qLabel(F.worst)), g: fmtVal(F.worst, F.worst.v), a: fmtVal(F.worst, F.worst.a, 4) }) : ''),
       F.fast ? award('⚡', T('fast'), F.fast, T('fastText', { q: esc(qLabel(F.fast)), s: num(F.fast.ms / 1000, 2) })) : '',
@@ -18289,11 +18638,11 @@ window.__launchGate = (() => {
   //  (wird von build.js an der Stelle /* @include hit.js */ in game.js eingefügt)
   // =====================================================================
   const HITCATS = { all: { e: '🎲' }, muzik_int: { e: '🌍' }, muzik_tr: { e: '🇹🇷' } };
-  const HIT_ARTIST = 1000, HIT_YEAR = 300, HIT_RANGE = 15;   // richtiger Interpret: 1000 bis 500 je nach Tempo; Jahr: bis 300 Bonus, ab 15 Jahren daneben nichts
+  const HIT_ARTIST = 1000, HIT_YEAR = 300, HIT_RANGE = 25;   // richtiger Interpret: 1000 bis 500 je nach Tempo; Jahr: bis 300 Bonus, gleichmäßig weniger bis 25 Jahre daneben
   const hitArtistPts = (ms, total) => Math.round(HIT_ARTIST - (HIT_ARTIST / 2) * clamp(ms / total, 0, 1));
   const hitPool = cats => QUIZ.filter(x => x.kind === 'music' && x.year > 0 && cats.includes(x.cat));
   const hitSpan = () => { const ys = QUIZ.filter(x => x.kind === 'music' && x.year > 0).map(x => x.year); return [Math.floor(Math.min(...ys) / 10) * 10, new Date().getFullYear()]; };
-  const hitPts = d => (d == null ? 0 : d === 0 ? HIT_YEAR : Math.round(HIT_YEAR * 0.9 * Math.pow(Math.max(0, 1 - d / HIT_RANGE), 1.5)));
+  const hitPts = d => (d == null ? 0 : d === 0 ? HIT_YEAR : Math.round((HIT_YEAR - 20) * Math.max(0, 1 - d / HIT_RANGE)));
 
   // ---------- Host ----------
   function buildHitRounds() {
@@ -18533,7 +18882,7 @@ window.__launchGate = (() => {
   // =====================================================================
   const DRAWW = window.DRAWW || {};
   const DRAWCATS = Object.assign({ all: { e: '🎲' } }, Object.fromEntries(Object.entries(DRAWW).map(([k, v]) => [k, { e: v.e }])));
-  const DRAW_CHOOSE_MS = 12000, DRAW_MIN = 2;
+  const DRAW_CHOOSE_MS = 12000, DRAW_MIN = 2, DRAW_HINT_MS = 5000;
   const DRAW_COLORS = ['#111111', '#ffffff', '#e03131', '#f08c00', '#fcc419', '#2f9e44', '#1c7ed6', '#7048e8', '#e64980', '#8d5524'];
   const DRAW_SIZES = [6, 14, 30];
   const drawCatName = k => (T('drawCats') || {})[k] || k;
@@ -18579,9 +18928,13 @@ window.__launchGate = (() => {
     H.timer = setTimeout(drawTimeout, ms + 300);
     if (step === 'draw') {
       H.q.t0 = Date.now();
-      // Nach der Hälfte und nach drei Vierteln der Zeit je einen Buchstaben aufdecken
-      const hint = () => { if (H.phase !== 'question' || H.q?.type !== 'draw' || H.q.step !== 'draw') return; drawReveal(); publish(); };
-      H.q.hintT = setTimeout(() => { hint(); H.q.hintT = setTimeout(hint, ms / 4); }, ms / 2);
+      // Alle 5 Sekunden einen Buchstaben als Hilfe aufdecken
+      const q = H.q, hint = () => {
+        if (H.phase !== 'question' || H.q !== q || q.step !== 'draw') return;
+        drawReveal(); publish();
+        q.hintT = setTimeout(hint, DRAW_HINT_MS);
+      };
+      q.hintT = setTimeout(hint, DRAW_HINT_MS);
     }
     publish();
   }
@@ -18589,8 +18942,8 @@ window.__launchGate = (() => {
     const q = H.q;
     [0, 1].forEach(li => {
       const word = drawWord(q.cat, q.w, li), letters = [...word].map((ch, i) => (/[\p{L}\p{N}]/u.test(ch) && !q.rev[li].includes(i) ? i : -1)).filter(i => i >= 0);
-      // Nie mehr als die Hälfte verraten
-      if (letters.length > [...word].filter(ch => /[\p{L}\p{N}]/u.test(ch)).length / 2) q.rev[li].push(letters[Math.floor(Math.random() * letters.length)]);
+      // Ein Buchstabe bleibt immer verdeckt
+      if (letters.length > 1) q.rev[li].push(letters[Math.floor(Math.random() * letters.length)]);
     });
   }
   // Wort einzeln zustellen: Zeichner (Auswahl bzw. Wort), wer es erraten hat (Wort), alle anderen nichts
@@ -19151,6 +19504,300 @@ window.__launchGate = (() => {
     ].join('');
   }
 
+  // =====================================================================
+  //  MIMIC CLASH: Einer spielt vor (Filmszene, Figur nachmachen oder Lied vorsingen), alle anderen raten.
+  //  Die Karte sieht nur der Vorspieler. Wer nicht im selben Raum ist, kann eine Sprachaufnahme schicken.
+  //  Raten: 4 Antworten, ein Versuch, je schneller desto mehr Punkte; der Vorspieler punktet für jeden Treffer.
+  //  (wird von build.js an der Stelle /* @include mimic.js */ in game.js eingefügt)
+  // =====================================================================
+  const MIMICW = window.MIMICW || {};
+  const MIMIC_KINDS = { all: { e: '🎲' }, scene: { e: '🎬' }, imit: { e: '🎭' }, sing: { e: '🎤' } };
+  const MIMIC_MIN = 2, MIMIC_CLIP_S = 15, MIMIC_CHUNK = 12000;
+  const mimicKindName = k => (T('mimicKinds') || {})[k] || k;
+  // Karte: { kind, i } für scene/imit (Index in MIMICW), { kind: 'sing', id } für Lieder
+  function mimicAnswer(c, li = LI()) {
+    if (c.kind === 'sing') { const it = QZBYID[c.id]; return it ? `${it.artist} – ${it.title}` : '?'; }
+    const r = MIMICW[c.kind]?.[c.i]; return r ? r[3 + li] : '?';
+  }
+  function mimicTask(c, li = LI()) {
+    if (c.kind === 'sing') { const it = QZBYID[c.id]; return T('mimicSingTask', { s: it ? `${it.artist} – ${it.title}` : '?' }); }
+    const r = MIMICW[c.kind]?.[c.i]; return r ? r[1 + li] : '?';
+  }
+  const mimicEmoji = c => (c.kind === 'sing' ? '🎤' : MIMICW[c.kind]?.[c.i]?.[0] || '🎭');
+
+  // ---------- Host ----------
+  function buildMimicRounds() {
+    const on = shuffle(H.players.filter(p => p.online).map(p => p.pid)), rounds = [];
+    for (let k = 0; k < (H.settings.mimicpass || 1); k++) for (const pid of on) rounds.push({ type: 'mimic', actor: pid });
+    return rounds;
+  }
+  const mimicKinds = () => { const sel = pickedCats(H.settings.mimickind || [], MIMIC_KINDS); return sel.length ? sel : ['scene', 'imit', 'sing']; };
+  // Neue Karte samt 3 falschen Antworten derselben Art
+  function mimicDeal(kind) {
+    if (kind === 'sing') {
+      const songs = shuffle(QUIZ.filter(x => x.kind === 'music'));
+      const it = songs.find(x => !H.used.has('mimic-' + x.id)) || songs[0];
+      const opts = [it];
+      for (const x of songs) { if (opts.length === 4) break; if (x.cat === it.cat && !opts.some(o => o.artist === x.artist)) opts.push(x); }
+      const order = shuffle(opts.map(x => ({ kind: 'sing', id: x.id })));
+      return { card: { kind: 'sing', id: it.id }, opts: order, ans: order.findIndex(o => o.id === it.id), key: 'mimic-' + it.id };
+    }
+    const list = MIMICW[kind], idx = shuffle([...list.keys()]);
+    const i = idx.find(k => !H.used.has(`mimic-${kind}-${k}`)) ?? idx[0];
+    const order = shuffle([i, ...idx.filter(k => k !== i).slice(0, 3)]).map(k => ({ kind, i: k }));
+    return { card: { kind, i }, opts: order, ans: order.findIndex(o => o.i === i), key: `mimic-${kind}-${i}` };
+  }
+  function startMimicRound(spec) {
+    let actor = findP(spec.actor)?.online ? spec.actor : null;
+    if (!actor) {
+      const done = {}; H.order.slice(0, H.round - 1).forEach(r => { done[r.actor] = (done[r.actor] || 0) + 1; });
+      actor = H.players.filter(p => p.online).sort((a, b) => (done[a.pid] || 0) - (done[b.pid] || 0))[0]?.pid;
+      if (!actor) return finish();
+      spec.actor = actor;
+    }
+    const kinds = mimicKinds(), d = mimicDeal(kinds[Math.floor(Math.random() * kinds.length)]);
+    H.used.add(d.key);
+    H.q = { type: 'mimic', id: `mimic-${H.gid || 0}-${H.round}`, actor, card: d.card, opts: d.opts, ans: d.ans, skips: 0, picks: {}, clip: 0, t0: 0 };
+    H.range = null; H.banned = {}; H.guesses = {}; H.reveal = null; H.phase = 'question';
+    const ms = H.settings.time * 1000 + INTRO_MS;
+    H.ttot = 0; H.deadlineAt = Date.now() + ms; H.qStart = Date.now() + INTRO_MS; H.q.t0 = H.qStart;
+    clearTimeout(H.timer); H.timer = setTimeout(endMimicRound, ms + 300);
+    publish();
+    mimicSecret();
+  }
+  // Die Karte bekommt nur der Vorspieler (auch nach einer Neuverbindung)
+  function mimicSecret(only) {
+    const q = H.q; if (!q || q.type !== 'mimic') return;
+    if (only && only !== q.actor) return;
+    sendTo(q.actor, { t: 'mimicCard', gid: H.gid || 0, r: H.round, card: q.card, skips: q.skips });
+  }
+  const mimicGuessers = () => H.players.filter(p => p.online && p.pid !== H.q.actor);
+  function mimicCheck() {
+    const q = H.q; if (H.phase !== 'question' || q?.type !== 'mimic') return;
+    if (!findP(q.actor)?.online) return endMimicRound();
+    const g = mimicGuessers();
+    if (g.length && g.every(p => q.picks[p.pid])) { clearTimeout(H.timer); H.timer = setTimeout(endMimicRound, 900); }
+  }
+  function mimicIn(pid, d) {
+    const q = H.q;
+    if (pid === q.actor) {
+      // Einmal pro Runde eine neue Karte, solange noch niemand geraten hat
+      if (d.a === 'skip' && q.skips < 1 && !Object.keys(q.picks).length) {
+        const kinds = mimicKinds(), nd = mimicDeal(kinds[Math.floor(Math.random() * kinds.length)]);
+        H.used.add(nd.key); Object.assign(q, { card: nd.card, opts: nd.opts, ans: nd.ans, skips: q.skips + 1 });
+        publish(); return mimicSecret();
+      }
+      // Sprachaufnahme in Stücken weiterreichen (JSON-Kanal verträgt keine großen Nachrichten)
+      if (d.a === 'clip' && typeof d.data === 'string' && d.data.length <= MIMIC_CHUNK && +d.n <= 60) {
+        const msg = { t: 'mimicClip', gid: H.gid || 0, r: H.round, id: String(d.id).slice(0, 16), i: +d.i, n: +d.n, mime: String(d.mime || '').slice(0, 40), data: d.data };
+        for (const [p, c] of conns) { if (p !== q.actor) { try { if (c.open) c.send(msg); } catch { /* ignore */ } } }
+        if (me.pid !== q.actor) mimicClipIn(msg);
+        if (+d.i === +d.n - 1) { q.clip++; publish(); }
+      }
+      return;
+    }
+    if (d.a === 'pick' && !q.picks[pid]) {
+      const pick = Math.floor(+d.pick); if (!(pick >= 0 && pick < q.opts.length)) return;
+      q.picks[pid] = { pick, t: Date.now() };
+      H.guesses[pid] = { locked: true };
+      publish(); return mimicCheck();
+    }
+  }
+  function endMimicRound() {
+    clearTimeout(H.timer);
+    const q = H.q, before = rankOf(H.players), res = [], total = H.settings.time * 1000;
+    H.mimicStats = H.mimicStats || {};
+    const st = pid => (H.mimicStats[pid] = H.mimicStats[pid] || { fans: 0, right: 0, fast: null });
+    const guessers = H.players.filter(p => p.pid !== q.actor && (p.online || q.picks[p.pid]));
+    let right = 0;
+    for (const p of H.players) {
+      if (p.pid === q.actor) continue;
+      const g = q.picks[p.pid];
+      if (!g) { if (p.online) res.push({ pid: p.pid, pick: null, ok: false, ms: null, pts: 0 }); continue; }
+      const ok = g.pick === q.ans, ms = clamp(g.t - q.t0, 0, total);
+      const pts = ok ? Math.round(300 + 700 * (1 - ms / total)) : 0;
+      if (ok) { right++; const s = st(p.pid); s.right++; if (s.fast == null || ms < s.fast) s.fast = ms; }
+      res.push({ pid: p.pid, pick: g.pick, ok, ms, pts });
+    }
+    const rights = res.filter(r => r.ok);
+    if (rights.length) { const m = Math.min(...rights.map(r => r.ms)); rights.filter(r => r.ms === m).forEach(r => { r.crown = true; r.pts += 100; }); }
+    // Vorspieler: Punkte nach Anteil der Treffer (gut gespielt = viele erraten es)
+    const apts = right ? Math.round(200 + 600 * right / Math.max(1, guessers.length)) : 0;
+    res.unshift({ pid: q.actor, actor: true, n: right, pts: apts });
+    st(q.actor).fans += right;
+    roundExtras(res.filter(r => !r.actor), r => r.ok);
+    for (const r of res) {
+      const p = findP(r.pid); if (!p) continue;
+      p.score += r.pts;
+      if (r.crown) p.wins++;
+      if (r.ok) p.hits++;
+    }
+    const after = rankOf(H.players);
+    for (const r of res) { r.total = findP(r.pid)?.score || 0; r.move = before[r.pid] - after[r.pid]; }
+    const rank = r => (r.actor ? -1 : r.ok ? r.ms : 1e9);
+    res.sort((a, b) => rank(a) - rank(b));
+    H.reveal = { actor: q.actor, card: q.card, opts: q.opts, ans: q.ans, res };
+    H.phase = 'reveal'; H.ttot = 0;
+    H.deadlineAt = Date.now() + REVEAL_MS;
+    H.timer = setTimeout(advance, REVEAL_MS);
+    publish();
+  }
+  const mimicPublic = q => ({ type: 'mimic', id: q.id, actor: q.actor, kind: q.card.kind, opts: q.opts, picked: Object.keys(q.picks), clip: q.clip, skips: q.skips });
+
+  // ---------- Client ----------
+  let mimicCard = null;
+  const myCard = () => (mimicCard && S && mimicCard.gid === (S.gid || 0) && mimicCard.r === S.round ? mimicCard : null);
+  const clips = {};
+  function mimicCardIn(d) { mimicCard = d; if (S?.phase === 'question' && S.q?.type === 'mimic') mimicRender(true); }
+  function mimicClipIn(m) {
+    if (!S || `${m.gid}|${m.r}` !== `${S.gid || 0}|${S.round}`) return;
+    const c = clips[m.id] = clips[m.id] || { parts: [], n: m.n, mime: m.mime };
+    c.parts[m.i] = m.data;
+    if (c.parts.filter(Boolean).length === c.n) {
+      const bin = atob(c.parts.join('')), buf = new Uint8Array(bin.length);
+      for (let k = 0; k < bin.length; k++) buf[k] = bin.charCodeAt(k);
+      G.mimicClip = URL.createObjectURL(new Blob([buf], { type: c.mime || 'audio/webm' }));
+      delete clips[m.id];
+      Sound.pop(); toast('🎙️ ' + T('mimicClipNew'));
+      mimicRender(true);
+    }
+  }
+  const isActor = () => S?.q?.actor === me.pid;
+  function mountMimic(q, keep) {
+    if (!keep) { G.mimicClip = null; G.mimicPick = null; }
+    const actor = pById(q.actor);
+    app().innerHTML = `
+      <section class="screen mimicq">
+        <div class="gamebar">
+          <div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div>
+          <div class="pill mimicbrand">🎭 MIMIC CLASH</div>
+          <div class="pill mimickind" id="mimicKind"></div>
+          ${timerHtml()}
+        </div>
+        <div class="card mimicstage" id="mimicStage"></div>
+        <div class="lockstrip" id="lockstrip"></div>
+        ${keep ? '' : `<div class="intro" id="intro"><div><small>${T('roundOf', { r: S.round, n: S.total })}</small><b>🎭</b><em>${T('mimicIntro', { name: esc(actor?.name || '?') })}</em></div></div>`}
+      </section>`;
+    setTimeout(() => { const el = $('#intro'); if (el) el.remove(); }, keep ? 0 : INTRO_MS);
+    G.msig = '';
+    mimicRender(true);
+  }
+  function mimicRender(force) {
+    const q = S?.q; if (!q || q.type !== 'mimic' || !$('#mimicStage')) return;
+    const card = myCard(), actor = pById(q.actor), mine = isActor();
+    const sig = JSON.stringify([q.kind, q.opts, q.picked, q.clip, q.skips, card, G.mimicPick, !!G.mimicClip, G.rec, window.I18N.lang]);
+    if (!force && sig === G.msig) return;
+    G.msig = sig;
+    $('#mimicKind').textContent = `${MIMIC_KINDS[q.kind]?.e || ''} ${mimicKindName(q.kind)}`;
+    const st = $('#mimicStage');
+    if (mine) {
+      // Vorspieler: geheime Karte, Aufnahme, neue Karte
+      st.innerHTML = card ? `
+        <div class="mcard"><small>${T('mimicYouAct')}</small><div class="mc-e">${mimicEmoji(card.card)}</div>
+          <b class="mc-task">${esc(mimicTask(card.card))}</b>
+          <span class="mc-ans">${T('mimicAnswerIs')} <b>${esc(mimicAnswer(card.card))}</b></span></div>
+        <p class="mhint">${T('mimicActHint')}</p>
+        <div class="mbtns2">
+          <button class="btn primary" id="mimicRec">${G.rec ? `⏹️ ${T('mimicStop')}` : `🎙️ ${T('mimicRec', { s: MIMIC_CLIP_S })}`}</button>
+          ${q.skips < 1 && !q.picked.length ? `<button class="btn" id="mimicSkip">🔄 ${T('mimicSkip')}</button>` : ''}
+        </div>
+        <small class="mhint">${q.clip ? T('mimicClipSent', { n: q.clip }) : T('mimicRecHint')} · ${T('mimicGuessed', { n: q.picked.length, m: S.players.filter(p => p.online && p.pid !== me.pid).length })}</small>`
+        : `<p class="mhint"><span class="dots"><i></i><i></i><i></i></span> ${T('mimicWaitCard')}</p>`;
+      const rb = $('#mimicRec'); if (rb) rb.onclick = () => (G.rec ? mimicRecStop() : mimicRecStart());
+      const sk = $('#mimicSkip'); if (sk) sk.onclick = () => { sk.disabled = true; send({ t: 'guess', a: 'skip' }); };
+      return;
+    }
+    const picked = q.picked.includes(me.pid);
+    st.innerHTML = `
+      <div class="mwho" style="--pc:${actor?.color || '#fff'}"><span>${actor?.avatar || '🎭'}</span><b>${T('mimicActing', { name: esc(actor?.name || '?') })}</b><small>${T('mimicWhatIs')[q.kind] || ''}</small></div>
+      ${G.mimicClip ? `<div class="mclip"><button class="btn primary" id="mimicPlay">▶️ ${T('mimicPlay')}</button><audio id="mimicAudio" src="${G.mimicClip}" controls preload="auto"></audio></div>` : q.clip ? '' : `<p class="mhint">${T('mimicLiveHint')}</p>`}
+      <div class="mopts" id="mimicOpts">${q.opts.map((o, i) => `<button class="mopt ${G.mimicPick === i ? 'picked' : ''}" data-i="${i}" ${picked ? 'disabled' : ''}><kbd>${i + 1}</kbd><span>${esc(mimicAnswer(o))}</span></button>`).join('')}</div>
+      <p class="mhint">${picked ? T('lockedShort') : T('mimicPickHint')}</p>`;
+    $$('#mimicOpts .mopt').forEach(b => b.onclick = () => mimicPickIt(+b.dataset.i));
+    const au = $('#mimicAudio'), pb = $('#mimicPlay');
+    if (au && pb) {
+      au.volume = Sound.vol; au.muted = Sound.muted;
+      pb.onclick = () => { au.currentTime = 0; au.play().catch(() => {}); };
+      // Neue Aufnahme gleich einmal abspielen (klappt nur, wenn der Browser es erlaubt)
+      if (G.clipAuto !== G.mimicClip) { G.clipAuto = G.mimicClip; au.play().catch(() => {}); }
+    }
+  }
+  function mimicPickIt(i) {
+    const q = S?.q; if (!q || q.type !== 'mimic' || isActor() || q.picked.includes(me.pid) || G.mimicPick != null) return;
+    G.mimicPick = i; send({ t: 'guess', a: 'pick', pick: i }); Sound.lock(); mimicRender(true);
+  }
+  document.addEventListener('keydown', e => {
+    if (!S || S.phase !== 'question' || S.q?.type !== 'mimic' || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) return;
+    if (/^[1-4]$/.test(e.key)) mimicPickIt(+e.key - 1);
+  });
+  // Sprachaufnahme (für Spieler, die nicht im selben Raum sind): max. 15 s, danach automatisch senden
+  async function mimicRecStart() {
+    if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('🎙️ ' + T('mimicNoMic')); return; }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const mime = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm'].find(m => MediaRecorder.isTypeSupported(m)) || '';
+      const rec = new MediaRecorder(stream, mime ? { mimeType: mime, audioBitsPerSecond: 32000 } : undefined), chunks = [];
+      rec.ondataavailable = e => { if (e.data.size) chunks.push(e.data); };
+      rec.onstop = async () => {
+        stream.getTracks().forEach(t => t.stop());
+        G.rec = null; clearTimeout(G.recT);
+        const blob = new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' });
+        const b64 = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.readAsDataURL(blob); });
+        const id = Date.now().toString(36), n = Math.ceil(b64.length / MIMIC_CHUNK);
+        if (!n || n > 60) { toast('🎙️ ' + T('mimicNoMic')); mimicRender(true); return; }
+        for (let k = 0; k < n; k++) send({ t: 'guess', a: 'clip', id, i: k, n, mime: blob.type, data: b64.slice(k * MIMIC_CHUNK, (k + 1) * MIMIC_CHUNK) });
+        toast('🎙️ ' + T('mimicSent')); mimicRender(true);
+      };
+      rec.start(); G.rec = rec; Sound.pop();
+      G.recT = setTimeout(() => { if (G.rec === rec) rec.stop(); }, MIMIC_CLIP_S * 1000);
+      mimicRender(true);
+    } catch { toast('🎙️ ' + T('mimicNoMic')); }
+  }
+  function mimicRecStop() { try { G.rec?.stop(); } catch { /* ignore */ } }
+
+  function renderMimicReveal() {
+    const R = S.reveal, actor = pById(R.actor);
+    const rows = R.res.map((r, i) => {
+      const p = pById(r.pid); if (!p) return '';
+      const mv = r.move > 0 ? `<i class="up">▲${r.move}</i>` : r.move < 0 ? `<i class="down">▼${-r.move}</i>` : '';
+      const tip = r.actor ? `🎭 ${T('mimicFans', { n: r.n })}` : r.pick == null ? T('noAnswer') : `${r.ok ? '✓' : '✗'} ${esc(mimicAnswer(R.opts[r.pick]))}${r.ok ? ` · ${num(r.ms / 1000, 1)} s` : ''}`;
+      return `<div class="rrow ${p.pid === me.pid ? 'me' : ''}" style="--pc:${p.color};animation-delay:${0.5 + i * 0.08}s">
+        <div class="rk">${r.actor ? '🎭' : r.ok ? i : '–'}</div><div class="ra">${p.avatar}</div>
+        <div class="rn"><b>${esc(p.name)}</b><div class="tags">${r.actor ? `<span class="tag hit">${T('mimicActor')}</span>` : ''}${r.crown ? `<span class="tag crown">⚡ ${T('drawFirst')}</span>` : ''}</div></div>
+        <div class="rg ${r.actor || r.ok ? 'ok' : 'no'}">${tip}</div>
+        <div class="rp">+${r.pts}</div><div class="rt">${r.total}${mv}</div></div>`;
+    }).join('');
+    app().innerHTML = `
+      <section class="screen reveal mimicrev">
+        <div class="gamebar"><div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div><div class="pill mimicbrand">🎭 MIMIC CLASH</div>${timerHtml()}</div>
+        <div class="card mimicsol">
+          <div class="mc-e">${mimicEmoji(R.card)}</div>
+          <small>${T('mimicWas', { name: esc(actor?.name || '?') })}</small>
+          <b class="msolw">${esc(mimicAnswer(R.card))}</b>
+          <p class="mhint">${esc(mimicTask(R.card))}</p>
+        </div>
+        <div class="card results">
+          <div class="rrow head"><div class="rk">#</div><div class="ra"></div><div class="rn">${T('thPlayer')}</div><div class="rg">${T('hitTip')}</div><div class="rp">${T('thPoints')}</div><div class="rt">${T('thTotal')}</div></div>
+          ${rows}
+        </div>
+        <div class="reveal-foot" id="revealFoot"></div>
+      </section>`;
+    if (R.res.some(r => r.pid === me.pid && r.ok)) { confetti(); Sound.win(); }
+    renderRevealFooter();
+  }
+  function mimicAwards(F, award, mostWins) {
+    const st = Object.entries(F.mimic || {});
+    const top = f => { const e = st.filter(([, s]) => f(s) > 0).sort((a, b) => f(b[1]) - f(a[1]))[0]; return e ? { pid: e[0], n: f(e[1]) } : null; };
+    const star = top(s => s.fans), right = top(s => s.right);
+    const fast = st.filter(([, s]) => s.fast != null).sort((a, b) => a[1].fast - b[1].fast)[0];
+    return [
+      star ? award('🌟', T('mimicStarA'), star, T('mimicStarX', { n: star.n })) : '',
+      fast ? award('⚡', T('drawFastA'), { pid: fast[0] }, T('mimicFastX', { s: num(fast[1].fast / 1000, 1) })) : '',
+      right ? award('🔎', T('mimicRightA'), right, T('mimicRightX', { n: right.n })) : '',
+      mostWins && mostWins.wins ? award('👑', T('king'), { pid: mostWins.pid }, T('kingText', { n: mostWins.wins })) : '',
+    ].join('');
+  }
+
 
   // ---------- Reaktionen ----------
   function showReaction(pid, e) {
@@ -19329,6 +19976,7 @@ window.__launchGate = (() => {
     document.addEventListener('click', e => { const pop = $('#volPop'); if (!pop.hidden && !pop.contains(e.target)) pop.hidden = true; });
     $('#leaveBtn').onclick = () => leave(false);
     $('#playersBtn').onclick = playersPanel;
+    $('#endBtn').onclick = () => { if (role !== 'host' || !H || H.phase === 'lobby') return; overlay(T('endGame'), T('endGameQ'), [{ t: '🏁 ' + T('endGameYes'), primary: true, fn: () => { if (H && H.phase !== 'lobby') { broadcast({ t: 'note', k: 'gameEnded', who: '' }); onClientMsg({ t: 'note', k: 'gameEnded', who: '' }); toLobby(); } } }, { t: T('cancel') }]); };
     $('#roomChip').onclick = () => S && copy(inviteLink() || S.code, inviteLink() ? T('inviteCopied') : T('codeCopied'));
     $('#langBtn').onclick = () => {
       const inp = $('#nameIn'); if (inp) me.name = inp.value.replace(/\s+/g, ' ').trim().slice(0, 16);
