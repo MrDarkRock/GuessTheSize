@@ -1920,6 +1920,17 @@ body.mimic-app .bg i:nth-child(3) { background: #c77dff; opacity: .2; }
 .btn.pmend { border-color: rgba(255, 110, 130, .5); color: #ff9aa8; }
 @media (max-width: 400px) { #endBtn { display: none; } }
 .mclip { display: grid; gap: 8px; justify-items: center; width: 100%; }
+.mc-title { font-family: var(--head); font-size: clamp(22px, 3.6vw, 30px); line-height: 1.15; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.mcard .mc-task { font-size: clamp(16px, 2.4vw, 19px); font-weight: 600; line-height: 1.35; }
+.mrate { display: grid; gap: 8px; justify-items: center; padding: 14px 18px; border-radius: 18px; border: 1px solid var(--line, rgba(255,255,255,.12)); }
+.mrate.now { border-color: color-mix(in srgb, var(--acc2) 70%, transparent); box-shadow: 0 0 28px color-mix(in srgb, var(--acc2) 30%, transparent); }
+.mstars { display: flex; gap: 6px; }
+.mstar { font-size: clamp(38px, 9vw, 52px); line-height: 1; background: none; border: 0; cursor: pointer; color: rgba(255,255,255,.18); transition: transform .12s, color .12s; padding: 2px; }
+.mstar.on { color: #ffd166; text-shadow: 0 0 18px rgba(255, 209, 102, .55); }
+.mstar:hover { transform: scale(1.15); }
+.mst { color: #ffd166; letter-spacing: 1px; }
+.mscore { margin: 0; font-size: 18px; } .mscore b { color: var(--acc1); }
+.msolw { color: #ffd166; -webkit-text-fill-color: #ffd166; letter-spacing: 4px; }
 </style>
 </head>
 <body>
@@ -2138,24 +2149,28 @@ window.I18N = (() => {
         '📌 Alle Preise sind echte, recherchierte Preise aus Deutschland (UVP, Grundpreis oder Durchschnitt, steht in der Frage).',
       ],
       pcats: { all: 'Alles gemischt', p_alltag: 'Supermarkt & Alltag', p_haushalt: 'Haushalt & Möbel', p_technik: 'Technik & Geräte', p_werkzeug: 'Werkzeug & Material', p_fahrzeug: 'Autos & Fahrzeuge', p_wohnen: 'Haus & Wohnen', p_luxus: 'Luxus & Kurioses' },
-      mimicTagline: 'Einer spielt vor, alle raten: Filmszenen, Figuren nachmachen oder Lieder vorsingen. Live am Tisch oder per Sprachaufnahme.<br><b>Bühne frei, wer errät es zuerst?</b>',
+      mimicTagline: 'Spiel berühmte Film- und Serienszenen nach, mach Figuren nach oder sing einen Hit. Die anderen geben Sterne.<br><b>Nicht raten, bewerten: Wer überzeugt am meisten?</b>',
       mimicRules: [
-        '🎭 Reihum ist jeder einmal dran und bekommt eine <b>geheime Karte</b>: eine Filmszene, eine Figur zum Nachmachen oder ein Lied zum Vorsingen.',
-        '🎙️ Spielt ihr zusammen am Tisch, einfach vorspielen. Seid ihr verteilt (z. B. im Call), kann der Vorspieler eine <b>Sprachaufnahme</b> bis 15 s an alle schicken.',
-        '🔢 Die anderen wählen aus <b>4 Antworten</b>: ein Klick, ein Versuch. Je schneller richtig, desto mehr Punkte (bis 1000, Schnellster +100).',
-        '🌟 Der Vorspieler bekommt Punkte, wenn viele es erraten. Einmal pro Runde darf er die Karte tauschen, solange noch keiner geraten hat.',
+        '🎭 Reihum ist jeder dran und bekommt eine Karte, die <b>alle sehen</b>: eine berühmte Film- oder Serienszene, ein Musikmoment aus Film und Fernsehen (z. B. Bohemian Rhapsody aus Wayne’s World), eine Figur (z. B. Kamehameha) oder ein Lied.',
+        '🎧 Bei einem Lied kann nur der Sänger den Song vorher kurz anhören. Seid ihr nicht am selben Ort, schickt er eine <b>Sprachaufnahme</b> bis 20 s.',
+        '⭐ Die anderen bewerten den Auftritt mit <b>1 bis 5 Sternen</b> (schon während des Auftritts, bis zum Ende änderbar). Mit „Fertig“ beendet der Vorspieler seinen Auftritt.',
+        '🏆 Punkte = Durchschnitt × 200 (5 Sterne = 1000). Wer am Ende die meisten Punkte hat, gewinnt.',
       ],
-      mimicKinds: { all: 'Alles gemischt', scene: 'Filmszenen', imit: 'Figuren nachmachen', sing: 'Lieder vorsingen' },
-      mimicWhatIs: { scene: 'Welcher Film oder welche Serie ist das?', imit: 'Wen macht er nach?', sing: 'Welches Lied ist das?' },
-      mimicPasses: 'Jeder ist dran', mimicTime: 'Zeit pro Runde', mimicWhat: 'Karten', mimicNCards: '{n} Karten',
-      mimicIntro: '{name} spielt vor', mimicYouAct: 'Du bist dran! Spiel das vor:', mimicAnswerIs: 'Die anderen müssen erraten:',
-      mimicActHint: 'Nicht den Titel sagen! Spiel es vor, mach die Stimme nach oder sing.', mimicSingTask: 'Sing oder summ das Lied (ohne den Titel zu verraten): {s}',
-      mimicRec: 'Aufnahme senden (max. {s} s)', mimicStop: 'Stopp und senden', mimicSkip: 'Andere Karte', mimicRecHint: 'Aufnahme nur nötig, wenn ihr nicht am selben Ort seid.',
-      mimicClipSent: '{n}× Aufnahme gesendet', mimicGuessed: '{n} von {m} haben geraten', mimicWaitCard: 'Deine Karte kommt …',
-      mimicActing: '{name} spielt vor', mimicLiveHint: 'Schau und hör genau hin. Ist der Vorspieler nicht bei dir, kommt gleich eine Sprachaufnahme.',
-      mimicPickHint: 'Ein Klick, ein Versuch: je schneller, desto mehr Punkte.', mimicClipNew: 'Neue Sprachaufnahme', mimicPlay: 'Sprachnachricht abspielen', mimicNoMic: 'Mikrofon nicht verfügbar oder nicht erlaubt.', mimicSent: 'Aufnahme gesendet',
-      mimicWas: '{name} hat vorgespielt:', mimicFans: '{n}× erraten', mimicActor: 'Vorspieler',
-      mimicStarA: 'Bühnenstar', mimicStarX: 'wurde {n}× erraten.', mimicFastX: 'erriet einen Auftritt nach {s} s.', mimicRightA: 'Durchschauer', mimicRightX: 'lag {n}× richtig.',
+      mimicKinds: { all: 'Alles gemischt', scene: 'Filmszenen', series: 'Serienszenen', music: 'Musikszenen', imit: 'Figuren & Stimmen', sing: 'Lieder singen' },
+      mimicPasses: 'Jeder ist dran', mimicTime: 'Zeit pro Auftritt', mimicWhat: 'Karten', mimicNCards: '{n} Karten',
+      mimicIntro: 'Bühne frei für {name}', mimicYouAct: 'Du bist dran! Spiel das vor:', mimicActing: '{name} spielt vor:',
+      mimicActHint: 'Gib alles: Stimme, Mimik, Gestik. Wenn du fertig bist, drück „Fertig“.', mimicSingTask: 'Sing den Refrain so gut (oder so lustig) du kannst!',
+      mimicDone: 'Fertig', mimicRec: 'Sprachaufnahme (max. {s} s)', mimicStop: 'Stopp und senden', mimicSkip: 'Andere Karte', mimicRecHint: 'Aufnahme nur nötig, wenn ihr nicht am selben Ort seid.',
+      mimicClipSent: '{n}× Aufnahme gesendet', mimicBeingRated: 'Die anderen bewerten dich … ({n} von {m})',
+      mimicHear: 'Song kurz anhören ({s} s)', mimicHearHint: 'Nur du hörst den Ausschnitt.', mimicHearLoad: 'Lade …', mimicHearOn: '🔊 Läuft, nur bei dir.', mimicHearFail: 'Kein Ausschnitt gefunden.',
+      mimicLiveHint: 'Schau und hör zu. Ist der Vorspieler nicht bei dir, kommt gleich eine Sprachaufnahme.',
+      mimicRateNow: 'Jetzt bewerten!', mimicRateEarly: 'Deine Bewertung', mimicRateHint: 'Tippe auf die Sterne (oder Taste 1–5).', mimicRateChange: 'bis zum Ende änderbar',
+      mimicRateLbl: ['Naja …', 'Geht so', 'Gut', 'Sehr gut', 'Oscarreif!'],
+      mimicVerdict: ['Das war mutig. 😅', 'Da geht noch was.', 'Solider Auftritt!', 'Starke Show! 👏', 'Oscarreif! 🏆'],
+      mimicClipNew: 'Neue Sprachaufnahme', mimicPlay: 'Sprachnachricht abspielen', mimicNoMic: 'Mikrofon nicht verfügbar oder nicht erlaubt.', mimicSent: 'Aufnahme gesendet',
+      mimicWas: '{name} als „{t}“', mimicNoRates: 'Keine Bewertungen', mimicActor: 'Auftritt', mimicJury: 'Jury', mimicRating: 'Bewertung',
+      mimicStarA: 'Bühnenstar', mimicStarX: 'bekam im Schnitt {s} Sterne.', mimicTopA: 'Bester Auftritt', mimicTopX: 'holte in einer Runde {s} Sterne.',
+      mimicHardA: 'Strengste Jury', mimicSoftA: 'Herz der Jury', mimicGaveX: 'gab im Schnitt {s} Sterne.',
       endGame: 'Spiel beenden', endGameQ: 'Das laufende Spiel beenden? Alle kommen zurück in die Lobby, der Raum und alle Spieler bleiben.', endGameYes: 'Beenden', cancel: 'Abbrechen', gameEnded: '🏁 Der Host hat das Spiel beendet.',
       hitTagline: 'Ein Song-Ausschnitt läuft: <b>Wer singt das?</b> Bonus, wenn du auch das Jahr triffst. Von Elvis bis heute, Welthits und türkische Hits.<br><b>Wer die Musikgeschichte im Ohr hat, gewinnt.</b>',
       hitRules: [
@@ -2241,7 +2256,7 @@ window.I18N = (() => {
       youBanned: '{who} hat dich gebannt!', youBannedSub: 'Diese Runde setzt du aus. Rache ist süß …',
       streakT: 'Heißer Lauf', streakX: 'hatte {n} starke Runden in Folge.', victimT: 'Prügelknabe', victimX: 'wurde {n}× gebannt.',
       setBans: 'Bann (pro 5 Runden 1×)', setBonus: 'Bonusrunden & Serien', on: 'an', off: 'aus',
-      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret erkennen, Jahr schätzen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen', price: 'Was kostet das? Echte Preise schätzen', mimic: 'Vorspielen, nachmachen, vorsingen: alle raten' }, isNew: 'NEU',
+      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret erkennen, Jahr schätzen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen', price: 'Was kostet das? Echte Preise schätzen', mimic: 'Szenen nachspielen, singen: die anderen geben Sterne' }, isNew: 'NEU',
       geoTagline: 'Du landest irgendwo auf der Welt. Schau dich um, lauf die Straße entlang und tipp auf der Karte, wo du bist.<br><b>Wer am nächsten dran ist, gewinnt. 2 bis 10 Spieler.</b>',
       chooseGame: 'Spiel', geoRegion: 'Region',
       geoRegions: { world: 'Ganze Welt', eu: 'Europa', am: 'Amerika', as: 'Asien', afoc: 'Afrika & Ozeanien', detr: 'Deutschland & Türkei' },
@@ -2390,24 +2405,28 @@ window.I18N = (() => {
         '📌 Bütün fiyatlar Almanya’dan araştırılmış gerçek fiyatlar (tavsiye edilen satış fiyatı, baz fiyat ya da ortalama; soruda yazar).',
       ],
       pcats: { all: 'Hepsi karışık', p_alltag: 'Market & günlük', p_haushalt: 'Ev & mobilya', p_technik: 'Teknoloji & cihaz', p_werkzeug: 'Alet & malzeme', p_fahrzeug: 'Araba & taşıt', p_wohnen: 'Ev & emlak', p_luxus: 'Lüks & ilginç' },
-      mimicTagline: 'Biri canlandırır, herkes tahmin eder: film sahneleri, karakter taklidi ya da şarkı söyleme. Aynı masada canlı ya da sesli mesajla.<br><b>Sahne senin, ilk kim bilecek?</b>',
+      mimicTagline: 'Ünlü film ve dizi sahnelerini canlandır, karakterleri taklit et ya da bir hit söyle. Diğerleri yıldız verir.<br><b>Bilmek yok, puanlamak var: en çok kim etkileyecek?</b>',
       mimicRules: [
-        '🎭 Sırayla herkes bir kez sahneye çıkar ve <b>gizli bir kart</b> alır: bir film sahnesi, taklit edilecek bir karakter ya da söylenecek bir şarkı.',
-        '🎙️ Aynı masadaysanız canlı oynayın. Farklı yerlerdeyseniz (mesela görüşmede) canlandıran kişi herkese 15 saniyeye kadar <b>sesli mesaj</b> gönderebilir.',
-        '🔢 Diğerleri <b>4 cevaptan</b> birini seçer: tek tık, tek hak. Ne kadar hızlı doğru bilirsen o kadar puan (1000’e kadar, en hızlı +100).',
-        '🌟 Canlandıran, çok kişi bilirse puan alır. Kimse tahmin etmeden önce turda bir kez kartını değiştirebilir.',
+        '🎭 Sırayla herkes sahneye çıkar ve <b>herkesin gördüğü</b> bir kart alır: ünlü bir film ya da dizi sahnesi, film ve dizilerden bir müzik anı (mesela Wayne’s World’deki Bohemian Rhapsody), bir karakter (mesela Kamehameha) ya da bir şarkı.',
+        '🎧 Şarkı kartında sadece söyleyecek kişi şarkıyı önce kısaca dinleyebilir. Aynı yerde değilseniz 20 saniyeye kadar <b>sesli mesaj</b> gönderir.',
+        '⭐ Diğerleri performansı <b>1–5 yıldızla</b> puanlar (performans sırasında da, sonuna kadar değiştirilebilir). Canlandıran „Bitti“ ile performansını bitirir.',
+        '🏆 Puan = ortalama × 200 (5 yıldız = 1000). Oyunun sonunda en çok puanı alan kazanır.',
       ],
-      mimicKinds: { all: 'Hepsi karışık', scene: 'Film sahneleri', imit: 'Karakter taklidi', sing: 'Şarkı söyle' },
-      mimicWhatIs: { scene: 'Hangi film ya da dizi?', imit: 'Kimi taklit ediyor?', sing: 'Hangi şarkı?' },
-      mimicPasses: 'Herkes sahneye çıkar', mimicTime: 'Tur süresi', mimicWhat: 'Kartlar', mimicNCards: '{n} kart',
-      mimicIntro: 'Sahnede: {name}', mimicYouAct: 'Sıra sende! Bunu canlandır:', mimicAnswerIs: 'Diğerleri bunu bilmeli:',
-      mimicActHint: 'Adını söyleme! Canlandır, sesini taklit et ya da şarkıyı söyle.', mimicSingTask: 'Şarkıyı söyle ya da mırıldan (adını söylemeden): {s}',
-      mimicRec: 'Sesli mesaj gönder (en fazla {s} sn)', mimicStop: 'Durdur ve gönder', mimicSkip: 'Başka kart', mimicRecHint: 'Sesli mesaj sadece aynı yerde değilseniz gerekli.',
-      mimicClipSent: '{n} kez sesli mesaj gönderildi', mimicGuessed: '{m} kişiden {n} tahmin etti', mimicWaitCard: 'Kartın geliyor …',
-      mimicActing: 'Sahnede: {name}', mimicLiveHint: 'İyi bak ve dinle. Canlandıran yanında değilse birazdan sesli mesaj gelir.',
-      mimicPickHint: 'Tek tık, tek hak: ne kadar hızlı o kadar puan.', mimicClipNew: 'Yeni sesli mesaj', mimicPlay: 'Sesli mesajı dinle', mimicNoMic: 'Mikrofon yok ya da izin verilmedi.', mimicSent: 'Sesli mesaj gönderildi',
-      mimicWas: '{name} şunu canlandırdı:', mimicFans: '{n} kişi bildi', mimicActor: 'Canlandıran',
-      mimicStarA: 'Sahne yıldızı', mimicStarX: '{n} kez bilindi.', mimicFastX: 'bir performansı {s} sn’de bildi.', mimicRightA: 'Çözücü', mimicRightX: '{n} kez doğru bildi.',
+      mimicKinds: { all: 'Hepsi karışık', scene: 'Film sahneleri', series: 'Dizi sahneleri', music: 'Müzik sahneleri', imit: 'Karakterler ve sesler', sing: 'Şarkı söyle' },
+      mimicPasses: 'Herkes sahneye çıkar', mimicTime: 'Performans süresi', mimicWhat: 'Kartlar', mimicNCards: '{n} kart',
+      mimicIntro: 'Sahne {name}’in', mimicYouAct: 'Sıra sende! Bunu canlandır:', mimicActing: 'Sahnede {name}:',
+      mimicActHint: 'Her şeyini ver: ses, mimik, hareket. Bitince „Bitti“ye bas.', mimicSingTask: 'Nakaratı elinden geldiğince güzel (ya da komik) söyle!',
+      mimicDone: 'Bitti', mimicRec: 'Sesli mesaj (en fazla {s} sn)', mimicStop: 'Durdur ve gönder', mimicSkip: 'Başka kart', mimicRecHint: 'Sesli mesaj sadece aynı yerde değilseniz gerekli.',
+      mimicClipSent: '{n} kez sesli mesaj gönderildi', mimicBeingRated: 'Diğerleri seni puanlıyor … ({m} kişiden {n})',
+      mimicHear: 'Şarkıyı kısaca dinle ({s} sn)', mimicHearHint: 'Parçayı sadece sen duyarsın.', mimicHearLoad: 'Yükleniyor …', mimicHearOn: '🔊 Çalıyor, sadece sende.', mimicHearFail: 'Parça bulunamadı.',
+      mimicLiveHint: 'İzle ve dinle. Canlandıran yanında değilse birazdan sesli mesaj gelir.',
+      mimicRateNow: 'Şimdi puanla!', mimicRateEarly: 'Puanın', mimicRateHint: 'Yıldızlara dokun (ya da 1–5 tuşları).', mimicRateChange: 'sonuna kadar değiştirilebilir',
+      mimicRateLbl: ['Eh …', 'İdare eder', 'İyi', 'Çok iyi', 'Oscarlık!'],
+      mimicVerdict: ['Cesaretine sağlık. 😅', 'Daha iyisi olur.', 'Sağlam performans!', 'Harika şov! 👏', 'Oscarlık! 🏆'],
+      mimicClipNew: 'Yeni sesli mesaj', mimicPlay: 'Sesli mesajı dinle', mimicNoMic: 'Mikrofon yok ya da izin verilmedi.', mimicSent: 'Sesli mesaj gönderildi',
+      mimicWas: '„{t}“ rolünde {name}', mimicNoRates: 'Puan verilmedi', mimicActor: 'Performans', mimicJury: 'Jüri', mimicRating: 'Puan',
+      mimicStarA: 'Sahne yıldızı', mimicStarX: 'ortalama {s} yıldız aldı.', mimicTopA: 'En iyi performans', mimicTopX: 'bir turda {s} yıldız aldı.',
+      mimicHardA: 'En sert jüri', mimicSoftA: 'Jürinin kalbi', mimicGaveX: 'ortalama {s} yıldız verdi.',
       endGame: 'Oyunu sonlandır', endGameQ: 'Devam eden oyun bitsin mi? Herkes lobiye döner, oda ve oyuncular kalır.', endGameYes: 'Sonlandır', cancel: 'Vazgeç', gameEnded: '🏁 Oda sahibi oyunu sonlandırdı.',
       hitTagline: 'Bir şarkıdan bir parça çalıyor: <b>Kim söylüyor?</b> Yılı da bilirsen bonus. Elvis’ten bugüne, dünya hitleri ve Türk hitleri.<br><b>Müzik tarihini kulağında taşıyan kazanır.</b>',
       hitRules: [
@@ -2493,7 +2512,7 @@ window.I18N = (() => {
       youBanned: '{who} seni banladı!', youBannedSub: 'Bu turu pas geçiyorsun. İntikam tatlıdır …',
       streakT: 'Ateşli seri', streakX: 'üst üste {n} güçlü tur yaptı.', victimT: 'Günah keçisi', victimX: '{n} kez banlandı.',
       setBans: 'Ban (her 5 turda 1)', setBonus: 'Bonus turlar ve seriler', on: 'açık', off: 'kapalı',
-      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı bil, yılı tahmin et', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al', price: 'Bu kaç para? Gerçek fiyatları tahmin et', mimic: 'Canlandır, taklit et, şarkı söyle: herkes tahmin etsin' }, isNew: 'YENİ',
+      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı bil, yılı tahmin et', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al', price: 'Bu kaç para? Gerçek fiyatları tahmin et', mimic: 'Sahne canlandır, şarkı söyle: diğerleri yıldız versin' }, isNew: 'YENİ',
       geoTagline: 'Dünyanın herhangi bir yerine düşüyorsun. Etrafına bak, sokakta yürü ve haritada nerede olduğunu işaretle.<br><b>En yakın tahmin kazanır. 2 ila 10 oyuncu.</b>',
       chooseGame: 'Oyun', geoRegion: 'Bölge',
       geoRegions: { world: 'Tüm dünya', eu: 'Avrupa', am: 'Amerika', as: 'Asya', afoc: 'Afrika ve Okyanusya', detr: 'Almanya ve Türkiye' },
@@ -14483,240 +14502,359 @@ window.DRAWW = {
 
 </script>
 <script>
-// Word Clash (wie „Kelime Oyunu“): Wörter mit Definition, nach Länge sortiert (4 bis 10 Buchstaben).
+// Word Clash (wie „Kelime Oyunu“): Wörter mit Definition, 4 bis 10 Buchstaben, bewusst anspruchsvoll.
 // Pro Sprache: [WORT in Großbuchstaben, Definition]. Nur ein Wort ohne Leerzeichen; die Länge wird beim Laden berechnet.
 window.WORDW = {
   tr: [
-    // 4 Harf
-    ['KEDİ', 'Miyavlayan, tüylü evcil hayvan'],
-    ['KAPI', 'Bir odaya girip çıkmayı sağlayan, açılıp kapanan bölüm'],
-    ['ELMA', 'Kırmızı ya da yeşil olabilen, ağaçta yetişen meyve'],
-    ['SAAT', 'Zamanı gösteren alet'],
-    ['MASA', 'Üzerinde yemek yenen ya da çalışılan, ayaklı mobilya'],
-    ['AYNA', 'Karşısına geçince kendimizi gördüğümüz parlak yüzey'],
-    ['KUZU', 'Koyunun yavrusu'],
-    ['OKUL', 'Öğrencilerin eğitim aldığı kurum'],
-    ['KAYA', 'Büyük ve sert taş kütlesi'],
-    ['ÜZÜM', 'Salkım halinde yetişen, pekmezi de yapılan meyve'],
-    ['AYVA', 'Tüylü kabuklu, sarı, buruk tadlı meyve'],
-    ['SOBA', 'Odun ya da kömürle yanan oda ısıtıcısı'],
-    // 5 Harf
-    ['ÇİÇEK', 'Bitkinin renkli ve güzel kokan kısmı, sevgiliye de verilir'],
-    ['BULUT', 'Gökyüzünde süzülen, yağmur getiren beyaz ya da gri kütle'],
-    ['DENİZ', 'Gemilerin yüzdüğü büyük tuzlu su'],
-    ['KAŞIK', 'Çorba içmeye yarayan sofra aleti'],
-    ['ARMUT', 'Altı geniş, sapı ince, sulu meyve'],
-    ['BALIK', 'Solungaçlarıyla nefes alan su hayvanı'],
-    ['TAVLA', 'Zar ve pullarla iki kişinin oynadığı tahta oyunu'],
-    ['ŞAPKA', 'Başa giyilen, güneşten de koruyan giysi'],
-    ['KÖPRÜ', 'Bir nehrin iki yakasını birbirine bağlayan yapı'],
-    ['ORMAN', 'Ağaçlarla kaplı geniş alan'],
-    ['KAHVE', 'Fincanda içilen, telvesiyle fal da bakılan içecek'],
-    ['EKMEK', 'Unla yapılıp fırında pişen temel yiyecek'],
-    // 6 Harf
-    ['YAĞMUR', 'Buluttan damla damla düşen su'],
-    ['KARPUZ', 'Yazın yenen, içi kırmızı, kabuğu yeşil büyük meyve'],
-    ['KOLTUK', 'Kollu ve yumuşak, oturmaya yarayan mobilya'],
-    ['GÖZLÜK', 'Daha iyi görmek için gözlerin önüne takılan camlı araç'],
-    ['DOKTOR', 'Hastaları muayene edip tedavi eden kişi'],
-    ['MUTFAK', 'Evde yemeklerin pişirildiği oda'],
-    ['TAVŞAN', 'Uzun kulaklı, zıplayarak ilerleyen hayvan'],
-    ['ZÜRAFA', 'Boynu çok uzun, benekli Afrika hayvanı'],
-    ['BAYRAK', 'Bir ülkeyi temsil eden renkli kumaş'],
-    ['YILDIZ', 'Geceleri gökyüzünde parlayan ışık noktası'],
-    ['BARDAK', 'Su ya da çay içmek için kullanılan kap'],
-    ['TAKVİM', 'Günleri, haftaları ve ayları gösteren çizelge'],
-    // 7 Harf
-    ['BAKLAVA', 'Şerbetli, fıstıklı ya da cevizli kat kat tatlı'],
-    ['TELEFON', 'Uzaktaki biriyle konuşmaya yarayan cihaz'],
-    ['ŞEMSİYE', 'Yağmurdan korunmak için açılan araç'],
-    ['PENCERE', 'Duvarda ışık ve hava almaya yarayan camlı açıklık'],
-    ['KELEBEK', 'Tırtıldan dönüşen, rengarenk kanatlı böcek'],
-    ['ANAHTAR', 'Kilidi açıp kapamaya yarayan küçük metal araç'],
-    ['TİYATRO', 'Oyuncuların sahnede bir oyunu canlandırdığı sanat'],
-    ['HASTANE', 'Hastaların tedavi gördüğü kurum'],
-    ['PATATES', 'Toprak altında yetişen, kızartması çok sevilen yumru'],
-    ['DOMATES', 'Salataya da konan kırmızı, sulu sebze'],
-    ['KARINCA', 'Çalışkanlığıyla bilinen, yuvada yaşayan küçük böcek'],
-    ['PALYAÇO', 'Sirkte insanları güldüren, kırmızı burunlu kişi'],
-    // 8 Harf
-    ['BİSİKLET', 'Pedalla çevrilen iki tekerlekli taşıt'],
-    ['ÖĞRETMEN', 'Okulda ders veren kişi'],
-    ['MERDİVEN', 'Basamaklarla yukarı çıkmaya yarayan yapı'],
-    ['LİMONATA', 'Limon, şeker ve sudan yapılan serinletici içecek'],
-    ['ÇİKOLATA', 'Kakaodan yapılan tatlı yiyecek'],
-    ['KURABİYE', 'Fırında pişen küçük, tatlı hamur işi'],
-    ['AKVARYUM', 'İçinde süs balıkları beslenen cam kap'],
-    ['GAZETECİ', 'Haber toplayan ve yazan kişi'],
-    ['ASTRONOT', 'Uzay aracıyla uzaya giden kişi'],
-    ['KALEMLİK', 'Kalemlerin konduğu kap'],
-    ['SANDALYE', 'Sırtlıklı, tek kişilik oturma mobilyası'],
-    ['DONDURMA', 'Soğuk yenen, külahta da sunulan tatlı'],
-    // 9 Harf
-    ['BUZDOLABI', 'Yiyecekleri soğuk tutan mutfak cihazı'],
-    ['MANDALİNA', 'Kabuğu kolay soyulan, portakala benzeyen küçük meyve'],
-    ['GÖKKUŞAĞI', 'Yağmurdan sonra gökyüzünde görülen renkli yay'],
-    ['KÜTÜPHANE', 'Kitapların toplandığı ve okunduğu yer'],
-    ['HAVAALANI', 'Uçakların inip kalktığı yer'],
-    ['ÇAYDANLIK', 'Çay demlemeye yarayan iki katlı kap'],
-    ['PAZARTESİ', 'Haftanın ilk günü'],
-    ['KARİKATÜR', 'Güldürmek amacıyla yapılan abartılı çizim'],
-    ['İTFAİYECİ', 'Yangın söndüren kişi'],
-    ['SALYANGOZ', 'Kabuğunu sırtında taşıyan, çok yavaş ilerleyen hayvan'],
-    ['OYUNCAKÇI', 'Oyuncak satan kişi ya da dükkân'],
-    ['KALEMTRAŞ', 'Kurşunkalem açmaya yarayan küçük alet'],
-    // 10 Harf
-    ['KAPLUMBAĞA', 'Sırtında sert kabuğu olan, yavaşlığıyla bilinen sürüngen'],
-    ['TELEVİZYON', 'Dizi ve haberleri izlediğimiz ekranlı cihaz'],
-    ['HELİKOPTER', 'Pervanesiyle dikine havalanabilen hava aracı'],
-    ['ÜNİVERSİTE', 'Liseden sonra okunan yükseköğretim kurumu'],
-    ['BİLGİSAYAR', 'Klavye ve ekranla çalışan elektronik makine'],
-    ['FOTOĞRAFÇI', 'Fotoğraf çeken kişi'],
-    ['DOLMABAHÇE', 'İstanbul’da, Atatürk’ün hayata gözlerini yumduğu saray'],
-    ['ÇİKOLATACI', 'Çikolata yapan ya da satan kişi'],
-    ['DONDURMACI', 'Dondurma satan kişi; Maraş’takiler şov da yapar'],
-    ['PARAŞÜTÇÜ', 'Uçaktan paraşütle atlayan kişi'],
-    ['KARTPOSTAL', 'Tatil yerinden gönderilen resimli kart'],
-    ['SİVRİSİNEK', 'Isırdığı yer kaşınan, vızıldayan küçük böcek'],
+    // 4 harf
+    ['ADAK', 'Bir dileğin gerçekleşmesi için verilen söz ya da kesilen kurban'],
+    ['AHİT', 'Antlaşma, karşılıklı verilen kesin söz'],
+    ['SÜNE', 'Buğday tarlalarına büyük zarar veren böcek'],
+    ['ÇIRA', 'Reçinesi bol, kolay tutuşan çam odunu'],
+    ['PALA', 'Kısa, geniş ağızlı ve eğri kılıç'],
+    ['ZİFT', 'Katranın damıtılmasından kalan kara, yapışkan madde'],
+    ['TAPU', 'Taşınmaz mal sahipliğini gösteren resmî belge'],
+    ['VEFA', 'Sevgide ve dostlukta sürekli olma, sadakat'],
+    ['HAYA', 'Utanma duygusu, ar'],
+    ['AZAP', 'Büyük sıkıntı, eziyet'],
+    ['ARSA', 'Üzerine yapı yapılmak için ayrılmış boş yer'],
+    ['ŞİVE', 'Bir dilin bölgeye göre değişen söyleyiş biçimi'],
+    // 5 harf
+    ['NÜKTE', 'İnce anlamlı, zekice söylenmiş söz'],
+    ['KÖRÜK', 'Ateşi canlandırmak için hava üfleyen alet'],
+    ['MÜHÜR', 'Belgeye basılan, üzerinde ad ya da işaret bulunan araç'],
+    ['KAVİM', 'Aynı soydan gelen, aynı dili konuşan insan topluluğu'],
+    ['HASAT', 'Olgunlaşmış ürünü toplama işi ve bu işin zamanı'],
+    ['PUSLA', 'İğnesi hep kuzeyi gösteren yön bulma aleti'],
+    ['İLHAM', 'Sanatçının içine doğan yaratıcı esin'],
+    ['TEZAT', 'Çelişki, karşıtlık'],
+    ['İBRİK', 'Ellere su dökmek için kullanılan emzikli, kulplu kap'],
+    ['REVAK', 'Önü açık, sütunlu ve kemerli yapı bölümü'],
+    ['KANUN', 'Hem yasa anlamına gelen hem de tezeneyle çalınan telli çalgı'],
+    ['AHENK', 'Uyum, düzen; seslerin birbirine uygunluğu'],
+    // 6 harf
+    ['İSKELE', 'Gemilerin yanaştığı yer; inşaatta çalışmak için kurulan geçici yapı'],
+    ['MİHRAP', 'Camide kıbleyi gösteren, imamın önünde durduğu girinti'],
+    ['KASİDE', 'Divan edebiyatında övgü amacıyla yazılan uzun şiir'],
+    ['HENDEK', 'Kale ya da sur çevresine kazılan derin çukur'],
+    ['MÜZMİN', 'Süreğen, kronikleşmiş'],
+    ['İNZİVA', 'Toplumdan uzak, tek başına yaşama'],
+    ['MÜHLET', 'Bir işin yapılması için tanınan süre'],
+    ['TERAZİ', 'Kefeleri olan, ağırlık ölçmeye yarayan alet'],
+    ['HEYBET', 'Görkemli görünüşün uyandırdığı korku karışık saygı'],
+    ['MEKTEP', 'Okulun eski adı'],
+    ['BENDİR', 'Tefe benzeyen, zilsiz, büyük çerçeveli vurmalı çalgı'],
+    ['ALAMET', 'Belirti, işaret'],
+    // 7 harf
+    ['SEFARET', 'Elçilik'],
+    ['KERESTE', 'Yapıda kullanılmak üzere biçilmiş ağaç'],
+    ['HEZEYAN', 'Saçmalama, sayıklama'],
+    ['İHTİRAS', 'Tutku, aşırı istek'],
+    ['KAPLICA', 'Sıcak su kaynağı olan, şifa için girilen yer'],
+    ['TİRYAKİ', 'Bir şeye, özellikle çaya ya da sigaraya aşırı düşkün kimse'],
+    ['BELAGAT', 'Söz söyleme ustalığı, güzel ve etkili konuşma sanatı'],
+    ['TEMENNİ', 'Dilek, istek'],
+    ['İSTİSNA', 'Kuralın dışında kalan durum'],
+    ['MUHTEVA', 'İçerik'],
+    ['TECRÜBE', 'Deneyim'],
+    ['MERHALE', 'Aşama, evre'],
+    // 8 harf
+    ['MÜNECCİM', 'Yıldızlara bakarak gelecekten haber verdiğini ileri süren kimse'],
+    ['MÜCEVHER', 'Değerli taş ya da bu taşlarla süslenmiş takı'],
+    ['TAHAMMÜL', 'Katlanma, dayanma'],
+    ['İSTİKBAL', 'Gelecek'],
+    ['MÜTEVAZI', 'Alçakgönüllü'],
+    ['KANAVİÇE', 'Üzerine nakış işlenen seyrek dokulu kumaş'],
+    ['PEŞTEMAL', 'Hamamda belden aşağı sarılan ince dokuma örtü'],
+    ['MİNYATÜR', 'Eski kitaplarda bulunan, küçük boyutlu ve ayrıntılı resim'],
+    ['MÜSAMAHA', 'Hoşgörü'],
+    ['HÜKÜMDAR', 'Devleti yöneten kişi, egemen'],
+    ['TERCÜMAN', 'Konuşulan sözleri anında başka bir dile aktaran kimse'],
+    ['ZANAATÇI', 'El becerisine dayanan bir meslekle geçinen kimse'],
+    // 9 harf
+    ['TEFERRUAT', 'Ayrıntı'],
+    ['MÜTEAHHİT', 'Bir işi, özellikle bina yapımını üstlenen kimse'],
+    ['İSTİKAMET', 'Yön, doğrultu'],
+    ['İHTİYATLI', 'Tedbirli, sakıngan'],
+    ['KARAKALEM', 'Kömür kalemle yapılan resim ve bu resim tekniği'],
+    ['HATTATLIK', 'Güzel yazı yazma sanatı'],
+    ['ARKEOLOJİ', 'Eski uygarlıkları kazılarla inceleyen bilim'],
+    ['OSMANLICA', 'Arap harfleriyle yazılan, Arapça ve Farsça kelimelerle zenginleşmiş eski Türkçe'],
+    ['MUHTEŞEM', 'Görkemli, büyüleyici güzellikte'],
+    ['MÜSTAKBEL', 'Gelecekte olacak; ileride eş olacak kimse için de söylenir'],
+    ['İMTİYAZLI', 'Ayrıcalıklı'],
+    ['MEDENİYET', 'Uygarlık'],
+    // 10 harf
+    ['MUHASEBECİ', 'Bir işletmenin gelir ve gider kayıtlarını tutan kimse'],
+    ['MÜSTEHCEN', 'Ahlak ve edep kurallarına aykırı, açık saçık'],
+    ['GÖKBİLİMCİ', 'Yıldızları ve gök cisimlerini inceleyen bilim insanı'],
+    ['İSTİSNASIZ', 'Hiçbir ayrık durum olmadan, tamamen'],
+    ['MÜTERCİM', 'Yazılı metinleri başka bir dile aktaran kimse'],
+    ['KÜLLİYAT', 'Bir yazarın bütün eserleri'],
+    ['İYİMSERLİK', 'Her şeyin iyi tarafını görme eğilimi'],
+    ['MERHAMETLİ', 'Acıma duygusu güçlü olan'],
+    ['HAYIRSEVER', 'İyilik yapmayı ve bağışta bulunmayı seven kimse'],
+    ['MÜTEŞEKKİR', 'Teşekkür borçlu, minnettar'],
+    ['MEMLEKETLİ', 'Aynı yerden olan kimse, hemşehri'],
+    ['KOMPOZİTÖR', 'Beste yapan kimse, besteci'],
+    ['MÜTEVELLİT', 'Bir şeyden doğan, kaynaklanan'],
+    ['İSTİHBARAT', 'Gizli bilgi toplama işi ve bunu yapan örgüt'],
+    ['TAKDİRNAME', 'Karnesi çok iyi olan öğrenciye verilen övgü belgesi'],
   ],
   de: [
     // 4 Buchstaben
-    ['HAUS', 'Gebäude, in dem man wohnt'],
-    ['BAUM', 'Pflanze mit Stamm, Ästen und Blättern'],
-    ['MOND', 'Begleiter der Erde, der nachts am Himmel leuchtet'],
-    ['BROT', 'Grundnahrungsmittel aus Mehl, das im Ofen gebacken wird'],
-    ['HUND', 'Bellendes Haustier, bester Freund des Menschen'],
-    ['KUSS', 'Zärtliche Berührung mit den Lippen'],
-    ['TOPF', 'Kochgefäß mit Deckel'],
-    ['BETT', 'Möbelstück zum Schlafen'],
-    ['HOSE', 'Kleidungsstück für die Beine'],
-    ['ZAHN', 'Hartes Gebilde im Mund zum Kauen'],
-    ['SEIL', 'Dick gedrehtes Tau zum Ziehen oder Klettern'],
-    ['GELD', 'Münzen und Scheine zum Bezahlen'],
+    ['KAUZ', 'Kleine Eule; auch ein sonderbarer, eigenwilliger Mensch'],
+    ['FUGE', 'Mehrstimmiges Musikstück nach strengen Regeln; auch Spalt zwischen Fliesen'],
+    ['HAIN', 'Kleiner, lichter Wald'],
+    ['MOOR', 'Dauerhaft nasses Gebiet, in dem Torf entsteht'],
+    ['TALG', 'Hartes Tierfett, früher für Kerzen und Seife'],
+    ['ZOLL', 'Abgabe an der Grenze; auch ein altes Längenmaß'],
+    ['SOLE', 'Salzhaltiges Wasser, etwa für Heilbäder'],
+    ['LUKE', 'Kleine Öffnung im Dach oder im Schiffsdeck'],
+    ['KIEL', 'Unterster Längsbalken eines Schiffes; auch eine Landeshauptstadt'],
+    ['OBOE', 'Holzblasinstrument mit Doppelrohrblatt'],
+    ['MUFF', 'Pelzrolle, in der man die Hände wärmt'],
+    ['ETUI', 'Kleines, festes Behältnis, etwa für eine Brille'],
     // 5 Buchstaben
-    ['APFEL', 'Obst, das angeblich den Doktor fernhält'],
-    ['INSEL', 'Land, das ringsum von Wasser umgeben ist'],
-    ['REGEN', 'Wasser, das aus den Wolken fällt'],
-    ['ZEBRA', 'Afrikanisches Huftier mit schwarz-weißen Streifen'],
-    ['BIRNE', 'Obst, aber auch das Leuchtmittel in der Lampe'],
-    ['KATZE', 'Schnurrendes Haustier, das Mäuse jagt'],
-    ['STERN', 'Leuchtender Punkt am Nachthimmel'],
-    ['BLUME', 'Blühende Pflanze, die man gern verschenkt'],
-    ['PIZZA', 'Italienischer Teigfladen mit Tomaten und Käse'],
-    ['KAMEL', 'Wüstentier mit Höckern'],
-    ['TISCH', 'Möbelstück mit Platte und Beinen, an dem man isst'],
-    ['WOLKE', 'Weiße oder graue Ansammlung von Wassertröpfchen am Himmel'],
+    ['ERKER', 'Vorbau an einer Hausfassade mit Fenstern'],
+    ['ZUNFT', 'Vereinigung von Handwerkern im Mittelalter'],
+    ['ABTEI', 'Kloster unter der Leitung eines Abts'],
+    ['KLUFT', 'Tiefer Spalt im Fels; auch scherzhaft für Kleidung'],
+    ['MOLCH', 'Schwanzlurch, der zur Paarung ins Wasser geht'],
+    ['FRIES', 'Waagerechter Schmuckstreifen an einem Gebäude'],
+    ['SÄBEL', 'Gebogene Hiebwaffe mit einer Schneide'],
+    ['FARCE', 'Lächerliches Spektakel; in der Küche eine feine Füllung'],
+    ['GÄMSE', 'Kletternde Ziegenantilope der Alpen'],
+    ['KUTTE', 'Langes Gewand eines Mönchs'],
+    ['PRISE', 'Kleine Menge, die man zwischen zwei Fingern fasst'],
+    ['LOTSE', 'Führt Schiffe durch schwierige Gewässer in den Hafen'],
     // 6 Buchstaben
-    ['KAFFEE', 'Schwarzes Heißgetränk aus gerösteten Bohnen'],
-    ['SCHULE', 'Ort, an dem Kinder unterrichtet werden'],
-    ['BANANE', 'Krumme gelbe Frucht'],
-    ['KUCHEN', 'Süßes Gebäck, oft am Nachmittag zum Kaffee'],
-    ['ZIRKUS', 'Show im Zelt mit Clowns und Artisten'],
-    ['HIMMEL', 'Blauer Raum über uns, in dem die Wolken ziehen'],
-    ['SOMMER', 'Wärmste Jahreszeit'],
-    ['GARTEN', 'Grundstück mit Blumen und Gemüse am Haus'],
-    ['BRILLE', 'Sehhilfe mit zwei Gläsern vor den Augen'],
-    ['KOFFER', 'Gepäckstück für die Reise'],
-    ['TOMATE', 'Rotes Gemüse, Grundlage für Ketchup'],
-    ['HUNGER', 'Gefühl, wenn man dringend etwas essen möchte'],
+    ['ZITHER', 'Saiteninstrument, das flach auf dem Tisch oder den Knien liegt'],
+    ['MANTRA', 'Silbe oder Spruch, der beim Meditieren ständig wiederholt wird'],
+    ['PATINA', 'Grünlicher Belag, der auf Kupfer durch Alterung entsteht'],
+    ['ZYKLUS', 'Regelmäßig wiederkehrender Ablauf'],
+    ['ARCHIV', 'Geordnete Sammlung von Urkunden und Akten'],
+    ['KOBOLD', 'Kleiner, frecher Hausgeist aus Sagen'],
+    ['RELIEF', 'Plastisch aus einer Fläche herausgearbeitetes Bild'],
+    ['HERING', 'Schwarmfisch, als Matjes beliebt; auch Pflock für Zeltleinen'],
+    ['GESIMS', 'Waagerecht vorspringender Mauerstreifen an einer Fassade'],
+    ['TORTUR', 'Qual, Folter'],
+    ['ZEPTER', 'Verzierter Stab als Zeichen der Herrscherwürde'],
+    ['SCHAFT', 'Langer, gerader Teil eines Werkzeugs, Speers oder Stiefels'],
     // 7 Buchstaben
-    ['FENSTER', 'Glasöffnung in der Wand für Licht und Luft'],
-    ['GITARRE', 'Saiteninstrument mit meist sechs Saiten'],
-    ['SPIEGEL', 'Glas, in dem man sich selbst sieht'],
-    ['POLIZEI', 'Sorgt für Sicherheit und Ordnung, Notruf 110'],
-    ['TELEFON', 'Gerät, um mit jemandem in der Ferne zu sprechen'],
-    ['ZWIEBEL', 'Gemüse, bei dem man beim Schneiden weint'],
-    ['ELEFANT', 'Größtes Landtier mit Rüssel'],
-    ['PINGUIN', 'Schwarz-weißer Vogel, der nicht fliegen kann'],
-    ['FAHRRAD', 'Zweirad mit Pedalen'],
-    ['KAROTTE', 'Orangefarbenes Wurzelgemüse, das Hasen lieben'],
-    ['DRACHEN', 'Feuerspeiendes Fabelwesen, im Herbst auch ein Flugspielzeug'],
-    ['KLAVIER', 'Tasteninstrument mit schwarzen und weißen Tasten'],
+    ['OBELISK', 'Hohe, schmale, vierkantige Steinsäule mit pyramidenförmiger Spitze'],
+    ['KOMBÜSE', 'Küche auf einem Schiff'],
+    ['SEXTANT', 'Winkelmessgerät für die Navigation nach den Gestirnen'],
+    ['ODYSSEE', 'Lange Irrfahrt, benannt nach einem griechischen Epos'],
+    ['SPELUNKE', 'Verrufene, schmuddelige Kneipe'],
+    ['KANTATE', 'Mehrteiliges Gesangswerk mit Instrumenten, oft von Bach'],
+    ['MÄANDER', 'Starke Flussschlinge; auch ein Ornament aus rechten Winkeln'],
+    ['PARKETT', 'Fußboden aus Holzstäben; auch die vorderen Sitzreihen im Theater'],
+    ['LORBEER', 'Gewürzblatt; als Kranz Zeichen des Sieges'],
+    ['MONOLOG', 'Selbstgespräch einer Figur auf der Bühne'],
+    ['TRIBÜNE', 'Ansteigende Zuschauerreihen im Stadion'],
+    ['PAPYRUS', 'Schreibmaterial der alten Ägypter aus einer Sumpfpflanze'],
+    ['KARAFFE', 'Bauchige Glasflasche, in der Wein vor dem Trinken atmet'],
     // 8 Buchstaben
-    ['GESCHENK', 'Etwas, das man zum Geburtstag bekommt'],
-    ['BÄCKEREI', 'Laden, in dem Brot und Brötchen verkauft werden'],
-    ['FLUGZEUG', 'Verkehrsmittel mit Flügeln'],
-    ['HANDTUCH', 'Tuch zum Abtrocknen nach dem Duschen'],
-    ['FUSSBALL', 'Beliebtester Mannschaftssport der Welt'],
-    ['ERDBEERE', 'Rote Frucht mit kleinen Kernen auf der Außenseite'],
-    ['ZAHNARZT', 'Arzt, der sich um die Zähne kümmert'],
-    ['KRAWATTE', 'Schmaler Stoffstreifen, den man zum Anzug trägt'],
+    ['MANSARDE', 'Bewohnbarer Raum direkt unter dem Dach'],
+    ['ZISTERNE', 'Unterirdischer Speicher für Regenwasser'],
+    ['KATAPULT', 'Wurfmaschine für Geschosse; heute auch Starthilfe für Flugzeuge'],
+    ['ALCHEMIE', 'Mittelalterlicher Versuch, unedle Metalle in Gold zu verwandeln'],
+    ['ANEKDOTE', 'Kurze, witzige Geschichte über eine bekannte Person'],
+    ['HOLUNDER', 'Strauch mit schwarzen Beeren, aus dessen Blüten man Sirup macht'],
+    ['SCHLEUSE', 'Anlage, die Schiffe zwischen unterschiedlichen Wasserständen hebt'],
+    ['DREIZACK', 'Speer mit drei Spitzen, Zeichen des Meeresgottes'],
+    ['KAPITELL', 'Oberer, oft verzierter Abschluss einer Säule'],
+    ['ZEPPELIN', 'Starres Luftschiff, benannt nach einem Grafen'],
     ['TROMPETE', 'Blechblasinstrument mit drei Ventilen'],
-    ['MAULWURF', 'Unterirdisch lebendes Tier, das Hügel im Rasen hinterlässt'],
-    ['AUTOBAHN', 'Schnellstraße, berühmt für Abschnitte ohne Tempolimit'],
-    ['KALENDER', 'Übersicht über Tage, Wochen und Monate'],
+    ['AQUARELL', 'Bild aus durchscheinenden Wasserfarben'],
     // 9 Buchstaben
-    ['KARTOFFEL', 'Knollengemüse, aus dem man Pommes macht'],
-    ['SCHLÜSSEL', 'Damit öffnet man ein Schloss'],
-    ['MARMELADE', 'Süßer Brotaufstrich aus Früchten'],
-    ['ASTRONAUT', 'Raumfahrer'],
-    ['BRATWURST', 'Gegrillte Wurst, oft mit Senf'],
-    ['SPAGHETTI', 'Lange, dünne Nudeln'],
-    ['OSTERHASE', 'Bringt zu Ostern die bunten Eier'],
-    ['FEUERWEHR', 'Löscht Brände, Notruf 112'],
-    ['LÖWENZAHN', 'Gelbe Wiesenblume, die später zur Pusteblume wird'],
-    ['BAUERNHOF', 'Betrieb auf dem Land mit Tieren und Feldern'],
-    ['HANDSCHUH', 'Schützt im Winter die Hände'],
-    ['REISEPASS', 'Ausweisdokument für Reisen ins Ausland'],
+    ['PERGAMENT', 'Beschreibstoff aus bearbeiteter Tierhaut'],
+    ['LABYRINTH', 'Irrgarten mit verschlungenen Wegen'],
+    ['STALAKTIT', 'Tropfstein, der von der Höhlendecke herabhängt'],
+    ['BAROMETER', 'Gerät zum Messen des Luftdrucks'],
+    ['PORZELLAN', 'Feine weiße Keramik, früher „weißes Gold“ genannt'],
+    ['BIOGRAFIE', 'Beschreibung eines Lebens'],
+    ['KALLIGRAF', 'Meister der kunstvollen Schönschrift'],
+    ['SARKOPHAG', 'Prunkvoller Sarg aus Stein'],
+    ['PANTOMIME', 'Darstellung allein durch Gebärden und Mimik, ohne Worte'],
+    ['SCHARNIER', 'Drehgelenk, an dem eine Tür hängt'],
+    ['MAULBEERE', 'Brombeerähnliche Frucht; die Blätter des Baumes fressen Seidenraupen'],
+    ['GLADIATOR', 'Kämpfer in den Arenen des alten Rom'],
     // 10 Buchstaben
-    ['SCHOKOLADE', 'Süßigkeit aus Kakao'],
-    ['REGENBOGEN', 'Bunter Bogen am Himmel nach dem Regen'],
-    ['GEBURTSTAG', 'Jährlicher Ehrentag mit Kerzen auf der Torte'],
-    ['BIBLIOTHEK', 'Ort, an dem man Bücher ausleiht'],
-    ['LEUCHTTURM', 'Turm, der Schiffen nachts den Weg weist'],
-    ['TANKSTELLE', 'Hier füllt man Benzin nach'],
-    ['ZAHNBÜRSTE', 'Damit putzt man morgens und abends die Zähne'],
-    ['WASSERHAHN', 'Aus ihm kommt in der Küche das Wasser'],
-    ['SCHNEEMANN', 'Figur aus Schnee mit Karottennase'],
-    ['BIERGARTEN', 'Lokal im Freien unter Kastanien, typisch bayerisch'],
-    ['WEINTRAUBE', 'Kleine runde Frucht, aus der man Wein macht'],
-    ['STRANDKORB', 'Überdachter Sitz am Nord- und Ostseestrand'],
+    ['KATHEDRALE', 'Bischofskirche'],
+    ['MARIONETTE', 'Puppe, die an Fäden bewegt wird'],
+    ['QUARANTÄNE', 'Zeitweise Isolierung zum Schutz vor Ansteckung'],
+    ['HIERARCHIE', 'Strenge Rangordnung'],
+    ['SEISMOGRAF', 'Gerät, das Erdbeben aufzeichnet'],
+    ['DIPLOMATIE', 'Kunst der Verhandlung zwischen Staaten'],
+    ['THERMOSTAT', 'Regelt die Temperatur einer Heizung automatisch'],
+    ['LOKOMOTIVE', 'Zugmaschine einer Eisenbahn'],
+    ['KONDITOREI', 'Feinbäckerei für Torten, Gebäck und Pralinen'],
+    ['PINAKOTHEK', 'Gemäldesammlung; in München gibt es eine Alte und eine Neue'],
+    ['MANUFAKTUR', 'Betrieb, in dem überwiegend von Hand gefertigt wird'],
+    ['ANTIQUITÄT', 'Wertvoller alter Gegenstand, den man sammelt'],
   ],
 };
 
 </script>
 <script>
-// Mimic Clash: Karten zum Vorspielen. Pro Karte: [Emoji, Aufgabe DE, Aufgabe TR, Lösung DE, Lösung TR]
-// scene = Film- oder Serienszene nachspielen (Lösung: Titel), imit = Figur nachmachen (Lösung: Figur).
-// Lieder zum Vorsingen kommen aus den Musik-Kategorien des Spiels.
+// Mimic Clash: berühmte Szenen, Figuren und Lieder zum Vorspielen. Alle sehen die Karte, die anderen bewerten den Auftritt.
+// Pro Karte: [Emoji, Aufgabe DE, Aufgabe TR, Titel DE, Titel TR]. Lieder kommen aus den Musik-Kategorien des Spiels.
 window.MIMICW = {
   scene: [
-    ['🚢', 'Stell dich mit ausgebreiteten Armen an den Bug eines Schiffes und ruf: „Ich bin der König der Welt!“', 'Kollarını açıp geminin burnunda dur ve „Dünyanın kralıyım!“ diye bağır.', 'Titanic', 'Titanik'],
-    ['🦁', 'Heb ein unsichtbares Löwenbaby hoch über deinen Kopf, damit alle Tiere es sehen.', 'Görünmez bir yavru aslanı başının üstüne kaldır, bütün hayvanlar görsün.', 'Der König der Löwen', 'Aslan Kral'],
-    ['🌌', 'Atme schwer wie Darth Vader und sag mit tiefer Stimme: „Ich bin dein Vater.“', 'Darth Vader gibi hırıltılı nefes al ve kalın sesle „Ben senin babanım“ de.', 'Star Wars', 'Yıldız Savaşları'],
-    ['🕶️', 'Setz eine unsichtbare Sonnenbrille auf und sag mit Roboterstimme: „Hasta la vista, Baby.“', 'Görünmez bir güneş gözlüğü tak ve robot sesiyle „Hasta la vista, baby“ de.', 'Terminator 2', 'Terminatör 2'],
-    ['💍', 'Kauere dich hin, streichle einen unsichtbaren Ring und flüstere: „Mein Schatz!“', 'Çömel, görünmez bir yüzüğü okşa ve „Kıymetlim!“ diye fısılda.', 'Der Herr der Ringe', 'Yüzüklerin Efendisi'],
-    ['🍫', 'Sitz auf einer Bank, halt eine Pralinenschachtel und erzähl Fremden dein ganzes Leben.', 'Bir bankta otur, elinde çikolata kutusu, yabancılara bütün hayatını anlat.', 'Forrest Gump', 'Forrest Gump'],
-    ['🕷️', 'Schieß Netze aus deinen Handgelenken und kletter eine Hauswand hoch.', 'Bileklerinden ağ fırlat ve bir binanın duvarına tırman.', 'Spider-Man', 'Örümcek Adam'],
-    ['💊', 'Weiche Kugeln in Zeitlupe aus, indem du dich weit nach hinten beugst.', 'Ağır çekimde geriye doğru eğilerek kurşunlardan kaç.', 'Matrix', 'Matrix'],
-    ['👽', 'Zeig mit leuchtendem Zeigefinger in den Himmel und sag: „Nach Hause telefonieren.“', 'Parlayan işaret parmağınla gökyüzünü göster ve „Evi ara“ de.', 'E.T. – Der Außerirdische', 'E.T. – Dünya Dışı'],
-    ['🥊', 'Renn eine lange Treppe hoch, reiß oben die Arme hoch und box in die Luft.', 'Uzun bir merdiveni koşarak çık, yukarıda kollarını kaldır ve havaya yumruk at.', 'Rocky', 'Rocky'],
-    ['🪄', 'Schwing einen Zauberstab und ruf: „Expelliarmus!“', 'Bir asa salla ve „Expelliarmus!“ diye bağır.', 'Harry Potter', 'Harry Potter'],
+    ['🚢', 'Stell dich mit ausgebreiteten Armen an den Bug des Schiffes und ruf: „Ich bin der König der Welt!“', 'Kollarını açıp geminin burnunda dur ve „Dünyanın kralıyım!“ diye bağır.', 'Titanic', 'Titanik'],
+    ['🌌', 'Atme schwer wie Darth Vader und enthülle mit tiefer Stimme: „Ich bin dein Vater.“', 'Darth Vader gibi hırıltılı nefes al ve kalın sesle açıkla: „Ben senin babanım.“', 'Star Wars', 'Yıldız Savaşları'],
+    ['🕶️', 'Setz die Sonnenbrille auf und sag mit Roboterstimme: „Hasta la vista, Baby.“', 'Güneş gözlüğünü tak ve robot sesiyle „Hasta la vista, baby“ de.', 'Terminator 2', 'Terminatör 2'],
+    ['🤖', 'Dreh dich langsam um und kündige mit eiskaltem Blick an: „Ich komme wieder.“', 'Yavaşça arkanı dön ve buz gibi bakışla „Geri döneceğim“ de.', 'Terminator', 'Terminatör'],
+    ['💍', 'Kauere dich hin, streichle den Ring und flüstere zischend: „Mein Schatz!“', 'Çömel, yüzüğü okşa ve tıslayarak „Kıymetlim!“ diye fısılda.', 'Der Herr der Ringe', 'Yüzüklerin Efendisi'],
+    ['🧙', 'Stemm den Zauberstab auf die Brücke und donnere: „Du kannst nicht vorbei!“', 'Asanı köprüye vur ve gürle: „Geçemezsin!“', 'Der Herr der Ringe', 'Yüzüklerin Efendisi'],
+    ['🍫', 'Sitz auf der Bank, halt die Pralinenschachtel und erklär: „Das Leben ist wie eine Schachtel Pralinen.“', 'Bankta otur, çikolata kutusunu tut ve anlat: „Hayat bir kutu çikolata gibidir.“', 'Forrest Gump', 'Forrest Gump'],
+    ['🌹', 'Streichle eine Katze auf dem Schoß und sag heiser: „Ich mache ihm ein Angebot, das er nicht ablehnen kann.“', 'Kucağındaki kediyi okşa ve boğuk sesle de: „Ona reddedemeyeceği bir teklif yapacağım.“', 'Der Pate', 'Baba'],
+    ['🪓', 'Schlag mit der Axt ein Loch in die Tür, steck den Kopf durch und ruf: „Hier ist Johnny!“', 'Baltayla kapıda delik aç, kafanı uzat ve „İşte Johnny!“ diye bağır.', 'Shining', 'Cinnet'],
+    ['🪞', 'Schau in den Spiegel, zeig auf dich und frag drohend: „Redest du mit mir?“', 'Aynaya bak, kendini göster ve tehditkâr sor: „Benimle mi konuşuyorsun?“', 'Taxi Driver', 'Taksi Şoförü'],
+    ['🥊', 'Renn die Treppe hoch, reiß oben die Arme hoch und spring jubelnd auf und ab.', 'Merdivenleri koşarak çık, tepede kollarını kaldır ve sevinçle zıpla.', 'Rocky', 'Rocky'],
+    ['💃', 'Zieh jemanden auf die Tanzfläche und sag entschlossen: „Mein Baby gehört zu mir!“', 'Birini dans pistine çek ve kararlılıkla de: „Bebeğim benimle!“', 'Dirty Dancing', 'Dirty Dancing'],
     ['😱', 'Klatsch dir After-Shave auf beide Wangen und schrei mit offenem Mund in den Spiegel.', 'Yanaklarına tıraş losyonu sür ve ağzın açık aynaya bakıp çığlık at.', 'Kevin – Allein zu Haus', 'Evde Tek Başına'],
-    ['💃', 'Nimm Anlauf, spring jemandem in die Arme und lass dich hoch in die Luft heben.', 'Koşarak birinin kollarına atla ve havaya kaldırıl.', 'Dirty Dancing', 'Dirty Dancing'],
-    ['🏴‍☠️', 'Torkle wie ein betrunkener Pirat mit wedelnden Händen und frag: „Warum ist der Rum immer alle?“', 'Sarhoş bir korsan gibi elleri sallanarak yalpala ve „Rom neden hep bitiyor?“ diye sor.', 'Fluch der Karibik', 'Karayip Korsanları'],
-    ['🕵️', 'Schwebe an Seilen von der Decke herab und weiche dabei Laserstrahlen aus.', 'Tavandan halatlarla sarkıt ve lazer ışınlarından kaçın.', 'Mission: Impossible', 'Mission: Impossible'],
-    ['🦑', 'Spiel „Rotes Licht, grünes Licht“: Dreh dich schnell um, alle müssen sofort erstarren.', '„Kırmızı ışık, yeşil ışık“ oyna: hızlıca arkanı dön, herkes donup kalmalı.', 'Squid Game', 'Squid Game'],
-    ['🎭', 'Setz eine Dalí-Maske auf, hol Geldscheine aus einem Tresor und sing „Bella Ciao“.', 'Dalí maskesi tak, kasadan para çıkar ve „Bella Ciao“ söyle.', 'Haus des Geldes', 'La Casa de Papel'],
-    ['🧪', 'Setz einen Hut auf, schau finster und sag: „Ich bin derjenige, der klopft.“', 'Şapkanı tak, sert bak ve „Kapıyı çalan benim“ de.', 'Breaking Bad', 'Breaking Bad'],
-    ['🔔', 'Läute eine Glocke, geh langsam durch die Menge und ruf: „Schande! Schande!“', 'Bir çan çal, kalabalığın içinden yavaşça yürü ve „Utan! Utan!“ diye bağır.', 'Game of Thrones', 'Game of Thrones'],
-    ['🚗', 'Zieh dich ohne ein Wort in einem kleinen Auto um, nur mit Grimassen.', 'Küçük bir arabanın içinde hiç konuşmadan, sadece mimiklerle üstünü değiştir.', 'Mr. Bean', 'Mr. Bean'],
+    ['💊', 'Weiche den Kugeln in Zeitlupe aus, indem du dich weit nach hinten beugst.', 'Ağır çekimde geriye doğru eğilerek kurşunlardan kaç.', 'Matrix', 'Matrix'],
+    ['🦁', 'Heb das Löwenbaby feierlich hoch über deinen Kopf, damit alle Tiere es sehen.', 'Yavru aslanı törenle başının üstüne kaldır, bütün hayvanlar görsün.', 'Der König der Löwen', 'Aslan Kral'],
+    ['❄️', 'Lass Eis aus deinen Händen schießen und sing aus voller Kehle „Lass jetzt los“.', 'Ellerinden buz fırlat ve avazın çıktığı kadar „Aldırma“yı söyle.', 'Die Eiskönigin', 'Karlar Ülkesi'],
+    ['🚀', 'Breite die Arme aus und ruf heldenhaft: „Bis zur Unendlichkeit und noch viel weiter!“', 'Kollarını aç ve kahramanca bağır: „Sonsuzluğa ve ötesine!“', 'Toy Story', 'Oyuncak Hikâyesi'],
+    ['👻', 'Zieh dir die Decke bis zur Nase und flüstere ängstlich: „Ich sehe tote Menschen.“', 'Yorganı burnuna kadar çek ve korkuyla fısılda: „Ölü insanlar görüyorum.“', 'The Sixth Sense', 'Altıncı His'],
+    ['🍸', 'Stell dich lässig vor und bestell deinen Drink: „Mein Name ist Bond. James Bond. Geschüttelt, nicht gerührt.“', 'Kendini havalı tanıt ve içkini söyle: „Adım Bond. James Bond. Çalkalanmış, karıştırılmamış.“', 'James Bond', 'James Bond'],
+    ['🛰️', 'Drück auf dein Funkgerät und melde ganz ruhig: „Houston, wir haben ein Problem.“', 'Telsizine bas ve sakin sakin bildir: „Houston, bir sorunumuz var.“', 'Apollo 13', 'Apollo 13'],
+    ['⚔️', 'Steh blutverschmiert in der Arena, breite die Arme aus und brüll das Publikum an: „Seid ihr nicht unterhalten?“', 'Arenada dur, kollarını aç ve seyircilere kükre: „Eğlenmiyor musunuz?“', 'Gladiator', 'Gladyatör'],
+    ['🛡️', 'Brüll „Das ist Sparta!“ und tritt den Boten mit voller Wucht in den Brunnen.', '„Burası Sparta!“ diye kükre ve elçiyi tekmeyle kuyuya at.', '300', '300'],
+    ['🏴󠁧󠁢󠁳󠁣󠁴󠁿', 'Mal dir das Gesicht blau-weiß an, reite vor deinem Heer auf und ab und schrei: „Freiheit!“', 'Yüzünü mavi-beyaza boya, ordunun önünde at sür ve „Özgürlük!“ diye bağır.', 'Braveheart', 'Cesur Yürek'],
+    ['🃏', 'Tanz als Joker mit wilden Bewegungen eine lange Treppe hinunter.', 'Joker olarak uzun bir merdivenden çılgınca dans ederek in.', 'Joker', 'Joker'],
+    ['🕺', 'Tanz den Twist mit zwei Fingern vor den Augen, wie Vincent und Mia.', 'Vincent ve Mia gibi iki parmağını gözlerinin önünden geçirerek twist yap.', 'Pulp Fiction', 'Ucuz Roman'],
+    ['🏴‍☠️', 'Torkle wie ein betrunkener Pirat und frag beleidigt: „Warum ist der Rum immer alle?“', 'Sarhoş bir korsan gibi yalpala ve küskün sor: „Rom neden hep bitiyor?“', 'Fluch der Karibik', 'Karayip Korsanları'],
+    ['🪄', 'Schwing den Zauberstab und ruf: „Expelliarmus!“', 'Asanı salla ve „Expelliarmus!“ diye bağır.', 'Harry Potter', 'Harry Potter'],
+    ['🦖', 'Schau auf das zitternde Wasserglas, erstarre und renn dann schreiend vor dem T-Rex weg.', 'Titreyen su bardağına bak, donup kal, sonra T-Rex’ten çığlık atarak kaç.', 'Jurassic Park', 'Jurassic Park'],
+    ['🧤', 'Zieh den Handschuh mit den Steinen an, schau ernst und schnipse mit den Fingern.', 'Taşlı eldiveni tak, ciddi bak ve parmaklarını şıklat.', 'Avengers: Infinity War', 'Yenilmezler: Sonsuzluk Savaşı'],
+    ['🍑', 'Spiel den genervten Lehrer und sag zur weinenden Schülerin: „Chantal, heul leise!“', 'Bıkkın öğretmeni oyna ve ağlayan öğrenciye de: „Chantal, sessiz ağla!“', 'Fack ju Göhte', 'Fack ju Göhte'],
+    ['🤠', 'Reite als Abahachi auf dem unsichtbaren Pferd und zank dich mit deinem Blutsbruder.', 'Abahachi olarak görünmez atına bin ve kan kardeşinle atış.', 'Der Schuh des Manitu', 'Der Schuh des Manitu'],
     ['👕', 'Lauf breitbeinig mit Bauch raus durch die Gegend und motz jeden an, der dir begegnet.', 'Göbeğini öne çıkarıp bacaklarını aça aça yürü ve karşına çıkan herkese söylen.', 'Recep İvedik', 'Recep İvedik'],
-    ['🐺', 'Betritt cool einen Raum, setz dich langsam hin und starr alle schweigend an.', 'Bir odaya havalı bir şekilde gir, yavaşça otur ve herkese sessizce bak.', 'Kurtlar Vadisi', 'Kurtlar Vadisi'],
-    ['🏫', 'Spiel einen faulen Schüler, der in der Klasse alles falsch versteht und alle zum Lachen bringt.', 'Sınıfta her şeyi yanlış anlayıp herkesi güldüren tembel bir öğrenciyi oyna.', 'Hababam Sınıfı', 'Hababam Sınıfı'],
-    ['🛸', 'Spiel einen Teppichhändler, der von Außerirdischen auf einen fremden Planeten entführt wird.', 'Uzaylılar tarafından başka bir gezegene kaçırılan bir halıcıyı oyna.', 'G.O.R.A.', 'G.O.R.A.'],
-    ['👑', 'Schreite wie ein Sultan durch den Palast, alle verneigen sich vor dir.', 'Sarayda bir padişah gibi yürü, herkes önünde eğilsin.', 'Das prächtige Jahrhundert', 'Muhteşem Yüzyıl'],
-    ['⚔️', 'Reite auf einem unsichtbaren Pferd in die Schlacht und schwinge dein Schwert.', 'Görünmez bir atla savaşa gir ve kılıcını savur.', 'Diriliş: Ertuğrul', 'Diriliş: Ertuğrul'],
-    ['🍑', 'Spiel einen genervten Lehrer, der zu seiner Schülerin sagt: „Chantal, heul leise!“', 'Öğrencisine „Chantal, sessiz ağla!“ diyen bıkkın bir öğretmeni oyna.', 'Fack ju Göhte', 'Fack ju Göhte'],
-    ['🤠', 'Reitet zu zweit auf einem unsichtbaren Pferd durch die Prärie und zankt euch wie Blutsbrüder.', 'İki kişi görünmez bir atla çayırda dolaşın ve kan kardeşleri gibi atışın.', 'Der Schuh des Manitu', 'Der Schuh des Manitu'],
-    ['👻', 'Fang mit einem Protonenstrahler einen Geist in einer Falle.', 'Proton tabancasıyla bir hayaleti tuzağa yakala.', 'Ghostbusters', 'Hayalet Avcıları'],
-    ['🪓', 'Schlag mit einer Axt ein Loch in eine Tür, steck den Kopf durch und ruf: „Hier ist Johnny!“', 'Baltayla kapıda delik aç, kafanı uzat ve „İşte Johnny!“ diye bağır.', 'Shining', 'Cinnet'],
-    ['🐟', 'Schwimm vergesslich herum und sing: „Einfach schwimmen, einfach schwimmen!“', 'Unutkan bir balık gibi yüz ve „Yüzmeye devam, yüzmeye devam!“ diye şarkı söyle.', 'Findet Nemo', 'Kayıp Balık Nemo'],
-    ['❄️', 'Lass Eis aus deinen Händen schießen und sing aus voller Kehle „Lass jetzt los“.', 'Ellerinden buz fırlat ve avazın çıktığı kadar „Aldırma“ şarkısını söyle.', 'Die Eiskönigin', 'Karlar Ülkesi'],
-    ['🦖', 'Renn schreiend vor einem riesigen Dinosaurier weg, der dich verfolgt.', 'Seni kovalayan dev bir dinozordan çığlık atarak kaç.', 'Jurassic Park', 'Jurassic Park'],
-    ['🧤', 'Zieh einen riesigen Handschuh an, schnipse mit den Fingern und die Hälfte aller verschwindet.', 'Dev bir eldiven tak, parmaklarını şıklat ve herkesin yarısı yok olsun.', 'Avengers', 'Yenilmezler'],
+    ['🏫', 'Spiel Şaban, der in der Klasse alles falsch versteht und den Lehrer zur Verzweiflung bringt.', 'Sınıfta her şeyi yanlış anlayıp hocayı çileden çıkaran Şaban’ı oyna.', 'Hababam Sınıfı', 'Hababam Sınıfı'],
+    ['🛸', 'Spiel den Teppichhändler, der von Außerirdischen entführt wird und auf dem fremden Planeten alles kommentiert.', 'Uzaylılarca kaçırılıp yabancı gezegende her şeye laf yetiştiren halıcıyı oyna.', 'G.O.R.A.', 'G.O.R.A.'],
+    ['🌾', 'Schau deinem Geliebten in die Augen und sag den berühmten Satz: „Was war Liebe? Liebe war Mühe.“', 'Sevdiğinin gözlerine bak ve o ünlü sözü söyle: „Sevgi neydi? Sevgi emekti.“', 'Selvi Boylum Al Yazmalım', 'Selvi Boylum Al Yazmalım'],
+    ['🔫', 'Komm nach 35 Jahren aus dem Gefängnis und schau dich staunend und verloren in der Großstadt um.', '35 yıl sonra hapisten çık ve büyük şehirde şaşkın, kaybolmuş gibi etrafına bak.', 'Eşkıya', 'Eşkıya'],
+    ['🕷️', 'Häng kopfüber von der Decke, zieh langsam die Maske halb hoch und gib einen Kuss.', 'Baş aşağı sarkıl, maskeni yavaşça yarıya kadar sıyır ve bir öpücük ver.', 'Spider-Man', 'Örümcek Adam'],
+    ['👽', 'Zeig mit leuchtendem Zeigefinger in den Himmel und sag mit krächzender Stimme: „Nach Hause telefonieren.“', 'Parlayan parmağınla gökyüzünü göster ve cızırtılı sesle „Evi ara“ de.', 'E.T. – Der Außerirdische', 'E.T. – Dünya Dışı'],
+    ['🦈', 'Starr entsetzt aufs Wasser, weich zurück und sag tonlos: „Wir brauchen ein größeres Boot.“', 'Dehşetle suya bak, geri çekil ve donuk sesle de: „Daha büyük bir tekneye ihtiyacımız var.“', 'Der weiße Hai', 'Jaws'],
+    ['🚿', 'Steh unter der Dusche, der Vorhang wird aufgerissen, und schrei, während die Geigen kreischen.', 'Duştasın, perde açılıyor; kemanlar çığlık atarken sen de bağır.', 'Psycho', 'Sapık'],
+    ['🪨', 'Schnapp dir den goldenen Schatz und renn vor der riesigen rollenden Steinkugel davon.', 'Altın hazineyi kap ve arkandan yuvarlanan dev kaya topundan kaç.', 'Indiana Jones – Jäger des verlorenen Schatzes', 'Indiana Jones – Kutsal Hazine Avcıları'],
+    ['⚡', 'Gib im DeLorean Gas bis 88 Meilen pro Stunde und verschwinde in einem Feuerschweif durch die Zeit.', 'DeLorean’da saatte 88 mile kadar gaza bas ve ateşten bir izle zamanda kaybol.', 'Zurück in die Zukunft', 'Geleceğe Dönüş'],
+    ['👠', 'Schlag dreimal die roten Schuhe zusammen und sag mit geschlossenen Augen: „Es ist nirgends so schön wie daheim.“', 'Kırmızı ayakkabılarını üç kez birbirine vur ve gözlerin kapalı de: „Hiçbir yer evim gibi değil.“', 'Der Zauberer von Oz', 'Oz Büyücüsü'],
+    ['☔', 'Tanz fröhlich im strömenden Regen, schwing dich um eine Laterne und spring in Pfützen.', 'Sağanak yağmurda neşeyle dans et, bir sokak lambasının etrafında dön ve su birikintilerine zıpla.', 'Singin’ in the Rain', 'Yağmur Altında'],
+    ['🏺', 'Sitz hinter jemandem an der Töpferscheibe und formt gemeinsam ganz romantisch den Ton.', 'Çömlek çarkında birinin arkasına otur ve birlikte çok romantik bir şekilde kili şekillendirin.', 'Ghost – Nachricht von Sam', 'Hayalet'],
+    ['🍰', 'Steck dein Gesicht in eine Torte, damit du als verkleidete Haushälterin nicht auffliegst.', 'Kılık değiştirmiş dadı olarak yakalanmamak için yüzünü pastaya göm.', 'Mrs. Doubtfire', 'Mrs. Doubtfire'],
+    ['💚', 'Setz die grüne Maske auf, dreh dich wie ein Wirbelwind und ruf: „Sssssmokin!“', 'Yeşil maskeyi tak, kasırga gibi dön ve „Sssssmokin!“ diye bağır.', 'Die Maske', 'Maske'],
+    ['💵', 'Trommle dir rhythmisch auf die Brust und summe dabei tief, wie der Börsenmakler beim Mittagessen.', 'Öğle yemeğindeki borsacı gibi göğsüne ritimle vur ve kalın sesle mırıldan.', 'The Wolf of Wall Street', 'Para Avcısı'],
+    ['🌀', 'Dreh einen kleinen Kreisel auf dem Tisch und starr ihn angespannt an: Fällt er um oder nicht?', 'Masada küçük bir topacı çevir ve gergin gergin bak: devrilecek mi, devrilmeyecek mi?', 'Inception', 'Başlangıç'],
+    ['🕊️', 'Leg drei Finger an die Lippen und heb sie dann stumm in die Luft, als Zeichen des Widerstands.', 'Üç parmağını dudaklarına götür, sonra direniş işareti olarak sessizce havaya kaldır.', 'Die Tribute von Panem', 'Açlık Oyunları'],
+    ['🕶️', 'Sag ganz cool: „Ich hab das Verlangen … nach Geschwindigkeit!“, und klatsch jemanden ab.', 'Çok havalı bir şekilde „İçimde bir istek var … hız isteği!“ de ve biriyle çak.', 'Top Gun', 'Top Gun'],
+    ['🛍️', 'Komm mit vielen Einkaufstüten zurück in den Laden, der dich rausgeworfen hat, und sag: „Großer Fehler. Riesig!“', 'Seni kovan mağazaya kucak dolusu poşetle dön ve de: „Büyük hata. Çok büyük!“', 'Pretty Woman', 'Pretty Woman'],
+    ['🎤', 'Trag als Bodyguard eine ohnmächtige Sängerin auf den Armen von der Bühne.', 'Koruma olarak bayılan şarkıcıyı kollarında sahneden taşı.', 'Bodyguard', 'Koruma'],
+    ['👻', 'Fang mit dem Protonenstrahler ein grünes Gespenst, das alles vollschleimt, und brüll: „Wer ist da? Ghostbusters!“', 'Proton tabancasıyla her yeri sümüklü yapan yeşil hayaleti yakala ve „Hayalet Avcıları!“ diye bağır.', 'Ghostbusters', 'Hayalet Avcıları'],
+    ['🐟', 'Schwimm vergesslich wie Dorie und sing: „Einfach schwimmen, einfach schwimmen!“', 'Dori gibi unutkanca yüz ve „Yüzmeye devam, yüzmeye devam!“ diye şarkı söyle.', 'Findet Nemo', 'Kayıp Balık Nemo'],
+    ['🕵️', 'Schwebe an Seilen von der Decke herab, ganz knapp über dem Boden, ohne einen Laut.', 'Tavandan halatlarla sarkıt, yere çok yakın, hiç ses çıkarmadan dur.', 'Mission: Impossible', 'Mission: Impossible'],
+    ['📞', 'Geh ans Telefon und hör eine gruselige Stimme fragen: „Was ist dein Lieblings-Horrorfilm?“ Dann schrei.', 'Telefonu aç, ürkütücü bir sesin „En sevdiğin korku filmi ne?“ diye sorduğunu duy ve çığlık at.', 'Scream', 'Çığlık'],
+    ['🏃', 'Renn mit knallroten Haaren durch Berlin, als hinge dein Leben von zwanzig Minuten ab.', 'Kıpkırmızı saçlarla Berlin’de, hayatın yirmi dakikaya bağlıymış gibi koş.', 'Lola rennt', 'Koş Lola Koş'],
+    ['🥒', 'Verheimliche deiner Mutter krampfhaft, dass die Mauer gefallen ist, und erfinde lustige Ausreden.', 'Annenden Berlin Duvarı’nın yıkıldığını saklamaya çalış ve komik bahaneler uydur.', 'Good Bye, Lenin!', 'Elveda Lenin!'],
+    ['⚽', 'Sei der Radioreporter beim WM-Finale 1954: „Aus dem Hintergrund müsste Rahn schießen … Rahn schießt … Tor! Tor! Tor!“', '1954 Dünya Kupası finalinin radyo spikeri ol: „Arkadan Rahn şut çekmeli … Rahn vuruyor … Gol! Gol! Gol!“', 'Das Wunder von Bern', 'Bern Mucizesi'],
+    ['👸', 'Sei Kaiserin Sissi, die im Ballkleid elegant die Treppe herunterschreitet und dem Kaiser zulächelt.', 'Balo elbisesiyle merdivenlerden zarifçe inen ve imparatora gülümseyen İmparatoriçe Sissi ol.', 'Sissi', 'Sissi'],
+    ['🦘', 'Spring als Held auf einem unsichtbaren Trampolin immer wieder hoch und besiege so die Gegner.', 'Kahraman olarak görünmez bir trambolinde tekrar tekrar zıpla ve düşmanları böyle yen.', 'Dünyayı Kurtaran Adam', 'Dünyayı Kurtaran Adam'],
+    ['📡', 'Dreh auf dem Berg die Fernsehantenne und ruf ins Tal hinunter: „Kommt das Bild?“', 'Dağın tepesinde televizyon antenini çevir ve aşağıya „Görüntü geldi mi?“ diye bağır.', 'Vizontele', 'Vizontele'],
+    ['🦸', 'Lauf im Superman-Kostüm durch Istanbul und versuche ernst zu bleiben.', 'Süpermen kostümüyle İstanbul’da dolaş ve ciddi kalmaya çalış.', 'Organize İşler', 'Organize İşler'],
+    ['🎶', 'Spiel als Hüseyin leidenschaftlich Klarinette auf einer Hochzeit.', 'Hüseyin olarak bir düğünde tutkuyla klarnet çal.', 'Eyyvah Eyvah', 'Eyyvah Eyvah'],
+    ['🦴', 'Sei ein Höhlenmensch in der Steinzeit, der zum ersten Mal ein Handy sieht.', 'Taş devrinde ilk kez cep telefonu gören bir mağara adamı ol.', 'A.R.O.G.', 'A.R.O.G.'],
+    ['😢', 'Spielt den tränenreichen Abschied zwischen Vater und Sohn auf dem Dorf.', 'Köyde baba ile oğul arasındaki gözyaşlı vedayı oynayın.', 'Babam ve Oğlum', 'Babam ve Oğlum'],
+    ['🎖️', 'Spiel den Soldaten im Koreakrieg, der ein kleines Mädchen findet und unter seinem Mantel wärmt.', 'Kore Savaşı’nda küçük bir kız bulup paltosunun altında ısıtan askeri oyna.', 'Ayla', 'Ayla'],
+  ],
+  series: [
+    ['🦑', 'Sing „Rotes Licht, grünes Licht“ als Riesenpuppe, dreh dich ruckartig um und erwisch jemanden.', 'Dev bebek gibi „Kırmızı ışık, yeşil ışık“ söyle, aniden dön ve birini yakala.', 'Squid Game', 'Squid Game'],
+    ['🎭', 'Setz die Dalí-Maske auf, heb die Faust und sing „Bella Ciao“.', 'Dalí maskesini tak, yumruğunu kaldır ve „Bella Ciao“ söyle.', 'Haus des Geldes', 'La Casa de Papel'],
+    ['🧪', 'Schau finster und sag ganz ruhig: „Ich bin derjenige, der anklopft.“', 'Sert bak ve çok sakin de: „Kapıyı çalan benim.“', 'Breaking Bad', 'Breaking Bad'],
+    ['🔔', 'Läute die Glocke, schreite langsam voran und ruf immer wieder: „Schande! Schande!“', 'Çanı çal, yavaşça yürü ve tekrar tekrar bağır: „Utan! Utan!“', 'Game of Thrones', 'Game of Thrones'],
+    ['🚗', 'Zieh dich ohne ein Wort am Steuer eines kleinen Autos um, nur mit Grimassen.', 'Küçük bir arabanın içinde hiç konuşmadan, sadece mimiklerle üstünü değiştir.', 'Mr. Bean', 'Mr. Bean'],
+    ['🐺', 'Betritt cool den Raum, setz dich langsam hin und starr alle schweigend an wie Polat Alemdar.', 'Polat Alemdar gibi odaya havalı gir, yavaşça otur ve herkese sessizce bak.', 'Kurtlar Vadisi', 'Kurtlar Vadisi'],
+    ['👑', 'Schreite als Sultan Süleyman durch den Palast und gib mit einer Handbewegung Befehle.', 'Kanuni Sultan Süleyman olarak sarayda yürü ve tek el hareketiyle emir ver.', 'Das prächtige Jahrhundert', 'Muhteşem Yüzyıl'],
+    ['🐎', 'Reite in die Schlacht, zieh dein Schwert und ruf deine Krieger zum Angriff.', 'Savaşa at sür, kılıcını çek ve alplerini hücuma çağır.', 'Diriliş: Ertuğrul', 'Diriliş: Ertuğrul'],
+    ['🛋️', 'Tragt zu dritt ein Sofa die enge Treppe hoch, und einer brüllt immer wieder: „Pivot! Pivot! Pivot!“', 'Üç kişi dar merdivenden kanepe taşıyın, biri durmadan „Pivot! Pivot! Pivot!“ diye bağırsın.', 'Friends', 'Friends'],
+    ['😏', 'Lehn dich lässig an, schau jemanden verführerisch an und frag: „How you doin’?“', 'Rahatça yaslan, birine baştan çıkarıcı bak ve „How you doin’?“ diye sor.', 'Friends (Joey)', 'Friends (Joey)'],
+    ['🚪', 'Klopf dreimal an eine Tür und ruf jedes Mal „Penny!“, insgesamt dreimal hintereinander.', 'Bir kapıyı üç kez çal ve her seferinde „Penny!“ de, üç kez üst üste.', 'The Big Bang Theory', 'The Big Bang Theory'],
+    ['🃏', 'Leg jemanden mit einem Streich rein und ruf triumphierend: „Bazinga!“', 'Birine şaka yap ve zaferle „Bazinga!“ diye bağır.', 'The Big Bang Theory', 'The Big Bang Theory'],
+    ['🎩', 'Rück deinen Anzug zurecht und sag gedehnt: „Legen… warte, warte … där!“', 'Takım elbiseni düzelt ve uzatarak de: „Efsa… bekle, bekle … ne!“', 'How I Met Your Mother', 'How I Met Your Mother'],
+    ['🏢', 'Sei der peinlichste Chef der Welt, der bei jeder Gelegenheit einen unpassenden Witz reißt.', 'Her fırsatta yersiz espri yapan dünyanın en utanç verici patronu ol.', 'The Office', 'The Office'],
+    ['💼', 'Sei der Büroleiter, der sich für den besten Chef hält und seine Mitarbeiter in Grund und Boden redet.', 'Kendini en iyi patron sanan ve çalışanlarını laf yağmuruna tutan büro müdürü ol.', 'Stromberg', 'Stromberg'],
+    ['🧇', 'Konzentrier dich mit ausgestreckter Hand, bis sich ein Gegenstand bewegt und dir die Nase blutet.', 'Elini uzatarak öyle yoğunlaş ki bir eşya hareket etsin ve burnun kanasın.', 'Stranger Things', 'Stranger Things'],
+    ['🖤', 'Tanz mit starrem Blick und ruckartigen, seltsamen Bewegungen auf einem Schulball.', 'Bir okul balosunda donuk bakışlarla, kesik kesik tuhaf hareketlerle dans et.', 'Wednesday', 'Wednesday'],
+    ['💰', 'Leg Geld und eine Pistole auf den Tisch und stell jemanden vor die Wahl: „Plata o plomo?“', 'Masaya para ve tabanca koy ve birine seçim yaptır: „Plata o plomo?“', 'Narcos', 'Narcos'],
+    ['🧢', 'Rück deine Schiebermütze zurecht und verkünde finster: „Im Namen der Peaky Blinders!“', 'Kasketini düzelt ve sert sesle duyur: „Peaky Blinders adına!“', 'Peaky Blinders', 'Peaky Blinders'],
+    ['🧟', 'Schlurf als Zombie stöhnend und mit ausgestreckten Armen auf die Lebenden zu.', 'Zombi olarak inleyerek ve kollarını uzatarak yaşayanlara doğru ayaklarını sürü.', 'The Walking Dead', 'The Walking Dead'],
+    ['🔍', 'Schau jemanden nur kurz an und zähl in Rekordtempo auf, wo er gerade herkommt.', 'Birine kısaca bak ve nereden geldiğini rekor hızda sırala.', 'Sherlock', 'Sherlock'],
+    ['🕳️', 'Kriech durch eine Höhle und sag geheimnisvoll: „Die Frage ist nicht wo, sondern wann.“', 'Bir mağaradan geç ve gizemle de: „Soru nerede değil, ne zaman.“', 'Dark', 'Dark'],
+    ['🍸', 'Tanz im Berlin der 20er-Jahre ekstatisch im Glitzerkleid zu wilder Musik.', '1920’lerin Berlin’inde pullu elbiseyle çılgın müziğe kendini kaptırarak dans et.', 'Babylon Berlin', 'Babylon Berlin'],
+    ['👁️', 'Lauf im Vorspann in Zeitlupe durch das Fadenkreuz, nur deine Augen und Beine sind zu sehen.', 'Jenerikteki gibi ağır çekimde nişangâhın içinden koş, sadece gözlerin ve bacakların görünsün.', 'Tatort', 'Tatort'],
+    ['🇹🇷', 'Spiel eine deutsch-türkische Patchwork-Familie, die beim ersten gemeinsamen Abendessen völlig aneinander vorbeiredet.', 'İlk ortak akşam yemeğinde birbirini hiç anlamayan Alman-Türk karma bir aile oynayın.', 'Türkisch für Anfänger', 'Türkisch für Anfänger'],
+    ['🖋️', 'Schwör als Ezel nach dem Verrat deiner Freunde mit eiskaltem Blick Rache.', 'Ezel olarak arkadaşlarının ihanetinden sonra buz gibi bir bakışla intikam yemini et.', 'Ezel', 'Ezel'],
+    ['🏚️', 'Stell dich mitten ins Viertel und ruf alle zusammen, um das Çukur zu verteidigen.', 'Mahallenin ortasında dur ve Çukur’u korumak için herkesi topla.', 'Çukur', 'Çukur'],
+    ['🚬', 'Sei der grantige Kommissar aus Ankara, der jeden anblafft und trotzdem jeden Fall löst.', 'Herkese huysuzca çıkışan ama her vakayı çözen Ankaralı komiser ol.', 'Behzat Ç.', 'Behzat Ç.'],
+    ['🚓', 'Stürm mit deinem Team eine Wohnung, ruf „Polizei!“ und sicher jeden Raum.', 'Ekibinle bir eve baskın yap, „Polis!“ diye bağır ve her odayı tek tek kontrol et.', 'Arka Sokaklar', 'Arka Sokaklar'],
+    ['🏘️', 'Spielt eine chaotische Nachbarschaft in Cihangir, in der jeder in alles seine Nase steckt.', 'Herkesin her şeye burnunu soktuğu Cihangir’de karmaşık bir komşuluk oynayın.', 'Avrupa Yakası', 'Avrupa Yakası'],
+    ['🪓', 'Bemal dein Gesicht, heb deine Axt und führ dein Wikinger-Heer brüllend an Land.', 'Yüzünü boya, baltanı kaldır ve Viking ordunu kükreyerek karaya çıkar.', 'Vikings', 'Vikingler'],
+    ['🎩', 'Sei der Meisterdieb, der sich im Louvre als Putzkraft verkleidet und lächelnd ein Juwel klaut.', 'Louvre’da temizlikçi kılığına girip gülümseyerek mücevher çalan usta hırsız ol.', 'Lupin', 'Lupin'],
+  ],
+  music: [
+    ['🚗', 'Sitzt zu mehreren im Auto, singt „Bohemian Rhapsody“ mit und schüttelt beim Gitarrensolo wild die Köpfe.', 'Birkaç kişi arabada „Bohemian Rhapsody“ söyleyin ve gitar solosunda kafanızı deli gibi sallayın.', 'Wayne’s World – Bohemian Rhapsody', 'Wayne’s World – Bohemian Rhapsody'],
+    ['🕺', 'Stell dich in die Disco-Pose, Finger in die Luft, und tanz zu „Stayin’ Alive“.', 'Disko pozuna geç, parmağın havada, „Stayin’ Alive“ eşliğinde dans et.', 'Saturday Night Fever', 'Cumartesi Gecesi Ateşi'],
+    ['🎸', 'Singt im Duett „You’re the One That I Want“ und tanzt dabei wie auf dem Jahrmarkt.', 'Düet olarak „You’re the One That I Want“ söyleyin ve lunaparktaki gibi dans edin.', 'Grease', 'Grease'],
+    ['💃', 'Sing „(I’ve Had) The Time of My Life“ und setz zur berühmten Hebefigur an.', '„(I’ve Had) The Time of My Life“ söyle ve o ünlü kaldırma figürüne hazırlan.', 'Dirty Dancing – The Time of My Life', 'Dirty Dancing – The Time of My Life'],
+    ['🚢', 'Sing „My Heart Will Go On“ mit ganz viel Gefühl, als stündest du am Bug der Titanic.', 'Titanik’in burnunda duruyormuş gibi „My Heart Will Go On“u büyük bir duyguyla söyle.', 'Titanic – My Heart Will Go On', 'Titanik – My Heart Will Go On'],
+    ['🎤', 'Sing „I Will Always Love You“ und steiger dich bis zum ganz hohen Ton.', '„I Will Always Love You“ söyle ve en tiz notaya kadar çık.', 'Bodyguard – I Will Always Love You', 'Koruma – I Will Always Love You'],
+    ['⛪', 'Dirigiere als Nonne einen Kirchenchor, der plötzlich Gospel singt und zu grooven beginnt.', 'Rahibe olarak birden gospel söyleyip coşmaya başlayan kilise korosunu yönet.', 'Sister Act', 'Rahibe Kılığında'],
+    ['🐗', 'Sing „Hakuna Matata“ und schwing dabei wie ein Warzenschwein den Hintern.', '„Hakuna Matata“ söyle ve yaban domuzu gibi kalçanı salla.', 'Der König der Löwen – Hakuna Matata', 'Aslan Kral – Hakuna Matata'],
+    ['🐻', 'Sing als gemütlicher Bär „Probier’s mal mit Gemütlichkeit“ und kratz dich am Baum.', 'Rahat bir ayı olarak „Bare Necessities“ söyle ve sırtını ağaca sürt.', 'Das Dschungelbuch', 'Orman Çocuğu'],
+    ['🪩', 'Sing „Dancing Queen“ im Schlaghosen-Outfit und tanz durchs Zimmer.', 'İspanyol paça kıyafetle „Dancing Queen“ söyle ve odada dans et.', 'Mamma Mia!', 'Mamma Mia!'],
+    ['🎧', 'Tanz mit Kopfhörern durch eine verlassene Halle und sing „Come and Get Your Love“ ins Mikro einer Echse.', 'Kulaklıkla terk edilmiş bir salonda dans et ve „Come and Get Your Love“ söyle.', 'Guardians of the Galaxy', 'Galaksinin Koruyucuları'],
+    ['🧦', 'Rutsch in Socken und Hemd über den Boden und sing „Old Time Rock and Roll“ in einen Kerzenständer.', 'Çorap ve gömlekle yerde kay ve bir şamdana „Old Time Rock and Roll“ söyle.', 'Risky Business', 'Riskli İş'],
+    ['🎙️', 'Steh als Freddie Mercury bei Live Aid auf der Bühne und lass das Publikum dir nachsingen: „Ay-oh!“', 'Live Aid’de Freddie Mercury olarak sahnede dur ve seyirciye „Ay-oh!“ diye tekrarlat.', 'Bohemian Rhapsody – Live Aid', 'Bohemian Rhapsody – Live Aid'],
+    ['🎹', 'Sing mit der Familie „Wir sprechen nicht über Bruno“ und flüstert dabei geheimnisvoll.', 'Aileyle „Bruno’dan bahsetmeyiz“ şarkısını söyleyin ve gizemle fısıldaşın.', 'Encanto', 'Encanto'],
+    ['🧞', 'Flieg auf dem fliegenden Teppich über die Stadt und sing „Ein Traum wird wahr“.', 'Uçan halıyla şehrin üstünde süzül ve „A Whole New World“ söyle.', 'Aladdin', 'Alaaddin'],
+    ['🏙️', 'Steppe mit jemandem bei Sonnenuntergang auf einer Bank und sing „City of Stars“.', 'Gün batımında bir bankın üstünde biriyle step dansı yap ve „City of Stars“ söyle.', 'La La Land', 'Aşıklar Şehri'],
+    ['🕶️', 'Singt als Brüder in schwarzen Anzügen und Sonnenbrillen „Everybody Needs Somebody to Love“.', 'Siyah takım elbiseli ve güneş gözlüklü kardeşler olarak „Everybody Needs Somebody to Love“ söyleyin.', 'Blues Brothers', 'Blues Kardeşler'],
+    ['🎼', 'Bring Kindern mit „Do-Re-Mi“ das Singen bei und hüpf dabei die Treppen hoch.', '„Do-Re-Mi“ ile çocuklara şarkı söylemeyi öğret ve merdivenleri zıplayarak çık.', 'Meine Lieder – meine Träume', 'The Sound of Music'],
+    ['🎻', 'Sing in einer Bar „You’ve Lost That Lovin’ Feelin’“ für eine Frau, deine Kumpels stimmen ein.', 'Bir barda bir kadına „You’ve Lost That Lovin’ Feelin’“ söyle, arkadaşların da eşlik etsin.', 'Top Gun', 'Top Gun'],
+    ['💦', 'Sitz auf einem Stuhl, zieh an einer Schnur, lass Wasser auf dich herabregnen und sing „What a Feeling“.', 'Sandalyede otur, bir ipi çek, üstüne su dökülsün ve „What a Feeling“ söyle.', 'Flashdance', 'Flashdance'],
+    ['🎶', 'Sing „I’m a Believer“ und tanz wie ein Oger auf einer Hochzeitsfeier.', '„I’m a Believer“ söyle ve bir düğünde dev gibi dans et.', 'Shrek', 'Shrek'],
+    ['🎷', 'Summ die Titelmelodie von „Pink Panther“ und schleich dabei auf Zehenspitzen durch den Raum.', '„Pembe Panter“ müziğini mırıldan ve parmak uçlarında odada sinsice yürü.', 'Der rosarote Panther', 'Pembe Panter'],
+    ['🔫', 'Summ die James-Bond-Melodie, dreh dich um und ziel auf die Kamera.', 'James Bond müziğini mırıldan, dön ve kameraya nişan al.', 'James Bond – Titelmelodie', 'James Bond – Jenerik'],
+    ['🌑', 'Summ den Imperialen Marsch und marschier dabei als Darth Vader durch den Raum.', 'İmparatorluk Marşı’nı mırıldan ve Darth Vader olarak odada yürü.', 'Star Wars – Imperialer Marsch', 'Yıldız Savaşları – İmparatorluk Marşı'],
+    ['💣', 'Summ die „Mission: Impossible“-Melodie und schleich dich wie ein Agent an einer Wand entlang.', '„Mission: Impossible“ müziğini mırıldan ve ajan gibi duvar boyunca sessizce ilerle.', 'Mission: Impossible – Titelmelodie', 'Mission: Impossible – Jenerik'],
+    ['🦉', 'Summ die Harry-Potter-Melodie ganz zart und schwing dabei einen Zauberstab.', 'Harry Potter müziğini incecik mırıldan ve asanı salla.', 'Harry Potter – Hedwig’s Theme', 'Harry Potter – Hedwig’s Theme'],
+    ['🏴‍☠️', 'Summ die Melodie aus „Fluch der Karibik“ und kämpf dabei mit dem Säbel.', '„Karayip Korsanları“ müziğini mırıldan ve kılıçla dövüş.', 'Fluch der Karibik – Titelmelodie', 'Karayip Korsanları – Jenerik'],
+    ['🐉', 'Summ die Titelmusik von „Game of Thrones“ und setz dich würdevoll auf einen Thron.', '„Game of Thrones“ jenerik müziğini mırıldan ve onurla bir tahta otur.', 'Game of Thrones – Titelmusik', 'Game of Thrones – Jenerik'],
+    ['👏', 'Sing „I’ll Be There for You“ und klatsch viermal an der richtigen Stelle.', '„I’ll Be There for You“ söyle ve doğru yerde dört kez el çırp.', 'Friends – Titelsong', 'Friends – Jenerik'],
+    ['⚡', 'Sing das Pokémon-Titellied und wirf einen Pokéball: „Schnapp sie dir alle!“', 'Pokémon jenerik şarkısını söyle ve bir Pokétop fırlat: „Hepsini yakala!“', 'Pokémon – Titellied', 'Pokémon – Jenerik'],
+    ['🐝', 'Sing das Titellied von „Biene Maja“ und flieg summend durch den Raum.', '„Arı Maya“ jenerik şarkısını söyle ve vızıldayarak odada uç.', 'Biene Maja – Titellied', 'Arı Maya – Jenerik'],
+    ['👧', 'Sing „Hey, Pippi Langstrumpf“ und heb dabei ein Pferd hoch.', '„Hey, Pippi Uzunçorap“ şarkısını söyle ve bir atı havaya kaldır.', 'Pippi Langstrumpf – Titellied', 'Pippi Uzunçorap – Jenerik'],
+    ['🏔️', 'Sing das Titellied von „Heidi“ und schaukle dabei auf einer Bergschaukel.', '„Heidi“ jenerik şarkısını söyle ve dağda salıncakta sallan.', 'Heidi – Titellied', 'Heidi – Jenerik'],
+    ['⛵', 'Sing das Titellied von „Wickie und die starken Männer“ und reib dir die Nase, wenn du eine Idee hast.', '„Vikingler Vicky“ jenerik şarkısını söyle ve aklına fikir gelince burnunu ov.', 'Wickie – Titellied', 'Vicky – Jenerik'],
+    ['⚓', 'Summ die Titelmelodie von „Das Boot“ und schau angespannt durchs Periskop.', '„Das Boot“ jenerik müziğini mırıldan ve gergin gergin periskoptan bak.', 'Das Boot – Titelmelodie', 'Das Boot – Jenerik'],
+    ['🎯', 'Summ die Tatort-Melodie und renn dabei in Zeitlupe auf der Stelle.', 'Tatort müziğini mırıldan ve yerinde ağır çekimde koş.', 'Tatort – Titelmelodie', 'Tatort – Jenerik'],
+    ['🐺', 'Summ die Titelmusik von „Kurtlar Vadisi“ und geh dabei langsam und bedrohlich auf jemanden zu.', '„Kurtlar Vadisi“ jenerik müziğini mırıldan ve yavaşça, tehditkâr bir şekilde birine yürü.', 'Kurtlar Vadisi – Titelmusik', 'Kurtlar Vadisi – Jenerik'],
+    ['👑', 'Summ die Titelmusik von „Muhteşem Yüzyıl“ und schreite majestätisch durch den Palast.', '„Muhteşem Yüzyıl“ jenerik müziğini mırıldan ve sarayda görkemle yürü.', 'Das prächtige Jahrhundert – Titelmusik', 'Muhteşem Yüzyıl – Jenerik'],
+    ['🐎', 'Summ die Titelmusik von „Diriliş: Ertuğrul“ und reite dabei in die Schlacht.', '„Diriliş: Ertuğrul“ jenerik müziğini mırıldan ve savaşa at sür.', 'Diriliş: Ertuğrul – Titelmusik', 'Diriliş: Ertuğrul – Jenerik'],
+    ['🏫', 'Summ die Titelmusik von „Hababam Sınıfı“ und marschier dabei wie ein Schüler, der Unsinn plant.', '„Hababam Sınıfı“ jenerik müziğini mırıldan ve haylazlık planlayan bir öğrenci gibi yürü.', 'Hababam Sınıfı – Titelmusik', 'Hababam Sınıfı – Jenerik'],
+    ['🖤', 'Summ die Titelmusik von „Ezel“ mit ganz viel Drama und schau traurig in die Ferne.', '„Ezel“ jenerik müziğini bolca dramla mırıldan ve hüzünle uzaklara bak.', 'Ezel – Titelmusik', 'Ezel – Jenerik'],
+    ['💔', 'Summ die Titelmusik von „Aşk-ı Memnu“ und wirf jemandem einen verbotenen, sehnsüchtigen Blick zu.', '„Aşk-ı Memnu“ jenerik müziğini mırıldan ve birine yasak, özlem dolu bir bakış at.', 'Aşk-ı Memnu – Titelmusik', 'Aşk-ı Memnu – Jenerik'],
   ],
   imit: [
+    ['🔵', 'Sammle die Energie in beiden Händen an der Hüfte und feuere sie langgezogen ab: „Kaaa-meee-haaa-meee-HAAA!“', 'Enerjiyi iki elinle beline topla ve uzata uzata fırlat: „Kaaa-meee-haaa-meee-HAAA!“', 'Kamehameha (Dragon Ball Z)', 'Kamehameha (Dragon Ball Z)'],
+    ['💥', 'Verwandle dich mit endlosem Schrei, geballten Fäusten und zitterndem Körper in einen Super-Saiyajin.', 'Bitmeyen bir çığlık, sıkılı yumruklar ve titreyen bedenle Süper Saiyan’a dönüş.', 'Super-Saiyajin (Dragon Ball Z)', 'Süper Saiyan (Dragon Ball Z)'],
+    ['🍥', 'Forme eine Kugel aus Energie in der Hand, renn los und ruf: „Rasengan!“', 'Elinde enerji topu oluştur, koş ve „Rasengan!“ diye bağır.', 'Naruto', 'Naruto'],
+    ['🦖', 'Brüll wie Godzilla, der durch eine Großstadt stampft.', 'Büyük bir şehri ezip geçen Godzilla gibi kükre.', 'Godzilla', 'Godzilla'],
     ['🦆', 'Rede wütend und unverständlich mit quakender Stimme.', 'Vakvaklayan bir sesle sinirli ve anlaşılmaz konuş.', 'Donald Duck', 'Donald Duck'],
     ['🟢', 'Sprich mit verdrehtem Satzbau und alter, kratziger Stimme: „Möge die Macht mit dir sein.“', 'Ters cümlelerle ve yaşlı, cızırtılı bir sesle konuş: „Güç seninle olsun.“', 'Yoda', 'Yoda'],
     ['🍌', 'Ruf aufgeregt „Banana!“ und kicher in einer Fantasiesprache.', 'Heyecanla „Banana!“ diye bağır ve uydurma bir dilde kıkırda.', 'Minion', 'Minyon'],
@@ -14731,15 +14869,12 @@ window.MIMICW = {
     ['🐸', 'Rede quäkend und wedle aufgeregt mit den Armen.', 'Vıraklar gibi konuş ve heyecanla kollarını salla.', 'Kermit der Frosch', 'Kurbağa Kermit'],
     ['🍪', 'Stopf dir Kekse in den Mund und brüll schmatzend: „Kekse!“', 'Ağzına kurabiyeleri tıkıştır ve şapırdatarak „Kurabiye!“ diye bağır.', 'Krümelmonster', 'Kurabiye Canavarı'],
     ['⚡', 'Sag immer nur „Pika, Pika!“ und verpass allen einen Stromschlag.', 'Sadece „Pika, pika!“ de ve herkese elektrik çarptır.', 'Pikachu', 'Pikachu'],
-    ['🫏', 'Reite verkehrt herum auf einem Esel und erzähl schlagfertig eine kleine Geschichte.', 'Eşeğe ters bin ve hazırcevap bir fıkra anlat.', 'Nasreddin Hoca', 'Nasreddin Hoca'],
-    ['🎎', 'Spielt zu zweit ein Schattentheater-Duo, das sich ständig missversteht und streitet.', 'İki kişi, sürekli birbirini yanlış anlayıp atışan gölge oyunu ikilisini oynayın.', 'Karagöz und Hacivat', 'Karagöz ile Hacivat'],
-    ['🐟', 'Erzähl einen Witz mit starkem Schwarzmeer-Akzent, wie der berühmteste Witzheld der Türkei.', 'Türkiye’nin en ünlü fıkra kahramanı gibi koyu Karadeniz şivesiyle bir fıkra anlat.', 'Temel', 'Temel'],
     ['🤥', 'Erzähl eine Lüge nach der anderen und lass dabei deine Nase immer länger werden.', 'Arka arkaya yalan söyle ve burnun her seferinde uzasın.', 'Pinocchio', 'Pinokyo'],
     ['🧛', 'Schleich mit Umhang durch die Nacht und sag mit Akzent: „Ich will dein Blut!“', 'Pelerinle gecede süzül ve aksanla „Kanını istiyorum!“ de.', 'Dracula', 'Drakula'],
     ['💚', 'Werd grün vor Wut, zerreiß dein Hemd und brüll: „Hulk zerschmettert!“', 'Öfkeden yeşile dön, gömleğini yırt ve „Hulk ezer!“ diye kükre.', 'Hulk', 'Hulk'],
     ['🦇', 'Sag mit ganz tiefer, rauer Stimme: „Ich bin Batman.“', 'Çok kalın ve boğuk bir sesle „Ben Batman’im“ de.', 'Batman', 'Batman'],
     ['☂️', 'Schwebe mit einem Regenschirm vom Himmel und sing, dass ein Löffel Zucker alles leichter macht.', 'Şemsiyeyle gökten süzül ve bir kaşık şekerin her şeyi kolaylaştırdığını söyle.', 'Mary Poppins', 'Mary Poppins'],
-    ['🔴', 'Sei ein frecher roter Kobold, mach Unsinn und reime: „Hurra, hurra, der … ist da!“', 'Yaramaz kırmızı bir cin ol, haylazlık yap ve kafiyeli şarkı söyle.', 'Pumuckl', 'Pumuckl'],
+    ['🔴', 'Sei ein frecher roter Kobold, mach Unsinn und ruf: „Hurra, hurra, der Pumuckl ist da!“', 'Yaramaz kırmızı bir cin ol, haylazlık yap ve „Hurra, hurra, Pumuckl geldi!“ diye bağır.', 'Pumuckl', 'Pumuckl'],
     ['🐝', 'Summ fröhlich durch die Blumenwiese und ruf nach deinem faulen Freund: „Willi!“', 'Çiçekli çayırda neşeyle vızılda ve tembel arkadaşına „Willi!“ diye seslen.', 'Biene Maja', 'Arı Maya'],
     ['🤖', 'Beweg dich steif und abgehackt und sprich wie eine Maschine.', 'Kaskatı ve kesik kesik hareket et, bir makine gibi konuş.', 'Robocop', 'Robocop'],
     ['🧞', 'Steig blau und riesig aus einer Lampe und biete drei Wünsche an.', 'Bir lambadan mavi ve dev olarak çık ve üç dilek hakkı sun.', 'Dschinni aus Aladdin', 'Alaaddin’in Cini'],
@@ -15047,7 +15182,7 @@ window.__launchGate = (() => {
   const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch { /* privater Modus */ } return ''; };
   const MAX_PLAYERS = 10;
   const INTRO_MS = 1800;
-  const BUILD = 'ca3ceee779';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
+  const BUILD = 'd61a95ed20';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
   const REVEAL_MS = 22000;
   const HIT = Math.log10(1.05);       // Volltreffer: max. 5 % daneben
   const JOKER_MIN = 700;              // Joker gewinnt ab 700 Grundpunkten (≈ Faktor 2)
@@ -15497,7 +15632,6 @@ window.__launchGate = (() => {
       if (H.phase === 'question' && H.q?.type === 'spy') spySecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'draw') drawSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'word') wordSecrets(pid);
-      if (H.phase === 'question' && H.q?.type === 'mimic') mimicSecret(pid);
       return;
     }
     const pid = conn.pid;
@@ -15555,8 +15689,6 @@ window.__launchGate = (() => {
     if (H.phase === 'question' && H.q?.type === 'spy' && pid !== H.q.spy && H.q.order.includes(pid) && spyLeak(txt, spyForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     // Draw Clash: das Wort darf niemand in den Chat schreiben (Raten geht über das Ratefeld)
     if (H.phase === 'question' && H.q?.type === 'draw' && H.q.cat && spyLeak(txt, drawForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
-    // Mimic Clash: der Vorspieler darf die Lösung nicht in den Chat schreiben
-    if (H.phase === 'question' && H.q?.type === 'mimic' && pid === H.q.actor && spyLeak(txt, [mimicAnswer(H.q.card, 0), mimicAnswer(H.q.card, 1)].flatMap(a => a.split(/\s+[–-]\s+/)).map(qnorm).filter(x => x.length >= 3))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     const msg = { t: 'chat', pid, text: txt };
     broadcast(msg); onClientMsg(msg);
   }
@@ -15646,6 +15778,7 @@ window.__launchGate = (() => {
   function guessIn(pid, d) {
     if (H.phase !== 'question') return;
     const p = findP(pid); if (!p || H.banned?.[pid]) return;
+    if (H.q.type === 'mimic') return mimicIn(pid, d); // Bewertung bleibt bis zum Ende änderbar
     const g = H.guesses[pid]; if (g && g.locked) return;
     if (H.q.type === 'geo') return geoGuessIn(pid, d);
     if (H.q.type === 'rx') return rxGuessIn(pid, d);
@@ -16164,7 +16297,7 @@ window.__launchGate = (() => {
     if (H.q.type === 'draw') return drawTimeout();
     if (H.q.type === 'hit') return endHitRound();
     if (H.q.type === 'word') return endWordRound();
-    if (H.q.type === 'mimic') return endMimicRound();
+    if (H.q.type === 'mimic') return mimicAdvance();
     const a = H.q.v;
     const before = rankOf(H.players);
     const res = [];
@@ -16344,7 +16477,6 @@ window.__launchGate = (() => {
       case 'drawsec': drawSecIn(d); break;
       case 'draw': drawMsgIn(d); break;
       case 'wordL': case 'wordOk': case 'wordNo': wordMsgIn(d); break;
-      case 'mimicCard': mimicCardIn(d); break;
       case 'mimicClip': mimicClipIn(d); break;
       case 'drawClose': toast('🤏 ' + T('drawCloseYou')); Sound.beep(520, 0.12, 'triangle', 0.08); break;
       case 'reject':
@@ -19505,25 +19637,27 @@ window.__launchGate = (() => {
   }
 
   // =====================================================================
-  //  MIMIC CLASH: Einer spielt vor (Filmszene, Figur nachmachen oder Lied vorsingen), alle anderen raten.
-  //  Die Karte sieht nur der Vorspieler. Wer nicht im selben Raum ist, kann eine Sprachaufnahme schicken.
-  //  Raten: 4 Antworten, ein Versuch, je schneller desto mehr Punkte; der Vorspieler punktet für jeden Treffer.
+  //  MIMIC CLASH: Einer spielt eine berühmte Szene vor (oder macht eine Figur nach, singt ein Lied),
+  //  alle sehen die Karte, die anderen BEWERTEN den Auftritt mit 1 bis 5 Sternen.
+  //  Ablauf je Runde: Auftritt (live oder per Sprachaufnahme) → Bewertung → Ergebnis.
+  //  Punkte: Durchschnitt × 200 (5 Sterne = 1000) für den Vorspieler.
   //  (wird von build.js an der Stelle /* @include mimic.js */ in game.js eingefügt)
   // =====================================================================
   const MIMICW = window.MIMICW || {};
-  const MIMIC_KINDS = { all: { e: '🎲' }, scene: { e: '🎬' }, imit: { e: '🎭' }, sing: { e: '🎤' } };
-  const MIMIC_MIN = 2, MIMIC_CLIP_S = 15, MIMIC_CHUNK = 12000;
+  const MIMIC_KINDS = { all: { e: '🎲' }, scene: { e: '🎬' }, series: { e: '📺' }, music: { e: '🎶' }, imit: { e: '🎭' }, sing: { e: '🎤' } };
+  const MIMIC_MIN = 2, MIMIC_CLIP_S = 20, MIMIC_CHUNK = 12000, MIMIC_RATE_MS = 20000, MIMIC_HEAR_S = 15;
   const mimicKindName = k => (T('mimicKinds') || {})[k] || k;
   // Karte: { kind, i } für scene/imit (Index in MIMICW), { kind: 'sing', id } für Lieder
-  function mimicAnswer(c, li = LI()) {
+  function mimicTitle(c, li = LI()) {
     if (c.kind === 'sing') { const it = QZBYID[c.id]; return it ? `${it.artist} – ${it.title}` : '?'; }
     const r = MIMICW[c.kind]?.[c.i]; return r ? r[3 + li] : '?';
   }
   function mimicTask(c, li = LI()) {
-    if (c.kind === 'sing') { const it = QZBYID[c.id]; return T('mimicSingTask', { s: it ? `${it.artist} – ${it.title}` : '?' }); }
+    if (c.kind === 'sing') return T('mimicSingTask');
     const r = MIMICW[c.kind]?.[c.i]; return r ? r[1 + li] : '?';
   }
   const mimicEmoji = c => (c.kind === 'sing' ? '🎤' : MIMICW[c.kind]?.[c.i]?.[0] || '🎭');
+  const stars = n => '★'.repeat(Math.round(n)) + '☆'.repeat(Math.max(0, 5 - Math.round(n)));
 
   // ---------- Host ----------
   function buildMimicRounds() {
@@ -19531,21 +19665,17 @@ window.__launchGate = (() => {
     for (let k = 0; k < (H.settings.mimicpass || 1); k++) for (const pid of on) rounds.push({ type: 'mimic', actor: pid });
     return rounds;
   }
-  const mimicKinds = () => { const sel = pickedCats(H.settings.mimickind || [], MIMIC_KINDS); return sel.length ? sel : ['scene', 'imit', 'sing']; };
-  // Neue Karte samt 3 falschen Antworten derselben Art
-  function mimicDeal(kind) {
+  const mimicKinds = () => { const sel = pickedCats(H.settings.mimickind || [], MIMIC_KINDS); return sel.length ? sel : ['scene', 'series', 'music', 'imit', 'sing']; };
+  function mimicDeal() {
+    const kinds = mimicKinds(), kind = kinds[Math.floor(Math.random() * kinds.length)];
     if (kind === 'sing') {
       const songs = shuffle(QUIZ.filter(x => x.kind === 'music'));
       const it = songs.find(x => !H.used.has('mimic-' + x.id)) || songs[0];
-      const opts = [it];
-      for (const x of songs) { if (opts.length === 4) break; if (x.cat === it.cat && !opts.some(o => o.artist === x.artist)) opts.push(x); }
-      const order = shuffle(opts.map(x => ({ kind: 'sing', id: x.id })));
-      return { card: { kind: 'sing', id: it.id }, opts: order, ans: order.findIndex(o => o.id === it.id), key: 'mimic-' + it.id };
+      return { card: { kind: 'sing', id: it.id }, key: 'mimic-' + it.id };
     }
-    const list = MIMICW[kind], idx = shuffle([...list.keys()]);
+    const idx = shuffle([...MIMICW[kind].keys()]);
     const i = idx.find(k => !H.used.has(`mimic-${kind}-${k}`)) ?? idx[0];
-    const order = shuffle([i, ...idx.filter(k => k !== i).slice(0, 3)]).map(k => ({ kind, i: k }));
-    return { card: { kind, i }, opts: order, ans: order.findIndex(o => o.i === i), key: `mimic-${kind}-${i}` };
+    return { card: { kind, i }, key: `mimic-${kind}-${i}` };
   }
   function startMimicRound(spec) {
     let actor = findP(spec.actor)?.online ? spec.actor : null;
@@ -19555,40 +19685,42 @@ window.__launchGate = (() => {
       if (!actor) return finish();
       spec.actor = actor;
     }
-    const kinds = mimicKinds(), d = mimicDeal(kinds[Math.floor(Math.random() * kinds.length)]);
-    H.used.add(d.key);
-    H.q = { type: 'mimic', id: `mimic-${H.gid || 0}-${H.round}`, actor, card: d.card, opts: d.opts, ans: d.ans, skips: 0, picks: {}, clip: 0, t0: 0 };
+    const d = mimicDeal(); H.used.add(d.key);
+    H.q = { type: 'mimic', id: `mimic-${H.gid || 0}-${H.round}`, actor, card: d.card, step: 'act', skips: 0, rates: {}, clip: 0 };
     H.range = null; H.banned = {}; H.guesses = {}; H.reveal = null; H.phase = 'question';
     const ms = H.settings.time * 1000 + INTRO_MS;
-    H.ttot = 0; H.deadlineAt = Date.now() + ms; H.qStart = Date.now() + INTRO_MS; H.q.t0 = H.qStart;
-    clearTimeout(H.timer); H.timer = setTimeout(endMimicRound, ms + 300);
+    H.ttot = 0; H.deadlineAt = Date.now() + ms; H.qStart = Date.now() + INTRO_MS;
+    clearTimeout(H.timer); H.timer = setTimeout(mimicToRate, ms + 300);
     publish();
-    mimicSecret();
   }
-  // Die Karte bekommt nur der Vorspieler (auch nach einer Neuverbindung)
-  function mimicSecret(only) {
-    const q = H.q; if (!q || q.type !== 'mimic') return;
-    if (only && only !== q.actor) return;
-    sendTo(q.actor, { t: 'mimicCard', gid: H.gid || 0, r: H.round, card: q.card, skips: q.skips });
+  const mimicRaters = () => H.players.filter(p => p.online && p.pid !== H.q.actor);
+  // Auftritt vorbei: Bewertungsphase
+  function mimicToRate() {
+    const q = H.q; if (H.phase !== 'question' || q?.type !== 'mimic' || q.step !== 'act') return;
+    clearTimeout(H.timer);
+    if (!mimicRaters().length) return endMimicRound();
+    q.step = 'rate'; H.ttot = MIMIC_RATE_MS; H.deadlineAt = Date.now() + MIMIC_RATE_MS;
+    H.timer = setTimeout(endMimicRound, MIMIC_RATE_MS + 300);
+    publish();
+    mimicCheck();
   }
-  const mimicGuessers = () => H.players.filter(p => p.online && p.pid !== H.q.actor);
+  const mimicAdvance = () => (H.q?.step === 'act' ? mimicToRate() : endMimicRound());
   function mimicCheck() {
     const q = H.q; if (H.phase !== 'question' || q?.type !== 'mimic') return;
-    if (!findP(q.actor)?.online) return endMimicRound();
-    const g = mimicGuessers();
-    if (g.length && g.every(p => q.picks[p.pid])) { clearTimeout(H.timer); H.timer = setTimeout(endMimicRound, 900); }
+    if (q.step === 'act' && !findP(q.actor)?.online) return mimicToRate();
+    if (q.step !== 'rate') return;
+    const r = mimicRaters();
+    if (!r.length || r.every(p => q.rates[p.pid])) { clearTimeout(H.timer); H.timer = setTimeout(endMimicRound, 1500); }
   }
   function mimicIn(pid, d) {
     const q = H.q;
     if (pid === q.actor) {
-      // Einmal pro Runde eine neue Karte, solange noch niemand geraten hat
-      if (d.a === 'skip' && q.skips < 1 && !Object.keys(q.picks).length) {
-        const kinds = mimicKinds(), nd = mimicDeal(kinds[Math.floor(Math.random() * kinds.length)]);
-        H.used.add(nd.key); Object.assign(q, { card: nd.card, opts: nd.opts, ans: nd.ans, skips: q.skips + 1 });
-        publish(); return mimicSecret();
-      }
+      if (q.step !== 'act') return;
+      // Einmal pro Runde eine andere Karte
+      if (d.a === 'skip' && q.skips < 1) { const nd = mimicDeal(); H.used.add(nd.key); Object.assign(q, { card: nd.card, skips: q.skips + 1 }); return publish(); }
+      if (d.a === 'done') return mimicToRate();
       // Sprachaufnahme in Stücken weiterreichen (JSON-Kanal verträgt keine großen Nachrichten)
-      if (d.a === 'clip' && typeof d.data === 'string' && d.data.length <= MIMIC_CHUNK && +d.n <= 60) {
+      if (d.a === 'clip' && typeof d.data === 'string' && d.data.length <= MIMIC_CHUNK && +d.n <= 80) {
         const msg = { t: 'mimicClip', gid: H.gid || 0, r: H.round, id: String(d.id).slice(0, 16), i: +d.i, n: +d.n, mime: String(d.mime || '').slice(0, 40), data: d.data };
         for (const [p, c] of conns) { if (p !== q.actor) { try { if (c.open) c.send(msg); } catch { /* ignore */ } } }
         if (me.pid !== q.actor) mimicClipIn(msg);
@@ -19596,59 +19728,43 @@ window.__launchGate = (() => {
       }
       return;
     }
-    if (d.a === 'pick' && !q.picks[pid]) {
-      const pick = Math.floor(+d.pick); if (!(pick >= 0 && pick < q.opts.length)) return;
-      q.picks[pid] = { pick, t: Date.now() };
-      H.guesses[pid] = { locked: true };
+    // Bewerten: schon während des Auftritts möglich, bis zum Ende änderbar
+    if (d.a === 'rate') {
+      const v = Math.round(+d.v); if (!(v >= 1 && v <= 5)) return;
+      q.rates[pid] = v; H.guesses[pid] = { locked: true };
       publish(); return mimicCheck();
     }
   }
   function endMimicRound() {
     clearTimeout(H.timer);
-    const q = H.q, before = rankOf(H.players), res = [], total = H.settings.time * 1000;
+    const q = H.q, before = rankOf(H.players), res = [];
     H.mimicStats = H.mimicStats || {};
-    const st = pid => (H.mimicStats[pid] = H.mimicStats[pid] || { fans: 0, right: 0, fast: null });
-    const guessers = H.players.filter(p => p.pid !== q.actor && (p.online || q.picks[p.pid]));
-    let right = 0;
+    const st = pid => (H.mimicStats[pid] = H.mimicStats[pid] || { sum: 0, n: 0, best: 0, gSum: 0, gN: 0 });
+    const vals = Object.entries(q.rates).filter(([pid]) => findP(pid) && pid !== q.actor), n = vals.length;
+    const avg = n ? vals.reduce((s, [, v]) => s + v, 0) / n : 0, pts = Math.round(avg * 200);
+    res.push({ pid: q.actor, actor: true, pts });
+    if (n) { const s = st(q.actor); s.sum += avg; s.n++; s.best = Math.max(s.best, avg); }
     for (const p of H.players) {
       if (p.pid === q.actor) continue;
-      const g = q.picks[p.pid];
-      if (!g) { if (p.online) res.push({ pid: p.pid, pick: null, ok: false, ms: null, pts: 0 }); continue; }
-      const ok = g.pick === q.ans, ms = clamp(g.t - q.t0, 0, total);
-      const pts = ok ? Math.round(300 + 700 * (1 - ms / total)) : 0;
-      if (ok) { right++; const s = st(p.pid); s.right++; if (s.fast == null || ms < s.fast) s.fast = ms; }
-      res.push({ pid: p.pid, pick: g.pick, ok, ms, pts });
+      const v = q.rates[p.pid];
+      if (v) { const s = st(p.pid); s.gSum += v; s.gN++; }
+      if (v || p.online) res.push({ pid: p.pid, v: v || null, pts: 0 });
     }
-    const rights = res.filter(r => r.ok);
-    if (rights.length) { const m = Math.min(...rights.map(r => r.ms)); rights.filter(r => r.ms === m).forEach(r => { r.crown = true; r.pts += 100; }); }
-    // Vorspieler: Punkte nach Anteil der Treffer (gut gespielt = viele erraten es)
-    const apts = right ? Math.round(200 + 600 * right / Math.max(1, guessers.length)) : 0;
-    res.unshift({ pid: q.actor, actor: true, n: right, pts: apts });
-    st(q.actor).fans += right;
-    roundExtras(res.filter(r => !r.actor), r => r.ok);
-    for (const r of res) {
-      const p = findP(r.pid); if (!p) continue;
-      p.score += r.pts;
-      if (r.crown) p.wins++;
-      if (r.ok) p.hits++;
-    }
+    const a = findP(q.actor);
+    if (a) { a.score += pts; if (avg >= 4.5) a.wins++; }
     const after = rankOf(H.players);
     for (const r of res) { r.total = findP(r.pid)?.score || 0; r.move = before[r.pid] - after[r.pid]; }
-    const rank = r => (r.actor ? -1 : r.ok ? r.ms : 1e9);
-    res.sort((a, b) => rank(a) - rank(b));
-    H.reveal = { actor: q.actor, card: q.card, opts: q.opts, ans: q.ans, res };
+    res.sort((x, y) => (x.actor ? -1 : y.actor ? 1 : (y.v || 0) - (x.v || 0)));
+    H.reveal = { actor: q.actor, card: q.card, avg, n, pts, res };
     H.phase = 'reveal'; H.ttot = 0;
     H.deadlineAt = Date.now() + REVEAL_MS;
     H.timer = setTimeout(advance, REVEAL_MS);
     publish();
   }
-  const mimicPublic = q => ({ type: 'mimic', id: q.id, actor: q.actor, kind: q.card.kind, opts: q.opts, picked: Object.keys(q.picks), clip: q.clip, skips: q.skips });
+  const mimicPublic = q => ({ type: 'mimic', id: q.id, actor: q.actor, card: q.card, step: q.step, rated: Object.keys(q.rates), clip: q.clip, skips: q.skips });
 
   // ---------- Client ----------
-  let mimicCard = null;
-  const myCard = () => (mimicCard && S && mimicCard.gid === (S.gid || 0) && mimicCard.r === S.round ? mimicCard : null);
   const clips = {};
-  function mimicCardIn(d) { mimicCard = d; if (S?.phase === 'question' && S.q?.type === 'mimic') mimicRender(true); }
   function mimicClipIn(m) {
     if (!S || `${m.gid}|${m.r}` !== `${S.gid || 0}|${S.round}`) return;
     const c = clips[m.id] = clips[m.id] || { parts: [], n: m.n, mime: m.mime };
@@ -19664,7 +19780,7 @@ window.__launchGate = (() => {
   }
   const isActor = () => S?.q?.actor === me.pid;
   function mountMimic(q, keep) {
-    if (!keep) { G.mimicClip = null; G.mimicPick = null; }
+    if (!keep) { G.mimicClip = null; G.mimicRate = null; }
     const actor = pById(q.actor);
     app().innerHTML = `
       <section class="screen mimicq">
@@ -19684,36 +19800,42 @@ window.__launchGate = (() => {
   }
   function mimicRender(force) {
     const q = S?.q; if (!q || q.type !== 'mimic' || !$('#mimicStage')) return;
-    const card = myCard(), actor = pById(q.actor), mine = isActor();
-    const sig = JSON.stringify([q.kind, q.opts, q.picked, q.clip, q.skips, card, G.mimicPick, !!G.mimicClip, G.rec, window.I18N.lang]);
+    const actor = pById(q.actor), mine = isActor();
+    const sig = JSON.stringify([q.card, q.step, q.rated, q.clip, q.skips, G.mimicRate, !!G.mimicClip, !!G.rec, window.I18N.lang]);
     if (!force && sig === G.msig) return;
     G.msig = sig;
-    $('#mimicKind').textContent = `${MIMIC_KINDS[q.kind]?.e || ''} ${mimicKindName(q.kind)}`;
-    const st = $('#mimicStage');
+    $('#mimicKind').textContent = `${MIMIC_KINDS[q.card.kind]?.e || ''} ${mimicKindName(q.card.kind)}`;
+    const nRaters = S.players.filter(p => p.online && p.pid !== q.actor).length;
+    let html = `<div class="mcard"><small>${mine ? T('mimicYouAct') : T('mimicActing', { name: esc(actor?.name || '?') })}</small>
+      <div class="mc-e">${mimicEmoji(q.card)}</div><b class="mc-title">${esc(mimicTitle(q.card))}</b><span class="mc-task">${esc(mimicTask(q.card))}</span></div>`;
     if (mine) {
-      // Vorspieler: geheime Karte, Aufnahme, neue Karte
-      st.innerHTML = card ? `
-        <div class="mcard"><small>${T('mimicYouAct')}</small><div class="mc-e">${mimicEmoji(card.card)}</div>
-          <b class="mc-task">${esc(mimicTask(card.card))}</b>
-          <span class="mc-ans">${T('mimicAnswerIs')} <b>${esc(mimicAnswer(card.card))}</b></span></div>
+      html += q.step === 'act' ? `
         <p class="mhint">${T('mimicActHint')}</p>
         <div class="mbtns2">
-          <button class="btn primary" id="mimicRec">${G.rec ? `⏹️ ${T('mimicStop')}` : `🎙️ ${T('mimicRec', { s: MIMIC_CLIP_S })}`}</button>
-          ${q.skips < 1 && !q.picked.length ? `<button class="btn" id="mimicSkip">🔄 ${T('mimicSkip')}</button>` : ''}
+          <button class="btn primary" id="mimicDone">✅ ${T('mimicDone')}</button>
+          <button class="btn" id="mimicRec">${G.rec ? `⏹️ ${T('mimicStop')}` : `🎙️ ${T('mimicRec', { s: MIMIC_CLIP_S })}`}</button>
+          ${q.skips < 1 ? `<button class="btn" id="mimicSkip">🔄 ${T('mimicSkip')}</button>` : ''}
         </div>
-        <small class="mhint">${q.clip ? T('mimicClipSent', { n: q.clip }) : T('mimicRecHint')} · ${T('mimicGuessed', { n: q.picked.length, m: S.players.filter(p => p.online && p.pid !== me.pid).length })}</small>`
-        : `<p class="mhint"><span class="dots"><i></i><i></i><i></i></span> ${T('mimicWaitCard')}</p>`;
-      const rb = $('#mimicRec'); if (rb) rb.onclick = () => (G.rec ? mimicRecStop() : mimicRecStart());
-      const sk = $('#mimicSkip'); if (sk) sk.onclick = () => { sk.disabled = true; send({ t: 'guess', a: 'skip' }); };
-      return;
+        ${q.card.kind === 'sing' ? `<div class="mclip"><button class="btn" id="mimicHear">🎧 ${T('mimicHear', { s: MIMIC_HEAR_S })}</button><small class="mhint" id="mimicHearInfo">${T('mimicHearHint')}</small></div>` : ''}
+        <small class="mhint">${q.clip ? T('mimicClipSent', { n: q.clip }) : T('mimicRecHint')}</small>`
+        : `<p class="mhint"><span class="dots"><i></i><i></i><i></i></span> ${T('mimicBeingRated', { n: q.rated.length, m: nRaters })}</p>`;
+    } else {
+      if (G.mimicClip) html += `<div class="mclip"><button class="btn primary" id="mimicPlay">▶️ ${T('mimicPlay')}</button><audio id="mimicAudio" src="${G.mimicClip}" controls preload="auto"></audio></div>`;
+      else if (q.step === 'act') html += `<p class="mhint">${T('mimicLiveHint')}</p>`;
+      html += `
+        <div class="mrate ${q.step === 'rate' ? 'now' : ''}">
+          <b>${q.step === 'rate' ? T('mimicRateNow') : T('mimicRateEarly')}</b>
+          <div class="mstars" id="mimicStars">${[1, 2, 3, 4, 5].map(v => `<button class="mstar ${G.mimicRate >= v ? 'on' : ''}" data-v="${v}" aria-label="${v}">★</button>`).join('')}</div>
+          <small class="mhint">${G.mimicRate ? `${T('mimicRateLbl')[G.mimicRate - 1]} · ${T('mimicRateChange')}` : T('mimicRateHint')}</small>
+        </div>`;
     }
-    const picked = q.picked.includes(me.pid);
-    st.innerHTML = `
-      <div class="mwho" style="--pc:${actor?.color || '#fff'}"><span>${actor?.avatar || '🎭'}</span><b>${T('mimicActing', { name: esc(actor?.name || '?') })}</b><small>${T('mimicWhatIs')[q.kind] || ''}</small></div>
-      ${G.mimicClip ? `<div class="mclip"><button class="btn primary" id="mimicPlay">▶️ ${T('mimicPlay')}</button><audio id="mimicAudio" src="${G.mimicClip}" controls preload="auto"></audio></div>` : q.clip ? '' : `<p class="mhint">${T('mimicLiveHint')}</p>`}
-      <div class="mopts" id="mimicOpts">${q.opts.map((o, i) => `<button class="mopt ${G.mimicPick === i ? 'picked' : ''}" data-i="${i}" ${picked ? 'disabled' : ''}><kbd>${i + 1}</kbd><span>${esc(mimicAnswer(o))}</span></button>`).join('')}</div>
-      <p class="mhint">${picked ? T('lockedShort') : T('mimicPickHint')}</p>`;
-    $$('#mimicOpts .mopt').forEach(b => b.onclick = () => mimicPickIt(+b.dataset.i));
+    $('#mimicStage').innerHTML = html;
+    const on = (id, fn) => { const el = $(id); if (el) el.onclick = fn; };
+    on('#mimicRec', () => (G.rec ? mimicRecStop() : mimicRecStart()));
+    on('#mimicSkip', e => { e.currentTarget.disabled = true; send({ t: 'guess', a: 'skip' }); });
+    on('#mimicHear', () => mimicHear(q.card));
+    on('#mimicDone', e => { e.currentTarget.disabled = true; if (G.rec) mimicRecStop(); send({ t: 'guess', a: 'done' }); });
+    $$('#mimicStars .mstar').forEach(b => b.onclick = () => mimicRateIt(+b.dataset.v));
     const au = $('#mimicAudio'), pb = $('#mimicPlay');
     if (au && pb) {
       au.volume = Sound.vol; au.muted = Sound.muted;
@@ -19722,15 +19844,26 @@ window.__launchGate = (() => {
       if (G.clipAuto !== G.mimicClip) { G.clipAuto = G.mimicClip; au.play().catch(() => {}); }
     }
   }
-  function mimicPickIt(i) {
-    const q = S?.q; if (!q || q.type !== 'mimic' || isActor() || q.picked.includes(me.pid) || G.mimicPick != null) return;
-    G.mimicPick = i; send({ t: 'guess', a: 'pick', pick: i }); Sound.lock(); mimicRender(true);
+  // Nur der Sänger hört den Song kurz vor (Ausschnitt wie bei Hit Clash, max. 15 s)
+  async function mimicHear(card) {
+    const it = QZBYID[card.id], info = $('#mimicHearInfo'); if (!it) return;
+    if (info) info.textContent = T('mimicHearLoad');
+    const hit = await findPreview(it).catch(() => null);
+    if (!hit) { if (info) info.textContent = T('mimicHearFail'); return; }
+    try { G.hearAu?.pause(); } catch { /* ignore */ }
+    const au = G.hearAu = new Audio(hit.audio); au.volume = Sound.vol; au.muted = Sound.muted;
+    au.play().then(() => { if ($('#mimicHearInfo')) $('#mimicHearInfo').textContent = T('mimicHearOn'); }).catch(() => { if ($('#mimicHearInfo')) $('#mimicHearInfo').textContent = T('mimicHearFail'); });
+    clearTimeout(G.hearT); G.hearT = setTimeout(() => { try { au.pause(); } catch { /* ignore */ } }, MIMIC_HEAR_S * 1000);
+  }
+  function mimicRateIt(v) {
+    const q = S?.q; if (!q || q.type !== 'mimic' || isActor() || S.phase !== 'question') return;
+    G.mimicRate = v; send({ t: 'guess', a: 'rate', v }); Sound.lock(); mimicRender(true);
   }
   document.addEventListener('keydown', e => {
     if (!S || S.phase !== 'question' || S.q?.type !== 'mimic' || /^(INPUT|TEXTAREA)$/.test(document.activeElement?.tagName || '')) return;
-    if (/^[1-4]$/.test(e.key)) mimicPickIt(+e.key - 1);
+    if (/^[1-5]$/.test(e.key)) mimicRateIt(+e.key);
   });
-  // Sprachaufnahme (für Spieler, die nicht im selben Raum sind): max. 15 s, danach automatisch senden
+  // Sprachaufnahme (für Spieler, die nicht am selben Ort sind): max. 20 s, danach automatisch senden
   async function mimicRecStart() {
     if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder) { toast('🎙️ ' + T('mimicNoMic')); return; }
     try {
@@ -19744,7 +19877,7 @@ window.__launchGate = (() => {
         const blob = new Blob(chunks, { type: rec.mimeType || mime || 'audio/webm' });
         const b64 = await new Promise(res => { const fr = new FileReader(); fr.onload = () => res(String(fr.result).split(',')[1] || ''); fr.readAsDataURL(blob); });
         const id = Date.now().toString(36), n = Math.ceil(b64.length / MIMIC_CHUNK);
-        if (!n || n > 60) { toast('🎙️ ' + T('mimicNoMic')); mimicRender(true); return; }
+        if (!n || n > 80) { toast('🎙️ ' + T('mimicNoMic')); mimicRender(true); return; }
         for (let k = 0; k < n; k++) send({ t: 'guess', a: 'clip', id, i: k, n, mime: blob.type, data: b64.slice(k * MIMIC_CHUNK, (k + 1) * MIMIC_CHUNK) });
         toast('🎙️ ' + T('mimicSent')); mimicRender(true);
       };
@@ -19756,45 +19889,48 @@ window.__launchGate = (() => {
   function mimicRecStop() { try { G.rec?.stop(); } catch { /* ignore */ } }
 
   function renderMimicReveal() {
+    try { G.hearAu?.pause(); } catch { /* ignore */ }
     const R = S.reveal, actor = pById(R.actor);
     const rows = R.res.map((r, i) => {
       const p = pById(r.pid); if (!p) return '';
       const mv = r.move > 0 ? `<i class="up">▲${r.move}</i>` : r.move < 0 ? `<i class="down">▼${-r.move}</i>` : '';
-      const tip = r.actor ? `🎭 ${T('mimicFans', { n: r.n })}` : r.pick == null ? T('noAnswer') : `${r.ok ? '✓' : '✗'} ${esc(mimicAnswer(R.opts[r.pick]))}${r.ok ? ` · ${num(r.ms / 1000, 1)} s` : ''}`;
+      const tip = r.actor ? (R.n ? `<span class="mst">${stars(R.avg)}</span> ${num(R.avg, 1)}` : '–') : r.v ? `<span class="mst">${stars(r.v)}</span>` : T('noAnswer');
       return `<div class="rrow ${p.pid === me.pid ? 'me' : ''}" style="--pc:${p.color};animation-delay:${0.5 + i * 0.08}s">
-        <div class="rk">${r.actor ? '🎭' : r.ok ? i : '–'}</div><div class="ra">${p.avatar}</div>
-        <div class="rn"><b>${esc(p.name)}</b><div class="tags">${r.actor ? `<span class="tag hit">${T('mimicActor')}</span>` : ''}${r.crown ? `<span class="tag crown">⚡ ${T('drawFirst')}</span>` : ''}</div></div>
-        <div class="rg ${r.actor || r.ok ? 'ok' : 'no'}">${tip}</div>
-        <div class="rp">+${r.pts}</div><div class="rt">${r.total}${mv}</div></div>`;
+        <div class="rk">${r.actor ? '🎭' : '🧑‍⚖️'}</div><div class="ra">${p.avatar}</div>
+        <div class="rn"><b>${esc(p.name)}</b><div class="tags"><span class="tag ${r.actor ? 'hit' : ''}">${r.actor ? T('mimicActor') : T('mimicJury')}</span></div></div>
+        <div class="rg ${r.actor ? 'ok' : ''}">${tip}</div>
+        <div class="rp">${r.actor ? '+' + r.pts : ''}</div><div class="rt">${r.total}${mv}</div></div>`;
     }).join('');
     app().innerHTML = `
       <section class="screen reveal mimicrev">
         <div class="gamebar"><div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div><div class="pill mimicbrand">🎭 MIMIC CLASH</div>${timerHtml()}</div>
         <div class="card mimicsol">
-          <div class="mc-e">${mimicEmoji(R.card)}</div>
-          <small>${T('mimicWas', { name: esc(actor?.name || '?') })}</small>
-          <b class="msolw">${esc(mimicAnswer(R.card))}</b>
-          <p class="mhint">${esc(mimicTask(R.card))}</p>
+          <div class="mc-e">${actor?.avatar || '🎭'}</div>
+          <small>${T('mimicWas', { name: esc(actor?.name || '?'), t: esc(mimicTitle(R.card)) })}</small>
+          <b class="msolw">${R.n ? stars(R.avg) : '–'}</b>
+          <p class="mscore">${R.n ? `${num(R.avg, 1)} / 5 · <b>+${R.pts}</b>` : T('mimicNoRates')}</p>
+          ${R.n ? `<p class="mhint">${T('mimicVerdict')[Math.max(0, Math.round(R.avg) - 1)]}</p>` : ''}
         </div>
         <div class="card results">
-          <div class="rrow head"><div class="rk">#</div><div class="ra"></div><div class="rn">${T('thPlayer')}</div><div class="rg">${T('hitTip')}</div><div class="rp">${T('thPoints')}</div><div class="rt">${T('thTotal')}</div></div>
+          <div class="rrow head"><div class="rk"></div><div class="ra"></div><div class="rn">${T('thPlayer')}</div><div class="rg">${T('mimicRating')}</div><div class="rp">${T('thPoints')}</div><div class="rt">${T('thTotal')}</div></div>
           ${rows}
         </div>
         <div class="reveal-foot" id="revealFoot"></div>
       </section>`;
-    if (R.res.some(r => r.pid === me.pid && r.ok)) { confetti(); Sound.win(); }
+    if (R.actor === me.pid && R.avg >= 4) { confetti(); Sound.win(); }
     renderRevealFooter();
   }
-  function mimicAwards(F, award, mostWins) {
+  function mimicAwards(F, award) {
     const st = Object.entries(F.mimic || {});
-    const top = f => { const e = st.filter(([, s]) => f(s) > 0).sort((a, b) => f(b[1]) - f(a[1]))[0]; return e ? { pid: e[0], n: f(e[1]) } : null; };
-    const star = top(s => s.fans), right = top(s => s.right);
-    const fast = st.filter(([, s]) => s.fast != null).sort((a, b) => a[1].fast - b[1].fast)[0];
+    const best = (f, ok, dir = 1) => { const e = st.filter(([, s]) => ok(s)).sort((a, b) => dir * (f(b[1]) - f(a[1])))[0]; return e ? { pid: e[0], v: f(e[1]) } : null; };
+    const star = best(s => s.sum / s.n, s => s.n > 0), top = best(s => s.best, s => s.n > 0);
+    const soft = best(s => s.gSum / s.gN, s => s.gN > 0), hard = best(s => s.gSum / s.gN, s => s.gN > 0, -1);
+    const two = hard && soft && hard.pid !== soft.pid && hard.v !== soft.v;
     return [
-      star ? award('🌟', T('mimicStarA'), star, T('mimicStarX', { n: star.n })) : '',
-      fast ? award('⚡', T('drawFastA'), { pid: fast[0] }, T('mimicFastX', { s: num(fast[1].fast / 1000, 1) })) : '',
-      right ? award('🔎', T('mimicRightA'), right, T('mimicRightX', { n: right.n })) : '',
-      mostWins && mostWins.wins ? award('👑', T('king'), { pid: mostWins.pid }, T('kingText', { n: mostWins.wins })) : '',
+      star ? award('🌟', T('mimicStarA'), star, T('mimicStarX', { s: num(star.v, 1) })) : '',
+      top && top.pid !== star?.pid ? award('🏆', T('mimicTopA'), top, T('mimicTopX', { s: num(top.v, 1) })) : '',
+      two ? award('🧐', T('mimicHardA'), hard, T('mimicGaveX', { s: num(hard.v, 1) })) : '',
+      two ? award('🥰', T('mimicSoftA'), soft, T('mimicGaveX', { s: num(soft.v, 1) })) : '',
     ].join('');
   }
 
