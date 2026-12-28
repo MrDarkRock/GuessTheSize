@@ -1609,7 +1609,7 @@ body.spy-app .bg i:nth-child(3) { background: #08d9d6; opacity: .25; }
   .gamebar { gap: 6px; }
   .gamebar .pill { padding: 7px 11px; font-size: 13px; }
   /* Die Spielmarke steht schon im Logo oben links */
-  .gamebar .spybrand, .gamebar .rxbrand, .gamebar .geobrand, .gamebar .hitbrand, .gamebar .drawbrand { display: none; }
+  .gamebar .spybrand, .gamebar .rxbrand, .gamebar .geobrand, .gamebar .hitbrand, .gamebar .drawbrand, .gamebar .wordbrand { display: none; }
 }
 /* Geo-Karte im Vollbild auf dem Handy: deckend, nichts scheint durch */
 @media (max-width: 760px) {
@@ -1834,6 +1834,56 @@ body.draw-app .bg i:nth-child(3) { background: #63e6be; opacity: .22; }
 .hityear .slabel { justify-self: start; }
 .hityear .hity { font-size: clamp(44px, 9vw, 72px); }
 .tag.miss { background: color-mix(in srgb, #e03131 26%, transparent); color: #ffb3b3; }
+.hitnote { color: var(--muted); font-size: 13px; font-weight: 600; }
+.hityear #hitYLock { margin-top: 4px; min-width: 200px; }
+/* Reflex Clash: neue Minispiele */
+.rxq { font-size: clamp(18px, 3vw, 24px); }
+.rxseq button { font-size: clamp(18px, 5vw, 30px); font-weight: 800; color: var(--text); }
+.rxseq button.ok { background: color-mix(in srgb, #51cf66 30%, transparent); opacity: .45; }
+.rxgrid.rxbig { width: min(460px, 100%); min-width: 0; gap: 10px; }
+.rxgrid.rxbig button { width: 100%; aspect-ratio: auto; padding: 22px 0; border-radius: 16px; border: 1px solid var(--card-b); background: var(--card); font-size: clamp(28px, 8vw, 46px); font-weight: 800; color: var(--text); }
+.rxlook button { pointer-events: none; }
+.rxarrow { font-size: clamp(90px, 20vw, 150px); line-height: 1; font-weight: 800; color: #4dabf7; animation: popin .18s; }
+.rxarrow.inv { color: #ff4d4d; }
+.rxdirs .rxopt { font-size: 34px; padding: 12px; }
+.rxsimon { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: min(340px, 80vw); }
+.rxpad { aspect-ratio: 1; border-radius: 22px; border: 2px solid var(--oc); background: color-mix(in srgb, var(--oc) 22%, transparent); transition: background .12s, box-shadow .12s, transform .08s; }
+.rxpad.lit, .rxpad.tap { background: var(--oc); box-shadow: 0 0 34px var(--oc); }
+.rxpad.tap { animation: padtap .25s; }
+@keyframes padtap { 50% { transform: scale(.94); } }
+.rxsimon.show .rxpad { cursor: default; }
+
+/* ===== Word Clash ===== */
+body.word-app { --acc1: #2bb3ff; --acc2: #ffcc33; --grad: linear-gradient(100deg, #2bb3ff, #5b6cff 50%, #ffcc33); }
+body.word-app .bg i:nth-child(1) { background: #0a6cff; }
+body.word-app .bg i:nth-child(2) { background: #20126b; }
+body.word-app .bg i:nth-child(3) { background: #ffcc33; opacity: .18; }
+.wordbrand { font-weight: 800; letter-spacing: .08em; background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.wordq { display: grid; gap: 14px; }
+.wordcard { display: grid; justify-items: center; gap: 16px; padding: 26px 20px 20px; text-align: center; }
+.worddef { font-family: var(--head); font-size: clamp(20px, 3.2vw, 30px); font-weight: 800; line-height: 1.25; max-width: 760px; }
+.worddef.small { font-size: clamp(15px, 2.2vw, 19px); font-weight: 600; color: var(--muted); margin: 0; }
+.wordboxes { display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); gap: 6px; width: min(100%, calc(var(--n) * 64px)); }
+.wbox { aspect-ratio: 1; display: grid; place-items: center; border-radius: 10px; background: #f4f4f8; color: #14152b; font-family: var(--head); font-weight: 800; font-size: clamp(18px, 5vw, 34px); box-shadow: inset 0 -4px 0 rgba(0, 0, 0, .15); }
+.wbox.on { background: #ffcc33; animation: popin .3s; }
+.wbox.ok { background: #3ddc97; }
+.wordval { display: flex; gap: 8px; align-items: baseline; color: var(--muted); font-weight: 700; }
+.wordval b { font-family: var(--head); font-size: 30px; color: var(--acc2); }
+.btn.wordletter { padding: 12px 20px; font-size: 17px; border-color: var(--acc2); }
+.btn.wordletter small { color: #ff9aa8; font-weight: 800; margin-left: 4px; }
+.wordform { width: min(100%, 560px); }
+.wordform input { text-transform: uppercase; letter-spacing: .08em; }
+.wordsol { display: grid; justify-items: center; gap: 12px; padding: 22px; text-align: center; }
+.wordsol small { color: var(--muted); font-weight: 600; }
+.wordlen { font-weight: 700; }
+@media (max-width: 560px) {
+  .wordcard { padding: 18px 12px 16px; gap: 12px; }
+  .wordboxes { gap: 4px; }
+  .wbox { border-radius: 7px; }
+}
+.hitq, .wordq { grid-template-columns: minmax(0, 1fr); }
+.wordcard, .wordsol { grid-template-columns: minmax(0, 1fr); }
+.wordform { justify-self: center; }
 </style>
 </head>
 <body>
@@ -2031,15 +2081,26 @@ window.I18N = (() => {
       sceneLoading: '🎬 Poster werden geladen …', sceneHint: 'Schau dir das Poster und die Hinweise an und tippe die richtige Antwort. Nur ein Versuch, je schneller desto mehr Punkte.',
       tmdbLabel: 'Poster ohne Schrift', tmdbOpt: '(optional, nur für dich als Host)', tmdbPh: 'TMDB-API-Schlüssel einfügen', tmdbOn: 'TMDB aktiv: Poster ohne Schrift, wo vorhanden', tmdbOff: 'TMDB-Schlüssel entfernt', tmdbHelp: 'Ohne Schlüssel zeigt das Spiel nur die Mitte des Posters, damit der Titel nicht zu sehen ist. Mit einem kostenlosen Schlüssel von themoviedb.org gibt es für viele Titel Poster ganz ohne Schrift.',
       banLate: 'Zu spät, die Bann-Zeit war schon vorbei.', banTaken: 'Den hat schon jemand gebannt. Such dir ein anderes Ziel.', banFail: 'Bann nicht möglich.',
+      wordTagline: 'Wie „Kelime Oyunu“: eine Definition, die Buchstabenkästchen, die Uhr tickt. <b>Buchstabe gefällig?</b> Kostet Punkte!<br><b>Wer das Wort zuerst hat, räumt ab.</b>',
+      wordRules: [
+        '🔤 Pro Runde gibt es eine <b>Definition</b> und so viele Kästchen, wie das Wort Buchstaben hat (von 4 bis 10, wie in der Sendung).',
+        '🔡 Mit <b>„Buchstabe bitte“</b> deckst du einen zufälligen Buchstaben auf, nur für dich. Jeder Buchstabe kostet <b>100</b>, ein falscher Tipp auch.',
+        '💯 Richtig geraten: <b>100 Punkte pro Buchstabe</b>, der noch verdeckt war. Wer es am schnellsten hat, bekommt <b>+100</b>.',
+        '🌍 Der Host wählt, ob die Wörter auf Türkisch oder Deutsch kommen. Kleine Unterschiede wie ı/i oder ü/u zählen nicht.',
+      ],
+      wordLang: 'Sprache der Wörter', wordNWords: '{n} Wörter', wordRounds: 'Wörter', wordTime: 'Zeit pro Wort',
+      wordLen: '{n} Buchstaben', wordValue: 'Wert:', wordLetter: 'Buchstabe bitte', wordPh: 'Deine Lösung …', wordSend: 'Antworten',
+      wordHint: 'Tippe die Lösung ein. Jeder genommene Buchstabe und jeder Fehler kostet 100.', wordSolved: '✓ Richtig! Warte auf die anderen …',
+      wordWrong: '„{w}“ ist falsch (−100)', wordWas: 'Gesucht war', wordTaken: '{n} Buchst.', wordClean: 'ohne Hilfe',
+      wordCleanA: 'Wortprofi', wordCleanX: 'löste {n} Wörter ganz ohne Buchstaben.', wordOkA: 'Wörterbuch', wordOkX: 'löste {n} Wörter.', wordLetA: 'Buchstabensammler', wordLetX: 'nahm {n} Buchstaben.',
       hitTagline: 'Ein Song-Ausschnitt läuft: <b>Wer singt das?</b> Bonus, wenn du auch das Jahr triffst. Von Elvis bis heute, Welthits und türkische Hits.<br><b>Wer die Musikgeschichte im Ohr hat, gewinnt.</b>',
       hitRules: [
-        '🎵 Ein <b>Song-Ausschnitt</b> läuft. Tippe auf den richtigen <b>Interpreten</b>: bis <b>1000 Punkte</b>, je schneller desto mehr (am Ende noch 500).',
-        '📅 Bonus: Schieb den Regler auf das <b>Erscheinungsjahr</b>. Genau getroffen <b>+300</b>, je weiter daneben desto weniger, ab 15 Jahren nichts.',
-        '🎯 Du kannst auch nur eins von beiden tippen.',
-        '👑 Die meisten Punkte der Runde: Rundensieg (+100). Einloggen mit Enter oder dem Knopf, sonst zählt dein letzter Stand.',
+        '🎵 Ein <b>Song-Ausschnitt</b> läuft. Tippe auf den richtigen <b>Interpreten</b>: <b>ein Klick, ein Versuch</b>. Bis <b>1000 Punkte</b>, je schneller desto mehr (am Ende noch 500).',
+        '📅 Extra-Spiel: Schieb den Regler auf das <b>Erscheinungsjahr</b> und leg es fest. Genau getroffen <b>+300</b>, je weiter daneben desto weniger, ab 15 Jahren nichts.',
+        '👑 Wer den Interpreten am schnellsten richtig hat, gewinnt die Runde (+100). Ein nicht festgelegtes Jahr zählt trotzdem mit dem letzten Stand.',
       ],
-      hitQ: 'Bonus: Aus welchem Jahr?', hitIntro: 'Wer singt?', hitArtistQ: 'Wer singt?', hitHint: 'Interpret antippen, für den Bonus das Jahr schätzen, dann einloggen.',
-      hitMoveFirst: 'Tippe zuerst auf einen Interpreten oder schätze das Jahr.', hitWas: 'Das war', hitTip: 'Tipp', hitExact: 'Genau!', hitArtistOk: 'Interpret',
+      hitQ: 'Bonus: Aus welchem Jahr?', hitIntro: 'Wer singt?', hitArtistQ: 'Wer singt?', hitHint: 'Interpret antippen, für den Bonus das Jahr schätzen, dann einloggen.', hitArtistNote: 'Ein Klick zählt sofort, je schneller desto mehr Punkte.', hitArtistDone: '✓ Festgelegt. Jetzt noch das Jahr schätzen!', hitYearLock: 'Jahr festlegen',
+      hitMoveFirst: 'Schieb zuerst den Regler auf ein Jahr.', hitWas: 'Das war', hitTip: 'Tipp', hitExact: 'Genau!', hitArtistOk: 'Interpret',
       hitSongs: 'Songs aus', hitAll: 'Alle Songs', hitNSongs: '{n} Songs',
       hitTime: 'Zeitreisende/r', hitTimeX: 'lag im Schnitt {n} Jahre daneben.', hitExactA: 'Volltreffer', hitExactX: 'traf {n}× das genaue Jahr.', hitArtA: 'Musiklexikon', hitArtX: 'erkannte {n}× den Interpreten.',
       drawTagline: 'Einer zeichnet, alle anderen raten, so schnell sie können. Reihum ist jeder mal dran.<br><b>Kritzeln, raten, lachen.</b>',
@@ -2087,7 +2148,9 @@ window.I18N = (() => {
       spyMaster: 'Meisterspion', spyMasterX: 'kam {n}× als Spion davon', spyDet: 'Sherlock', spyDetX: 'hat den Spion {n}× entlarvt', spySus: 'Ewig verdächtig', spySusX: 'bekam als Unschuldiger {n} Stimmen',
       rxTagline: 'Sieben Party-Minispiele für Reflexe und Zeitgefühl: Blind-Stopp, Ampel, Zielscheiben, Farbfalle und mehr.<br><b>Wer schneller ist, gewinnt. 2 bis 10 Spieler.</b>',
       rxPick: 'Minispiele', rxAll: 'Alle gemischt',
-      rxGames: { stop: ['Blind-Stopp'], light: ['Ampel-Reflex'], aim: ['Zielscheiben'], stroop: ['Farbfalle'], odd: ['Such den Unterschied'], math: ['Kopfrechnen-Blitz'], mash: ['Tipp-Marathon'] },
+      rxGames: { stop: ['Blind-Stopp'], light: ['Ampel-Reflex'], aim: ['Zielscheiben'], stroop: ['Farbfalle'], odd: ['Such den Unterschied'], math: ['Kopfrechnen-Blitz'], mash: ['Tipp-Marathon'], seq: ['Zahlenjagd'], arrow: ['Pfeilsturm'], big: ['Größte Zahl'], count: ['Blitzblick'], simon: ['Farbgedächtnis'] },
+      rxHelp_seq: 'Tippe die Zahlen <b>1 bis 16</b> der Reihe nach an. Jeder Fehler +1 s.', rxHelp_arrow: 'Tippe die <b>Richtung des Pfeils</b>. Achtung: Ist der Pfeil <b>rot</b>, tippe die <b>Gegenrichtung</b>! 12 Pfeile, jeder Fehler +1,5 s.', rxHelp_big: 'Tippe jeweils die <b>größte Zahl</b>. 8 Runden, jeder Fehler +1,5 s.', rxHelp_count: 'Ein Bild blitzt kurz auf: <b>Zähl die gesuchten Symbole</b> und tippe die richtige Zahl. 5 Bilder, nur die Antwortzeit zählt, jeder Fehler +2,5 s.', rxHelp_simon: 'Die Felder leuchten nacheinander auf. <b>Merk dir die Reihenfolge und tippe sie nach.</b> 3 Level (4, 5, 6 Farben), nur deine Eingabezeit zählt, jeder Fehler +2 s.',
+      rxNextNum: 'Nächste Zahl: {n}', rxArrowHint: 'Rot = Gegenrichtung!', rxBigQ: 'Tippe die größte Zahl', rxCountLook: 'Zähl die {e}!', rxCountQ: 'Wie viele {e} waren es?', rxSimonWatch: 'Schau genau hin …', rxSimonGo: 'Jetzt du! {i} / {n}', rxLevel: 'Level {n} / 3',
       rxHelp_stop: 'Die Uhr startet bei 0 und verschwindet nach 2 Sekunden komplett. Zähl im Kopf mit und tippe genau bei <b>{t},00 Sekunden</b>! Wer es auf die Hundertstel genau trifft, <b>gewinnt sofort das ganze Spiel</b>.',
       rxHelp_light: 'Warte, bis die Ampel <b>grün</b> wird, dann so schnell wie möglich tippen. 3 Versuche, zu früh = Fehlstart!',
       rxHelp_aim: 'Triff die <b>10 Zielscheiben</b> so schnell du kannst. Daneben tippen kostet Zeit.',
@@ -2098,7 +2161,7 @@ window.I18N = (() => {
       rxStopAt: 'Stopp bei {t},00 s', rxTapAnywhere: 'Tippen, Leertaste oder Enter', rxNow: 'JETZT!', rxWaitGreen: 'Warte …', rxTry: 'Versuch {n} von 3',
       rxFindOdd: 'Finde den Unterschied', rxInk: 'Welche FARBE hat die Schrift?', rxColors: ['ROT', 'BLAU', 'GRÜN', 'GELB'],
       rxWait: 'Fertig! Warte auf die anderen …', rxStopSecret: 'Gestoppt!', rxStopSecretSub: 'Deine Zeit bleibt geheim. Alle Ergebnisse kommen gleichzeitig, sobald jeder gestoppt hat.', rxFalse: 'Fehlstart!', rxFail: 'zu spät', rxTaps: '{n} Taps', rxTop: 'Top', rxResult: 'Ergebnis',
-      rxAward: { light: 'Blitzreflex', stop: 'Zeitgefühl', aim: 'Scharfschütze', mash: 'Daumen aus Stahl', stroop: 'Farbprofi', odd: 'Adlerauge', math: 'Rechenkünstler' },
+      rxAward: { light: 'Blitzreflex', stop: 'Zeitgefühl', aim: 'Scharfschütze', mash: 'Daumen aus Stahl', stroop: 'Farbprofi', odd: 'Adlerauge', math: 'Rechenkünstler', seq: 'Zahlenjäger', arrow: 'Pfeilschnell', big: 'Zahlenblick', count: 'Fotogedächtnis', simon: 'Elefantengedächtnis' },
       rxRules: [
         '⚡ Jede Runde ist ein anderes Minispiel. Vorher gibt es eine kurze Anleitung und einen Countdown.',
         '⏱️ <b>Blind-Stopp</b>: Uhr wird unsichtbar, stoppe genau bei der Zielzeit. Exakt getroffen (z. B. 10,00) = <b>sofortiger Gesamtsieg</b>. 🚦 <b>Ampel</b>: tippen, sobald es grün wird.',
@@ -2114,7 +2177,7 @@ window.I18N = (() => {
       youBanned: '{who} hat dich gebannt!', youBannedSub: 'Diese Runde setzt du aus. Rache ist süß …',
       streakT: 'Heißer Lauf', streakX: 'hatte {n} starke Runden in Folge.', victimT: 'Prügelknabe', victimX: 'wurde {n}× gebannt.',
       setBans: 'Bann (pro 5 Runden 1×)', setBonus: 'Bonusrunden & Serien', on: 'an', off: 'aus',
-      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret erkennen, Jahr schätzen', draw: 'Einer zeichnet, alle raten: Montagsmaler' }, isNew: 'NEU',
+      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret erkennen, Jahr schätzen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen' }, isNew: 'NEU',
       geoTagline: 'Du landest irgendwo auf der Welt. Schau dich um, lauf die Straße entlang und tipp auf der Karte, wo du bist.<br><b>Wer am nächsten dran ist, gewinnt. 2 bis 10 Spieler.</b>',
       chooseGame: 'Spiel', geoRegion: 'Region',
       geoRegions: { world: 'Ganze Welt', eu: 'Europa', am: 'Amerika', as: 'Asien', afoc: 'Afrika & Ozeanien', detr: 'Deutschland & Türkei' },
@@ -2243,15 +2306,26 @@ window.I18N = (() => {
       sceneLoading: '🎬 Kapak resimleri yükleniyor …', sceneHint: 'Kapak resmine ve ipuçlarına bak, doğru cevaba dokun. Tek hakkın var, ne kadar hızlıysan o kadar puan.',
       tmdbLabel: 'Yazısız kapak resimleri', tmdbOpt: '(isteğe bağlı, sadece oda sahibi için)', tmdbPh: 'TMDB API anahtarını yapıştır', tmdbOn: 'TMDB aktif: mümkünse yazısız kapaklar', tmdbOff: 'TMDB anahtarı kaldırıldı', tmdbHelp: 'Anahtar olmadan oyun, isim görünmesin diye kapağın sadece orta kısmını gösterir. themoviedb.org’dan ücretsiz bir anahtarla birçok yapım için hiç yazısı olmayan kapaklar gelir.',
       banLate: 'Geç kaldın, yasaklama süresi doldu.', banTaken: 'Onu zaten biri yasakladı. Başka birini seç.', banFail: 'Yasaklama mümkün değil.',
+      wordTagline: 'Tıpkı „Kelime Oyunu“ gibi: bir tanım, harf kutuları ve işleyen saat. <b>Harf alayım mı?</b> Puan götürür!<br><b>Kelimeyi ilk bilen kazanır.</b>',
+      wordRules: [
+        '🔤 Her turda bir <b>tanım</b> ve kelimenin harf sayısı kadar kutu gelir (yarışmadaki gibi 4’ten 10 harfe kadar).',
+        '🔡 <b>„Harf alayım“</b> ile rastgele bir harf açılır, sadece sana. Her harf <b>100</b> puan götürür, yanlış cevap da öyle.',
+        '💯 Doğru bilirsen: kapalı kalan <b>her harf için 100 puan</b>. En hızlı bilen <b>+100</b> alır.',
+        '🌍 Kelimelerin Türkçe mi Almanca mı geleceğini oda sahibi seçer. ı/i ya da ü/u gibi küçük farklar sayılmaz.',
+      ],
+      wordLang: 'Kelimelerin dili', wordNWords: '{n} kelime', wordRounds: 'Kelime sayısı', wordTime: 'Kelime başına süre',
+      wordLen: '{n} harfli', wordValue: 'Değer:', wordLetter: 'Harf alayım', wordPh: 'Cevabın …', wordSend: 'Cevapla',
+      wordHint: 'Cevabı yaz. Alınan her harf ve her yanlış cevap 100 puan götürür.', wordSolved: '✓ Doğru! Diğerleri bekleniyor …',
+      wordWrong: '„{w}“ yanlış (−100)', wordWas: 'Aranan kelime', wordTaken: '{n} harf', wordClean: 'harf almadan',
+      wordCleanA: 'Kelime ustası', wordCleanX: '{n} kelimeyi hiç harf almadan bildi.', wordOkA: 'Sözlük', wordOkX: '{n} kelime bildi.', wordLetA: 'Harf koleksiyoncusu', wordLetX: '{n} harf aldı.',
       hitTagline: 'Bir şarkıdan bir parça çalıyor: <b>Kim söylüyor?</b> Yılı da bilirsen bonus. Elvis’ten bugüne, dünya hitleri ve Türk hitleri.<br><b>Müzik tarihini kulağında taşıyan kazanır.</b>',
       hitRules: [
-        '🎵 Bir <b>şarkı parçası</b> çalıyor. Doğru <b>şarkıcıya</b> dokun: <b>1000 puana</b> kadar, ne kadar hızlıysan o kadar çok (en sonda bile 500).',
-        '📅 Bonus: Sürgüyü <b>çıkış yılına</b> getir. Tam isabet <b>+300</b>, ne kadar uzaksan o kadar az, 15 yıldan sonrası sıfır.',
-        '🎯 İkisinden sadece birini de tahmin edebilirsin.',
-        '👑 Turda en çok puanı alan turu kazanır (+100). Enter ya da butonla kilitle, yoksa son ayarın sayılır.',
+        '🎵 Bir <b>şarkı parçası</b> çalıyor. Doğru <b>şarkıcıya</b> dokun: <b>tek tık, tek hak</b>. <b>1000 puana</b> kadar, ne kadar hızlıysan o kadar çok (en sonda bile 500).',
+        '📅 Ek oyun: Sürgüyü <b>çıkış yılına</b> getir ve kilitle. Tam isabet <b>+300</b>, ne kadar uzaksan o kadar az, 15 yıldan sonrası sıfır.',
+        '👑 Şarkıcıyı en hızlı doğru bilen turu kazanır (+100). Kilitlenmeyen yıl da son ayarıyla sayılır.',
       ],
-      hitQ: 'Bonus: Hangi yıldan?', hitIntro: 'Kim söylüyor?', hitArtistQ: 'Kim söylüyor?', hitHint: 'Şarkıcıya dokun, bonus için yılı tahmin et, sonra kilitle.',
-      hitMoveFirst: 'Önce bir şarkıcıya dokun ya da yılı tahmin et.', hitWas: 'Bu şarkıydı', hitTip: 'Tahmin', hitExact: 'Tam isabet!', hitArtistOk: 'Şarkıcı',
+      hitQ: 'Bonus: Hangi yıldan?', hitIntro: 'Kim söylüyor?', hitArtistQ: 'Kim söylüyor?', hitHint: 'Şarkıcıya dokun, bonus için yılı tahmin et, sonra kilitle.', hitArtistNote: 'Tek tık hemen sayılır, ne kadar hızlıysan o kadar çok puan.', hitArtistDone: '✓ Kilitlendi. Şimdi yılı tahmin et!', hitYearLock: 'Yılı kilitle',
+      hitMoveFirst: 'Önce sürgüyü bir yıla getir.', hitWas: 'Bu şarkıydı', hitTip: 'Tahmin', hitExact: 'Tam isabet!', hitArtistOk: 'Şarkıcı',
       hitSongs: 'Şarkılar', hitAll: 'Tüm şarkılar', hitNSongs: '{n} şarkı',
       hitTime: 'Zaman yolcusu', hitTimeX: 'ortalama {n} yıl şaştı.', hitExactA: 'Tam isabet', hitExactX: '{n} kez yılı tam bildi.', hitArtA: 'Müzik ansiklopedisi', hitArtX: 'şarkıcıyı {n} kez bildi.',
       drawTagline: 'Biri çiziyor, diğerleri olabildiğince hızlı tahmin ediyor. Herkes sırayla çizer.<br><b>Karala, tahmin et, gül.</b>',
@@ -2299,7 +2373,9 @@ window.I18N = (() => {
       spyMaster: 'Usta casus', spyMasterX: 'casus olarak {n} kez kaçtı', spyDet: 'Sherlock', spyDetX: 'casusu {n} kez yakaladı', spySus: 'Hep şüpheli', spySusX: 'masum olduğu hâlde {n} oy aldı',
       rxTagline: 'Refleks ve zaman hissi için yedi parti mini oyunu: Kör kronometre, trafik ışığı, hedef tahtası, renk tuzağı ve fazlası.<br><b>Hızlı olan kazanır. 2 ila 10 oyuncu.</b>',
       rxPick: 'Mini oyunlar', rxAll: 'Hepsi karışık',
-      rxGames: { stop: ['Kör kronometre'], light: ['Trafik ışığı'], aim: ['Hedef tahtası'], stroop: ['Renk tuzağı'], odd: ['Farkı bul'], math: ['Hızlı hesap'], mash: ['Dokunma maratonu'] },
+      rxGames: { stop: ['Kör kronometre'], light: ['Trafik ışığı'], aim: ['Hedef tahtası'], stroop: ['Renk tuzağı'], odd: ['Farkı bul'], math: ['Hızlı hesap'], mash: ['Dokunma maratonu'], seq: ['Sayı avı'], arrow: ['Ok fırtınası'], big: ['En büyük sayı'], count: ['Şimşek bakış'], simon: ['Renk hafızası'] },
+      rxHelp_seq: '<b>1’den 16’ya</b> kadar sayılara sırayla dokun. Her hata +1 sn.', rxHelp_arrow: '<b>Okun yönüne</b> dokun. Dikkat: Ok <b>kırmızıysa</b> <b>ters yöne</b> dokun! 12 ok, her hata +1,5 sn.', rxHelp_big: 'Her seferinde <b>en büyük sayıya</b> dokun. 8 tur, her hata +1,5 sn.', rxHelp_count: 'Bir resim kısa süre görünür: <b>İstenen simgeleri say</b> ve doğru sayıya dokun. 5 resim, sadece cevap süresi sayılır, her hata +2,5 sn.', rxHelp_simon: 'Kutular sırayla yanar. <b>Sırayı aklında tut ve tekrarla.</b> 3 seviye (4, 5, 6 renk), sadece senin süren sayılır, her hata +2 sn.',
+      rxNextNum: 'Sıradaki sayı: {n}', rxArrowHint: 'Kırmızı = ters yön!', rxBigQ: 'En büyük sayıya dokun', rxCountLook: '{e} say!', rxCountQ: 'Kaç tane {e} vardı?', rxSimonWatch: 'Dikkatle izle …', rxSimonGo: 'Sıra sende! {i} / {n}', rxLevel: 'Seviye {n} / 3',
       rxHelp_stop: 'Saat 0’dan başlar ve 2 saniye sonra tamamen kaybolur. İçinden say ve tam <b>{t},00 saniyede</b> dokun! Salisesine kadar tutturan <b>oyunu anında kazanır</b>.',
       rxHelp_light: 'Işık <b>yeşil</b> olana kadar bekle, sonra olabildiğince hızlı dokun. 3 deneme, erken = hatalı çıkış!',
       rxHelp_aim: '<b>10 hedefi</b> olabildiğince hızlı vur. Iskalamak zaman kaybettirir.',
@@ -2310,7 +2386,7 @@ window.I18N = (() => {
       rxStopAt: '{t},00 sn’de durdur', rxTapAnywhere: 'Dokun, boşluk ya da Enter', rxNow: 'ŞİMDİ!', rxWaitGreen: 'Bekle …', rxTry: 'Deneme {n} / 3',
       rxFindOdd: 'Farkı bul', rxInk: 'Yazının RENGİ ne?', rxColors: ['KIRMIZI', 'MAVİ', 'YEŞİL', 'SARI'],
       rxWait: 'Bitti! Diğerleri bekleniyor …', rxStopSecret: 'Durdurdun!', rxStopSecretSub: 'Süren gizli kalıyor. Herkes durdurunca tüm sonuçlar aynı anda gelecek.', rxFalse: 'Hatalı çıkış!', rxFail: 'çok geç', rxTaps: '{n} dokunuş', rxTop: 'Süper', rxResult: 'Sonuç',
-      rxAward: { light: 'Şimşek refleks', stop: 'Zaman hissi', aim: 'Keskin nişancı', mash: 'Çelik başparmak', stroop: 'Renk ustası', odd: 'Kartal göz', math: 'Hesap ustası' },
+      rxAward: { light: 'Şimşek refleks', stop: 'Zaman hissi', aim: 'Keskin nişancı', mash: 'Çelik başparmak', stroop: 'Renk ustası', odd: 'Kartal göz', math: 'Hesap ustası', seq: 'Sayı avcısı', arrow: 'Ok gibi hızlı', big: 'Sayı gözü', count: 'Fotoğrafik hafıza', simon: 'Fil hafızası' },
       rxRules: [
         '⚡ Her tur başka bir mini oyun. Önce kısa bir açıklama ve geri sayım var.',
         '⏱️ <b>Kör kronometre</b>: saat görünmez olur, tam hedef sürede durdur. Salisesine kadar tutturursan (ör. 10,00) <b>oyunu anında kazanırsın</b>. 🚦 <b>Trafik ışığı</b>: yeşil olunca dokun.',
@@ -2326,7 +2402,7 @@ window.I18N = (() => {
       youBanned: '{who} seni banladı!', youBannedSub: 'Bu turu pas geçiyorsun. İntikam tatlıdır …',
       streakT: 'Ateşli seri', streakX: 'üst üste {n} güçlü tur yaptı.', victimT: 'Günah keçisi', victimX: '{n} kez banlandı.',
       setBans: 'Ban (her 5 turda 1)', setBonus: 'Bonus turlar ve seriler', on: 'açık', off: 'kapalı',
-      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı bil, yılı tahmin et', draw: 'Biri çizer, herkes tahmin eder' }, isNew: 'YENİ',
+      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı bil, yılı tahmin et', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al' }, isNew: 'YENİ',
       geoTagline: 'Dünyanın herhangi bir yerine düşüyorsun. Etrafına bak, sokakta yürü ve haritada nerede olduğunu işaretle.<br><b>En yakın tahmin kazanır. 2 ila 10 oyuncu.</b>',
       chooseGame: 'Oyun', geoRegion: 'Bölge',
       geoRegions: { world: 'Tüm dünya', eu: 'Avrupa', am: 'Amerika', as: 'Asya', afoc: 'Afrika ve Okyanusya', detr: 'Almanya ve Türkiye' },
@@ -14178,6 +14254,199 @@ window.DRAWW = {
 
 </script>
 <script>
+// Word Clash (wie „Kelime Oyunu“): Wörter mit Definition, nach Länge sortiert (4 bis 10 Buchstaben).
+// Pro Sprache: [WORT in Großbuchstaben, Definition]. Nur ein Wort ohne Leerzeichen; die Länge wird beim Laden berechnet.
+window.WORDW = {
+  tr: [
+    // 4 Harf
+    ['KEDİ', 'Miyavlayan, tüylü evcil hayvan'],
+    ['KAPI', 'Bir odaya girip çıkmayı sağlayan, açılıp kapanan bölüm'],
+    ['ELMA', 'Kırmızı ya da yeşil olabilen, ağaçta yetişen meyve'],
+    ['SAAT', 'Zamanı gösteren alet'],
+    ['MASA', 'Üzerinde yemek yenen ya da çalışılan, ayaklı mobilya'],
+    ['AYNA', 'Karşısına geçince kendimizi gördüğümüz parlak yüzey'],
+    ['KUZU', 'Koyunun yavrusu'],
+    ['OKUL', 'Öğrencilerin eğitim aldığı kurum'],
+    ['KAYA', 'Büyük ve sert taş kütlesi'],
+    ['ÜZÜM', 'Salkım halinde yetişen, pekmezi de yapılan meyve'],
+    ['AYVA', 'Tüylü kabuklu, sarı, buruk tadlı meyve'],
+    ['SOBA', 'Odun ya da kömürle yanan oda ısıtıcısı'],
+    // 5 Harf
+    ['ÇİÇEK', 'Bitkinin renkli ve güzel kokan kısmı, sevgiliye de verilir'],
+    ['BULUT', 'Gökyüzünde süzülen, yağmur getiren beyaz ya da gri kütle'],
+    ['DENİZ', 'Gemilerin yüzdüğü büyük tuzlu su'],
+    ['KAŞIK', 'Çorba içmeye yarayan sofra aleti'],
+    ['ARMUT', 'Altı geniş, sapı ince, sulu meyve'],
+    ['BALIK', 'Solungaçlarıyla nefes alan su hayvanı'],
+    ['TAVLA', 'Zar ve pullarla iki kişinin oynadığı tahta oyunu'],
+    ['ŞAPKA', 'Başa giyilen, güneşten de koruyan giysi'],
+    ['KÖPRÜ', 'Bir nehrin iki yakasını birbirine bağlayan yapı'],
+    ['ORMAN', 'Ağaçlarla kaplı geniş alan'],
+    ['KAHVE', 'Fincanda içilen, telvesiyle fal da bakılan içecek'],
+    ['EKMEK', 'Unla yapılıp fırında pişen temel yiyecek'],
+    // 6 Harf
+    ['YAĞMUR', 'Buluttan damla damla düşen su'],
+    ['KARPUZ', 'Yazın yenen, içi kırmızı, kabuğu yeşil büyük meyve'],
+    ['KOLTUK', 'Kollu ve yumuşak, oturmaya yarayan mobilya'],
+    ['GÖZLÜK', 'Daha iyi görmek için gözlerin önüne takılan camlı araç'],
+    ['DOKTOR', 'Hastaları muayene edip tedavi eden kişi'],
+    ['MUTFAK', 'Evde yemeklerin pişirildiği oda'],
+    ['TAVŞAN', 'Uzun kulaklı, zıplayarak ilerleyen hayvan'],
+    ['ZÜRAFA', 'Boynu çok uzun, benekli Afrika hayvanı'],
+    ['BAYRAK', 'Bir ülkeyi temsil eden renkli kumaş'],
+    ['YILDIZ', 'Geceleri gökyüzünde parlayan ışık noktası'],
+    ['BARDAK', 'Su ya da çay içmek için kullanılan kap'],
+    ['TAKVİM', 'Günleri, haftaları ve ayları gösteren çizelge'],
+    // 7 Harf
+    ['BAKLAVA', 'Şerbetli, fıstıklı ya da cevizli kat kat tatlı'],
+    ['TELEFON', 'Uzaktaki biriyle konuşmaya yarayan cihaz'],
+    ['ŞEMSİYE', 'Yağmurdan korunmak için açılan araç'],
+    ['PENCERE', 'Duvarda ışık ve hava almaya yarayan camlı açıklık'],
+    ['KELEBEK', 'Tırtıldan dönüşen, rengarenk kanatlı böcek'],
+    ['ANAHTAR', 'Kilidi açıp kapamaya yarayan küçük metal araç'],
+    ['TİYATRO', 'Oyuncuların sahnede bir oyunu canlandırdığı sanat'],
+    ['HASTANE', 'Hastaların tedavi gördüğü kurum'],
+    ['PATATES', 'Toprak altında yetişen, kızartması çok sevilen yumru'],
+    ['DOMATES', 'Salataya da konan kırmızı, sulu sebze'],
+    ['KARINCA', 'Çalışkanlığıyla bilinen, yuvada yaşayan küçük böcek'],
+    ['PALYAÇO', 'Sirkte insanları güldüren, kırmızı burunlu kişi'],
+    // 8 Harf
+    ['BİSİKLET', 'Pedalla çevrilen iki tekerlekli taşıt'],
+    ['ÖĞRETMEN', 'Okulda ders veren kişi'],
+    ['MERDİVEN', 'Basamaklarla yukarı çıkmaya yarayan yapı'],
+    ['LİMONATA', 'Limon, şeker ve sudan yapılan serinletici içecek'],
+    ['ÇİKOLATA', 'Kakaodan yapılan tatlı yiyecek'],
+    ['KURABİYE', 'Fırında pişen küçük, tatlı hamur işi'],
+    ['AKVARYUM', 'İçinde süs balıkları beslenen cam kap'],
+    ['GAZETECİ', 'Haber toplayan ve yazan kişi'],
+    ['ASTRONOT', 'Uzay aracıyla uzaya giden kişi'],
+    ['KALEMLİK', 'Kalemlerin konduğu kap'],
+    ['SANDALYE', 'Sırtlıklı, tek kişilik oturma mobilyası'],
+    ['DONDURMA', 'Soğuk yenen, külahta da sunulan tatlı'],
+    // 9 Harf
+    ['BUZDOLABI', 'Yiyecekleri soğuk tutan mutfak cihazı'],
+    ['MANDALİNA', 'Kabuğu kolay soyulan, portakala benzeyen küçük meyve'],
+    ['GÖKKUŞAĞI', 'Yağmurdan sonra gökyüzünde görülen renkli yay'],
+    ['KÜTÜPHANE', 'Kitapların toplandığı ve okunduğu yer'],
+    ['HAVAALANI', 'Uçakların inip kalktığı yer'],
+    ['ÇAYDANLIK', 'Çay demlemeye yarayan iki katlı kap'],
+    ['PAZARTESİ', 'Haftanın ilk günü'],
+    ['KARİKATÜR', 'Güldürmek amacıyla yapılan abartılı çizim'],
+    ['İTFAİYECİ', 'Yangın söndüren kişi'],
+    ['SALYANGOZ', 'Kabuğunu sırtında taşıyan, çok yavaş ilerleyen hayvan'],
+    ['OYUNCAKÇI', 'Oyuncak satan kişi ya da dükkân'],
+    ['KALEMTRAŞ', 'Kurşunkalem açmaya yarayan küçük alet'],
+    // 10 Harf
+    ['KAPLUMBAĞA', 'Sırtında sert kabuğu olan, yavaşlığıyla bilinen sürüngen'],
+    ['TELEVİZYON', 'Dizi ve haberleri izlediğimiz ekranlı cihaz'],
+    ['HELİKOPTER', 'Pervanesiyle dikine havalanabilen hava aracı'],
+    ['ÜNİVERSİTE', 'Liseden sonra okunan yükseköğretim kurumu'],
+    ['BİLGİSAYAR', 'Klavye ve ekranla çalışan elektronik makine'],
+    ['FOTOĞRAFÇI', 'Fotoğraf çeken kişi'],
+    ['DOLMABAHÇE', 'İstanbul’da, Atatürk’ün hayata gözlerini yumduğu saray'],
+    ['ÇİKOLATACI', 'Çikolata yapan ya da satan kişi'],
+    ['DONDURMACI', 'Dondurma satan kişi; Maraş’takiler şov da yapar'],
+    ['PARAŞÜTÇÜ', 'Uçaktan paraşütle atlayan kişi'],
+    ['KARTPOSTAL', 'Tatil yerinden gönderilen resimli kart'],
+    ['SİVRİSİNEK', 'Isırdığı yer kaşınan, vızıldayan küçük böcek'],
+  ],
+  de: [
+    // 4 Buchstaben
+    ['HAUS', 'Gebäude, in dem man wohnt'],
+    ['BAUM', 'Pflanze mit Stamm, Ästen und Blättern'],
+    ['MOND', 'Begleiter der Erde, der nachts am Himmel leuchtet'],
+    ['BROT', 'Grundnahrungsmittel aus Mehl, das im Ofen gebacken wird'],
+    ['HUND', 'Bellendes Haustier, bester Freund des Menschen'],
+    ['KUSS', 'Zärtliche Berührung mit den Lippen'],
+    ['TOPF', 'Kochgefäß mit Deckel'],
+    ['BETT', 'Möbelstück zum Schlafen'],
+    ['HOSE', 'Kleidungsstück für die Beine'],
+    ['ZAHN', 'Hartes Gebilde im Mund zum Kauen'],
+    ['SEIL', 'Dick gedrehtes Tau zum Ziehen oder Klettern'],
+    ['GELD', 'Münzen und Scheine zum Bezahlen'],
+    // 5 Buchstaben
+    ['APFEL', 'Obst, das angeblich den Doktor fernhält'],
+    ['INSEL', 'Land, das ringsum von Wasser umgeben ist'],
+    ['REGEN', 'Wasser, das aus den Wolken fällt'],
+    ['ZEBRA', 'Afrikanisches Huftier mit schwarz-weißen Streifen'],
+    ['BIRNE', 'Obst, aber auch das Leuchtmittel in der Lampe'],
+    ['KATZE', 'Schnurrendes Haustier, das Mäuse jagt'],
+    ['STERN', 'Leuchtender Punkt am Nachthimmel'],
+    ['BLUME', 'Blühende Pflanze, die man gern verschenkt'],
+    ['PIZZA', 'Italienischer Teigfladen mit Tomaten und Käse'],
+    ['KAMEL', 'Wüstentier mit Höckern'],
+    ['TISCH', 'Möbelstück mit Platte und Beinen, an dem man isst'],
+    ['WOLKE', 'Weiße oder graue Ansammlung von Wassertröpfchen am Himmel'],
+    // 6 Buchstaben
+    ['KAFFEE', 'Schwarzes Heißgetränk aus gerösteten Bohnen'],
+    ['SCHULE', 'Ort, an dem Kinder unterrichtet werden'],
+    ['BANANE', 'Krumme gelbe Frucht'],
+    ['KUCHEN', 'Süßes Gebäck, oft am Nachmittag zum Kaffee'],
+    ['ZIRKUS', 'Show im Zelt mit Clowns und Artisten'],
+    ['HIMMEL', 'Blauer Raum über uns, in dem die Wolken ziehen'],
+    ['SOMMER', 'Wärmste Jahreszeit'],
+    ['GARTEN', 'Grundstück mit Blumen und Gemüse am Haus'],
+    ['BRILLE', 'Sehhilfe mit zwei Gläsern vor den Augen'],
+    ['KOFFER', 'Gepäckstück für die Reise'],
+    ['TOMATE', 'Rotes Gemüse, Grundlage für Ketchup'],
+    ['HUNGER', 'Gefühl, wenn man dringend etwas essen möchte'],
+    // 7 Buchstaben
+    ['FENSTER', 'Glasöffnung in der Wand für Licht und Luft'],
+    ['GITARRE', 'Saiteninstrument mit meist sechs Saiten'],
+    ['SPIEGEL', 'Glas, in dem man sich selbst sieht'],
+    ['POLIZEI', 'Sorgt für Sicherheit und Ordnung, Notruf 110'],
+    ['TELEFON', 'Gerät, um mit jemandem in der Ferne zu sprechen'],
+    ['ZWIEBEL', 'Gemüse, bei dem man beim Schneiden weint'],
+    ['ELEFANT', 'Größtes Landtier mit Rüssel'],
+    ['PINGUIN', 'Schwarz-weißer Vogel, der nicht fliegen kann'],
+    ['FAHRRAD', 'Zweirad mit Pedalen'],
+    ['KAROTTE', 'Orangefarbenes Wurzelgemüse, das Hasen lieben'],
+    ['DRACHEN', 'Feuerspeiendes Fabelwesen, im Herbst auch ein Flugspielzeug'],
+    ['KLAVIER', 'Tasteninstrument mit schwarzen und weißen Tasten'],
+    // 8 Buchstaben
+    ['GESCHENK', 'Etwas, das man zum Geburtstag bekommt'],
+    ['BÄCKEREI', 'Laden, in dem Brot und Brötchen verkauft werden'],
+    ['FLUGZEUG', 'Verkehrsmittel mit Flügeln'],
+    ['HANDTUCH', 'Tuch zum Abtrocknen nach dem Duschen'],
+    ['FUSSBALL', 'Beliebtester Mannschaftssport der Welt'],
+    ['ERDBEERE', 'Rote Frucht mit kleinen Kernen auf der Außenseite'],
+    ['ZAHNARZT', 'Arzt, der sich um die Zähne kümmert'],
+    ['KRAWATTE', 'Schmaler Stoffstreifen, den man zum Anzug trägt'],
+    ['TROMPETE', 'Blechblasinstrument mit drei Ventilen'],
+    ['MAULWURF', 'Unterirdisch lebendes Tier, das Hügel im Rasen hinterlässt'],
+    ['AUTOBAHN', 'Schnellstraße, berühmt für Abschnitte ohne Tempolimit'],
+    ['KALENDER', 'Übersicht über Tage, Wochen und Monate'],
+    // 9 Buchstaben
+    ['KARTOFFEL', 'Knollengemüse, aus dem man Pommes macht'],
+    ['SCHLÜSSEL', 'Damit öffnet man ein Schloss'],
+    ['MARMELADE', 'Süßer Brotaufstrich aus Früchten'],
+    ['ASTRONAUT', 'Raumfahrer'],
+    ['BRATWURST', 'Gegrillte Wurst, oft mit Senf'],
+    ['SPAGHETTI', 'Lange, dünne Nudeln'],
+    ['OSTERHASE', 'Bringt zu Ostern die bunten Eier'],
+    ['FEUERWEHR', 'Löscht Brände, Notruf 112'],
+    ['LÖWENZAHN', 'Gelbe Wiesenblume, die später zur Pusteblume wird'],
+    ['BAUERNHOF', 'Betrieb auf dem Land mit Tieren und Feldern'],
+    ['HANDSCHUH', 'Schützt im Winter die Hände'],
+    ['REISEPASS', 'Ausweisdokument für Reisen ins Ausland'],
+    // 10 Buchstaben
+    ['SCHOKOLADE', 'Süßigkeit aus Kakao'],
+    ['REGENBOGEN', 'Bunter Bogen am Himmel nach dem Regen'],
+    ['GEBURTSTAG', 'Jährlicher Ehrentag mit Kerzen auf der Torte'],
+    ['BIBLIOTHEK', 'Ort, an dem man Bücher ausleiht'],
+    ['LEUCHTTURM', 'Turm, der Schiffen nachts den Weg weist'],
+    ['TANKSTELLE', 'Hier füllt man Benzin nach'],
+    ['ZAHNBÜRSTE', 'Damit putzt man morgens und abends die Zähne'],
+    ['WASSERHAHN', 'Aus ihm kommt in der Küche das Wasser'],
+    ['SCHNEEMANN', 'Figur aus Schnee mit Karottennase'],
+    ['BIERGARTEN', 'Lokal im Freien unter Kastanien, typisch bayerisch'],
+    ['WEINTRAUBE', 'Kleine runde Frucht, aus der man Wein macht'],
+    ['STRANDKORB', 'Überdachter Sitz am Nord- und Ostseestrand'],
+  ],
+};
+
+</script>
+<script>
 // =====================================================================
 //  LAUNCH-COUNTDOWN: Bis zum Starttermin liegt ein Countdown über der Seite,
 //  das Spiel startet erst danach (wer die Seite offen hat, erlebt den Start live).
@@ -14476,7 +14745,7 @@ window.__launchGate = (() => {
   const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch { /* privater Modus */ } return ''; };
   const MAX_PLAYERS = 10;
   const INTRO_MS = 1800;
-  const BUILD = '2fb9b8a023';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
+  const BUILD = 'fac76302fd';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
   const REVEAL_MS = 22000;
   const HIT = Math.log10(1.05);       // Volltreffer: max. 5 % daneben
   const JOKER_MIN = 700;              // Joker gewinnt ab 700 Grundpunkten (≈ Faktor 2)
@@ -14833,10 +15102,10 @@ window.__launchGate = (() => {
   // =====================================================================
   // Zwei Spiele auf einer Seite: Size Clash (Quiz) und Geo Clash (Street View)
   const APP_DEF = { size: { app: 'size', rounds: 10, time: 25 }, geo: { app: 'geo', rounds: 5, time: 120 }, reflex: { app: 'reflex', rounds: 7, time: 30 }, spy: { app: 'spy', rounds: 5, time: 30, teams: 0 },
-    hit: { app: 'hit', rounds: 10, time: 25 }, draw: { app: 'draw', time: 80, teams: 0, drawpass: 1 } };
-  const APPS = ['size', 'geo', 'reflex', 'spy', 'hit', 'draw'];
-  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'] };
-  const NEW_APPS = ['hit', 'draw'];
+    hit: { app: 'hit', rounds: 10, time: 25 }, draw: { app: 'draw', time: 80, teams: 0, drawpass: 1 }, word: { app: 'word', rounds: 14, time: 45 } };
+  const APPS = ['size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word'];
+  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'] };
+  const NEW_APPS = ['hit', 'draw', 'word'];
   me.app = APPS.includes(store.get('app', 'size')) ? store.get('app', 'size') : 'size';
   const curApp = () => (S ? S.settings.app : me.app) || 'size';
   const isGeoApp = () => (S ? S.settings.app === 'geo' : me.app === 'geo');
@@ -14850,7 +15119,7 @@ window.__launchGate = (() => {
     peer.on('open', () => {
       roomCode = code;
       H = {
-        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], spycat: [], spypass: 2, hitcat: [], drawcat: [], drawpass: 1 }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
+        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], spycat: [], spypass: 2, hitcat: [], drawcat: [], drawpass: 1, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
         order: [], used: new Set(), q: null, range: null, guesses: {}, reveal: null, final: null,
         deadlineAt: 0, timer: null, best: null, worst: null, fast: null, qStart: 0,
       };
@@ -14923,6 +15192,7 @@ window.__launchGate = (() => {
       publish();
       if (H.phase === 'question' && H.q?.type === 'spy') spySecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'draw') drawSecrets(pid);
+      if (H.phase === 'question' && H.q?.type === 'word') wordSecrets(pid);
       return;
     }
     const pid = conn.pid;
@@ -14970,7 +15240,7 @@ window.__launchGate = (() => {
     if (!txt) return;
     const reply = m => (pid === me.pid ? onClientMsg(m) : conn.send(m));
     if (!spamGuard(spamOf(pid, 'chat'), 6, 6000, 10000).ok) return reply({ t: 'chatNo', code: 'chatSlow' });
-    if (H.phase === 'question' && H.q && (H.q.type === 'quiz' || H.q.type === 'hit')) {
+    if (H.phase === 'question' && H.q && (H.q.type === 'quiz' || H.q.type === 'hit' || H.q.type === 'word')) {
       const g = qnorm(txt), words = txt.split(/\s+/);
       const spoil = quizMatch(txt, H.q.acc) || H.q.acc.some(a => a.length >= 4 && g.replace(/ /g, '').includes(a.replace(/ /g, ''))) ||
         words.some(w => quizMatch(w, H.q.acc));
@@ -15074,6 +15344,7 @@ window.__launchGate = (() => {
     if (H.q.type === 'spy') return spyIn(pid, d);
     if (H.q.type === 'draw') return drawIn(pid, d);
     if (H.q.type === 'hit') return hitGuessIn(pid, d);
+    if (H.q.type === 'word') return wordIn(pid, d);
     if (H.q.type === 'quiz' && (H.q.kind === 'music' || H.q.mc)) {
       // Musik und Serien/Filme: 4 Antworten, genau ein Versuch pro Spieler; ob richtig, verrät der Feed erst bei der Auflösung
       const pick = Math.floor(+d.pick);
@@ -15427,7 +15698,7 @@ window.__launchGate = (() => {
     if (H.settings.app === 'spy' && H.players.filter(p => p.online).length < SPY_MIN) { overlay(T('error'), T('spyMin', { n: SPY_MIN }), [{ t: 'OK', primary: true }]); return; }
     if (H.settings.app === 'draw' && H.players.filter(p => p.online).length < DRAW_MIN) { overlay(T('error'), T('drawMin'), [{ t: 'OK', primary: true }]); return; }
     const app = H.settings.app;
-    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : buildRounds();
+    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : app === 'word' ? buildWordRounds() : buildRounds();
     if (!H.order.length) { overlay(T('error'), T(H.settings.app === 'geo' ? 'geoNoSpots' : 'noRounds'), [{ t: 'OK', primary: true }]); return; }
     if (H.order.some(r => QZBYID[r.id]?.kind === 'music')) {
       starting = true; busy(T('musicLoading'));
@@ -15439,7 +15710,7 @@ window.__launchGate = (() => {
       try { await prepareScenes(); } finally { starting = false; unbusy(); }
     }
     H.gid = (H.gid || 0) + 1;
-    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {};
+    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {}; H.wordStats = {};
     H.players = H.players.filter(p => p.online);
     H.players.forEach(p => Object.assign(p, { score: 0, joker: true, wins: 0, hits: 0, lastAct: Date.now() }));
     resetExtras();
@@ -15459,6 +15730,7 @@ window.__launchGate = (() => {
     let rxDur = 0;
     if (spec.type === 'geo') nextGeoRound(spec);
     else if (spec.type === 'hit') startHitRound(spec);
+    else if (spec.type === 'word') startWordRound(spec);
     else if (spec.type === 'rx') rxDur = startRxRound(spec);
     else if (spec.type === 'num') {
       H.q = Object.assign({ type: 'num' }, QBYID[spec.id]);
@@ -15567,6 +15839,7 @@ window.__launchGate = (() => {
     if (H.q.type === 'spy') return spyTimeout();
     if (H.q.type === 'draw') return drawTimeout();
     if (H.q.type === 'hit') return endHitRound();
+    if (H.q.type === 'word') return endWordRound();
     const a = H.q.v;
     const before = rankOf(H.players);
     const res = [];
@@ -15623,7 +15896,7 @@ window.__launchGate = (() => {
     clearTimeout(H.timer);
     H.phase = 'final'; H.deadlineAt = 0;
     const victim = H.players.slice().sort((a, b) => (b.bannedN || 0) - (a.bannedN || 0))[0];
-    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, streak: H.maxStreak,
+    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, word: H.wordStats, streak: H.maxStreak,
       victim: victim && victim.bannedN ? { pid: victim.pid, n: victim.bannedN } : null };
     publish();
   }
@@ -15644,7 +15917,7 @@ window.__launchGate = (() => {
       banned: H.phase === 'question' || H.phase === 'reveal' ? H.banned || {} : {},
       dbl: !!(H.q && H.q.double && H.phase !== 'lobby'),
       ttot: H.phase === 'question' && (H.q?.type === 'spy' || H.q?.type === 'draw') ? H.ttot || 0 : 0,
-      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' ? { type: 'rx', id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
+      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'word' ? wordPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' ? { type: 'rx', id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
         ? { type: 'num', id: H.q.id, e: H.q.e, n: H.q.n, p: H.q.p, cat: H.q.cat, u: H.q.u, lo: H.range.lo, hi: H.range.hi }
         : H.q.type === 'quiz'
         ? { type: 'quiz', id: H.q.id, cat: H.q.cat, kind: H.q.kind, opts: H.q.opts, audio: H.q.audio, mc: !!H.q.mc, img: H.q.img || '' }
@@ -15744,6 +16017,7 @@ window.__launchGate = (() => {
       case 'spyNo': spyNoIn(d); break;
       case 'drawsec': drawSecIn(d); break;
       case 'draw': drawMsgIn(d); break;
+      case 'wordL': case 'wordOk': case 'wordNo': wordMsgIn(d); break;
       case 'drawClose': toast('🤏 ' + T('drawCloseYou')); Sound.beep(520, 0.12, 'triangle', 0.08); break;
       case 'reject':
         // Andere Spielversion: einmal frisch laden (am Cache vorbei) und automatisch wieder beitreten; hilft es nicht, ist der Host veraltet
@@ -15867,7 +16141,7 @@ window.__launchGate = (() => {
       <section class="screen home">
         <div class="hero">
           <div class="logo-big"><span class="l1">${APP_UI[me.app][1]}</span><span class="l2">CLASH</span></div>
-          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline' }[me.app])}</p>
+          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline', word: 'wordTagline' }[me.app])}</p>
         </div>
         <div class="apps">
           ${APPS.map(a => `<button class="appcard ${a} ${me.app === a ? 'on' : ''}" data-app="${a}">
@@ -16007,6 +16281,14 @@ window.__launchGate = (() => {
               <div class="slabel">${T('drawWords')} <em class="smuted">${T('multiHint')}</em></div>
               <div class="cats">${Object.entries(DRAWCATS).map(([k, c]) => `<button class="${isOn(st.drawcat || [], k) ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="drawcat" data-val="${k}"><span>${c.e}</span>${k === 'all' ? T('spyAllCats') : esc(drawCatName(k))}<small>${T('spyNWords', { n: k === 'all' ? drawTotal : DRAWW[k].w.length })}</small></button>`).join('')}</div>
             </div>`;
+    const wordSettings = `
+            <div class="setting">
+              <div class="slabel">${T('wordLang')}</div>
+              <div class="seg">${wordLangs().map(l => `<button class="${(st.wordlang || 'tr') === l ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="wordlang" data-val="${l}">${l === 'tr' ? '🇹🇷 Türkçe' : '🇩🇪 Deutsch'} <small>${T('wordNWords', { n: WORDW[l].length })}</small></button>`).join('')}</div>
+            </div>
+            ${seg('rounds', [[7, '7'], [14, '14'], [21, '21']], T('wordRounds'))}
+            ${seg('time', [[30, '30 s'], [45, '45 s'], [60, '60 s']], T('wordTime'))}
+            ${teamSeg}`;
     const catBlock = st.mode === 'num' ? catBtns('ncat', NCATS, st.ncat, ncatName, ncatCount)
       : st.mode === 'quiz' ? catBtns('qcat', QCATS, st.qcat, qcatName, qcatCount)
       : catBtns('cat', CATS, st.cat, catName, catCount);
@@ -16041,7 +16323,7 @@ window.__launchGate = (() => {
           <div class="card settings">
             <div class="card-head"><h3>${T('settings')}</h3>${host ? '' : `<span class="count">${T('hostOnly')}</span>`}</div>
             ${appSwitch}
-            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : geo ? geoSettings : `<div class="setting">
+            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : st.app === 'word' ? wordSettings : geo ? geoSettings : `<div class="setting">
               <div class="slabel">${T('mode')}</div>
               <div class="cats modes">${Object.entries(MODES).map(([k, m]) => `<button class="${st.mode === k ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="mode" data-val="${k}"><span>${m.e}</span>${T('modes')[k][0]}<small>${T('modes')[k][1]}</small></button>`).join('')}</div>
             </div>
@@ -16064,7 +16346,7 @@ window.__launchGate = (() => {
           </div>
           <div class="card rules">
             <h3>${T('rulesTitle')}</h3>
-            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
+            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules', word: 'wordRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
           </div>
         </div>
         <div class="lobby-cta">
@@ -16091,7 +16373,7 @@ window.__launchGate = (() => {
           if (sel.length >= allKeys(DEF).length) sel = [];
           H.settings[k] = sel;
         } else if (k === 'app') Object.assign(H.settings, APP_DEF[b.dataset.val]);
-        else H.settings[k] = k === 'mode' || k === 'region' ? b.dataset.val : +b.dataset.val;
+        else H.settings[k] = k === 'mode' || k === 'region' || k === 'wordlang' ? b.dataset.val : +b.dataset.val;
         if (k === 'teams') { if (H.settings.teams && !H.players.some(p => p.team != null && p.team < H.settings.teams)) teamShuffle(); else teamFill(); }
         Sound.pop(); publish();
       });
@@ -16453,7 +16735,7 @@ window.__launchGate = (() => {
     if (fresh) {
       const keep = G.round === S.round && G.gid === S.gid; // z. B. nach Sprachwechsel: Eingabe behalten
       if (!keep) G = { gid: S.gid, round: S.round, cur: 1, touched: false, locked: S.locked.includes(me.pid), known: false, joker: false, sendT: null };
-      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
+      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'word') mountWord(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
     }
     if (S.locked.includes(me.pid)) G.locked = true;
     if (q.type === 'geo') { updateGeoUi(); updateLockstrip(); return; }
@@ -16461,6 +16743,7 @@ window.__launchGate = (() => {
     if (q.type === 'spy') { spyRender(); return; }
     if (q.type === 'draw') { drawRender(); return; }
     if (q.type === 'hit') { hitUi(); updateLockstrip(); return; }
+    if (q.type === 'word') { wordUi(); updateLockstrip(); return; }
     applyBan();
     updateGuessUi();
     updateLockstrip();
@@ -16682,6 +16965,7 @@ window.__launchGate = (() => {
     if (S.q.type === 'spy') return renderSpyReveal();
     if (S.q.type === 'hit') return renderHitReveal();
     if (S.q.type === 'draw') return renderDrawReveal();
+    if (S.q.type === 'word') return renderWordReveal();
     const q = S.q; const R = S.reveal;
     const isCmp = q.type === 'cmp';
     const tx = qtext(isCmp ? q.tgt.id : q.id);
@@ -16804,7 +17088,7 @@ window.__launchGate = (() => {
     const F = S.final || {};
     const award = (icon, title, info, text) => info && pById(info.pid) ? `<div class="award"><div class="aicon">${icon}</div><div><div class="atitle">${title}</div><div><b>${esc(pById(info.pid).name)}</b> ${text}</div></div></div>` : '';
     const mostWins = S.players.slice().sort((a, b) => b.wins - a.wins)[0];
-    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : [
+    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : S.settings.app === 'word' ? wordAwards(F, award, mostWins) : [
       award('🎯', T('sharp'), F.best, F.best ? (Math.abs(F.best.v / F.best.a - 1) < 0.005 ? T('sharpExact', { q: esc(qLabel(F.best)) }) : T('sharpOff', { q: esc(qLabel(F.best)), off: offText(F.best.v, F.best.a) })) : ''),
       award('🤡', T('worst'), F.worst, F.worst ? T('worstText', { q: esc(qLabel(F.worst)), g: fmtVal(F.worst, F.worst.v), a: fmtVal(F.worst, F.worst.a, 4) }) : ''),
       F.fast ? award('⚡', T('fast'), F.fast, T('fastText', { q: esc(qLabel(F.fast)), s: num(F.fast.ms / 1000, 2) })) : '',
@@ -17178,15 +17462,23 @@ window.__launchGate = (() => {
     return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
   };
   const lin = (v, best, worst) => Math.round(1000 * clamp((worst - v) / (worst - best), 0, 1));
+  // Punkte auf einer durchgehenden Skala: der „beste“ Wert ist praktisch unerreichbar, damit jede Hundertstel zählt
+  // und nicht alle Schnellen gleich 1000 bekommen. better(): kleiner ist besser (für den Rundensieg, ganz genau)
   const RX = {
-    stop: { e: '⏱️', ms: 26000, pts: (r, s) => Math.round(1000 * Math.exp(-(Math.abs(r - s.target) / s.target) * 10 / 1.2)) },
-    light: { e: '🚦', ms: 26000, pts: r => lin(r, 200, 600) },
-    aim: { e: '🎯', ms: 20000, pts: r => lin(r, 5000, 16000) },
-    stroop: { e: '🎨', ms: 26000, pts: r => lin(r, 7000, 24000) },
-    odd: { e: '🔍', ms: 26000, pts: r => lin(r, 6000, 25000) },
-    math: { e: '🧮', ms: 26000, pts: r => lin(r, 8000, 25000) },
-    mash: { e: '👆', ms: 6000, pts: r => Math.min(1000, Math.round(r * 18)) },
+    stop: { e: '⏱️', ms: 26000, pts: (r, s) => Math.round(1000 * Math.exp(-(Math.abs(r - s.target) / s.target) * 10 / 1.2)), key: (r, s) => Math.abs(r - s.target) },
+    light: { e: '🚦', ms: 26000, pts: r => lin(r, 100, 600) },
+    aim: { e: '🎯', ms: 20000, pts: r => lin(r, 2000, 16000) },
+    stroop: { e: '🎨', ms: 26000, pts: r => lin(r, 2000, 24000) },
+    odd: { e: '🔍', ms: 26000, pts: r => lin(r, 2000, 25000) },
+    math: { e: '🧮', ms: 26000, pts: r => lin(r, 3000, 25000) },
+    mash: { e: '👆', ms: 6000, pts: r => Math.min(1000, Math.round(r * 12)), key: r => -r },
+    seq: { e: '🔢', ms: 30000, pts: r => lin(r, 3000, 30000) },
+    arrow: { e: '➡️', ms: 24000, pts: r => lin(r, 2500, 24000) },
+    big: { e: '🔝', ms: 24000, pts: r => lin(r, 2500, 24000) },
+    count: { e: '👀', ms: 30000, pts: r => lin(r, 1500, 20000) },
+    simon: { e: '🧠', ms: 34000, pts: r => lin(r, 1500, 20000) },
   };
+  const rxKey = (g, r, s) => (RX[g].key ? RX[g].key(r, s) : r);
   const RX_KEYS = Object.keys(RX);
   const RXDEF = Object.assign({ all: { e: '🎲' } }, RX);
   // Spielparameter aus dem gemeinsamen Zufallswert
@@ -17211,6 +17503,27 @@ window.__launchGate = (() => {
         return { a, b, op, ans, opts: [...opts].sort(() => r() - 0.5) };
       }) };
     }
+    if (g === 'seq') { const n = Array.from({ length: 16 }, (_, i) => i + 1); return { cells: n.map(v => [v, r()]).sort((a, b) => a[1] - b[1]).map(x => x[0]) }; }
+    if (g === 'arrow') return { items: Array.from({ length: 12 }, (_, i) => ({ d: Math.floor(r() * 4), inv: i > 1 && r() < 0.35 })) };
+    if (g === 'big') {
+      return { boards: Array.from({ length: 8 }, () => {
+        const base = Math.floor(R(15, 85)), vals = new Set();
+        while (vals.size < 6) vals.add(base + Math.floor(R(-9, 14)));
+        return [...vals].map(v => [v, r()]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+      }) };
+    }
+    if (g === 'count') {
+      const set = [['🍎', '🍌', '🍇'], ['⚽', '🏀', '🎾'], ['🐶', '🐱', '🐭'], ['⭐', '🌙', '☀️'], ['🚗', '🚕', '🚌']];
+      return { boards: Array.from({ length: 5 }, (_, i) => {
+        const em = set[i], n = 3 + Math.floor(r() * 6), cells = Array(16).fill('');
+        const free = Array.from({ length: 16 }, (_, k) => [k, r()]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+        free.slice(0, n).forEach(k => { cells[k] = em[0]; });
+        free.slice(n, n + 4 + Math.floor(r() * 4)).forEach(k => { cells[k] = em[1 + Math.floor(r() * 2)]; });
+        const opts = new Set([n]); while (opts.size < 4) opts.add(Math.max(1, n + [-2, -1, 1, 2][Math.floor(r() * 4)]));
+        return { cells, t: em[0], n, opts: [...opts].sort((a, b) => a - b) };
+      }) };
+    }
+    if (g === 'simon') return { seqs: [4, 5, 6].map(len => Array.from({ length: len }, () => Math.floor(r() * 4))) };
     return { dur: 6000 };
   }
 
@@ -17240,7 +17553,7 @@ window.__launchGate = (() => {
       res.push({ pid: p.pid, res: g.res, fail: g.fail, pts: g.fail ? 0 : RX[H.q.g].pts(g.res, s) });
     }
     const valid = res.filter(r => r.pts > 0);
-    if (valid.length > 1) { const m = Math.max(...valid.map(r => r.pts)); valid.filter(r => r.pts === m).forEach(r => { r.crown = true; r.pts += 100; }); }
+    if (valid.length > 1) { const k = r => rxKey(H.q.g, r.res, s), m = Math.min(...valid.map(k)); valid.filter(r => k(r) === m).forEach(r => { r.crown = true; r.pts += 100; }); }
     for (const r of res) {
       const p = findP(r.pid);
       p.score += r.pts;
@@ -17295,7 +17608,7 @@ window.__launchGate = (() => {
   function mountRx(q, keep) {
     clearInterval(rxTick);
     const s = rxSetup(q.g, q.seed);
-    if (!keep || !G.rx) G.rx = { s, state: 'prep', start: deadline - RX[q.g].ms - RX_PAD, res: null, n: 0, pen: 0, t0: 0, step: 0, taps: 0 };
+    if (!keep || !G.rx) G.rx = { s, state: 'prep', start: deadline - RX[q.g].ms - RX_PAD, res: null, n: 0, pen: 0, excl: 0, t0: 0, step: 0, taps: 0 };
     app().innerHTML = `
       <section class="screen rx">
         <div class="gamebar">
@@ -17343,6 +17656,13 @@ window.__launchGate = (() => {
     } else if (g === 'light') {
       const w = R.s.waits[R.step];
       if (R.phase === 'wait' && Date.now() - R.since >= w) { R.phase = 'go'; R.goAt = Date.now(); rxRender(); Sound.beep(880, 0.08, 'square', 0.08); }
+    } else if (g === 'count' && R.sub === 'look' && Date.now() - R.subAt >= 1600) {
+      // Bild weg, jetzt zählt die Zeit (die Anschauzeit wird abgezogen)
+      R.excl = (R.excl || 0) + (Date.now() - R.subAt); R.sub = 'ask'; rxRender();
+    } else if (g === 'simon' && R.sub === 'show') {
+      const seq = R.s.seqs[R.step], el = Date.now() - R.subAt - 500, k = Math.floor(el / 700), lit = el >= 0 && k < seq.length && el % 700 < 500 ? seq[k] : -1;
+      if (lit !== R.lit) { R.lit = lit; $$('#rxArena .rxpad').forEach((b, i) => b.classList.toggle('lit', i === lit)); if (lit >= 0) Sound.beep([330, 440, 550, 660][lit], 0.25, 'triangle', 0.07); }
+      if (el >= seq.length * 700) { R.excl = (R.excl || 0) + (Date.now() - R.subAt); R.sub = 'input'; R.pos = 0; R.lit = -1; rxRender(); }
     } else if (g === 'mash') {
       const el = $('#rxLeft'); if (el) el.textContent = num(Math.max(0, (R.s.dur - t) / 1000), 2) + ' s';
       if (t >= R.s.dur) rxDone(R.taps);
@@ -17365,7 +17685,8 @@ window.__launchGate = (() => {
   function rxPenalty(ms) { G.rx.pen += ms; Sound.beep(180, 0.2, 'sawtooth', 0.07); shake($('#rxArena')); }
   function rxNext(total) {
     const R = G.rx; R.step++; Sound.pop();
-    if (R.step >= total) return rxDone(Date.now() - R.t0 + R.pen);
+    R.sub = null;
+    if (R.step >= total) return rxDone(Date.now() - R.t0 + R.pen - (R.excl || 0));
     rxRender();
   }
   const RX_COLORS = ['#ff4d4d', '#4dabf7', '#51cf66', '#ffd43b'];
@@ -17414,6 +17735,52 @@ window.__launchGate = (() => {
       a.innerHTML = `<div class="rxquiz"><div class="rxcount">${R.step + 1} / ${s.items.length}</div><div class="rxword">${m.a} ${m.op} ${m.b}</div>
         <div class="rxopts c4">${m.opts.map(o => `<button class="rxopt" data-v="${o}">${o}</button>`).join('')}</div></div>`;
       $$('#rxArena [data-v]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); if (+b.dataset.v === m.ans) rxNext(s.items.length); else rxPenalty(2000); }));
+      return;
+    } else if (g === 'seq') {
+      a.innerHTML = `<div class="rxquiz"><div class="rxcount">${T('rxNextNum', { n: R.step + 1 })}</div>
+        <div class="rxgrid rxseq" style="--n:4">${s.cells.map(v => `<button data-v="${v}" class="${v <= R.step ? 'ok' : ''}" ${v <= R.step ? 'disabled' : ''}>${v}</button>`).join('')}</div></div>`;
+      $$('#rxArena [data-v]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); if (+b.dataset.v === R.step + 1) rxNext(16); else if (+b.dataset.v > R.step) rxPenalty(1000); }));
+      return;
+    } else if (g === 'arrow') {
+      const it = s.items[R.step], AR = ['←', '↑', '↓', '→'];
+      a.innerHTML = `<div class="rxquiz"><div class="rxcount">${R.step + 1} / ${s.items.length}</div>
+        <div class="rxarrow ${it.inv ? 'inv' : ''}">${AR[it.d]}</div><p>${T('rxArrowHint')}</p>
+        <div class="rxopts c4 rxdirs">${AR.map((x, i) => `<button class="rxopt" data-d="${i}">${x}</button>`).join('')}</div></div>`;
+      const ok = it.inv ? 3 - it.d : it.d;
+      $$('#rxArena [data-d]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); if (+b.dataset.d === ok) rxNext(s.items.length); else rxPenalty(1500); }));
+      return;
+    } else if (g === 'big') {
+      const B = s.boards[R.step], max = Math.max(...B);
+      a.innerHTML = `<div class="rxquiz"><div class="rxcount">${R.step + 1} / ${s.boards.length} · ${T('rxBigQ')}</div>
+        <div class="rxgrid rxbig" style="--n:3">${B.map(v => `<button data-v="${v}">${v}</button>`).join('')}</div></div>`;
+      $$('#rxArena [data-v]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); if (+b.dataset.v === max) rxNext(s.boards.length); else rxPenalty(1500); }));
+      return;
+    } else if (g === 'count') {
+      const B = s.boards[R.step];
+      if (!R.sub) { R.sub = 'look'; R.subAt = Date.now(); }
+      a.innerHTML = R.sub === 'look'
+        ? `<div class="rxquiz"><div class="rxcount">${R.step + 1} / ${s.boards.length}</div><b class="rxq">${T('rxCountLook', { e: B.t })}</b>
+          <div class="rxgrid rxlook" style="--n:4">${B.cells.map(c => `<button tabindex="-1">${c}</button>`).join('')}</div></div>`
+        : `<div class="rxquiz"><div class="rxcount">${R.step + 1} / ${s.boards.length}</div><div class="rxword">${B.t} ?</div><p>${T('rxCountQ', { e: B.t })}</p>
+          <div class="rxopts c4">${B.opts.map(o => `<button class="rxopt" data-v="${o}">${o}</button>`).join('')}</div></div>`;
+      $$('#rxArena [data-v]').forEach(b => b.addEventListener('pointerdown', e => { e.preventDefault(); if (+b.dataset.v !== B.n) rxPenalty(2500); rxNext(s.boards.length); }));
+      return;
+    } else if (g === 'simon') {
+      const seq = s.seqs[R.step];
+      if (!R.sub) { R.sub = 'show'; R.subAt = Date.now(); R.lit = -1; }
+      const st = R.sub === 'show' ? T('rxSimonWatch') : T('rxSimonGo', { i: R.pos || 0, n: seq.length });
+      a.innerHTML = `<div class="rxquiz"><div class="rxcount">${T('rxLevel', { n: R.step + 1 })}</div><b class="rxq" id="rxSimonSt">${st}</b>
+        <div class="rxsimon ${R.sub}">${RX_COLORS.map((c, i) => `<button class="rxpad" data-p="${i}" style="--oc:${c}"></button>`).join('')}</div></div>`;
+      $$('#rxArena [data-p]').forEach(b => b.addEventListener('pointerdown', e => {
+        e.preventDefault(); if (R.sub !== 'input') return;
+        const i = +b.dataset.p;
+        b.classList.remove('tap'); void b.offsetWidth; b.classList.add('tap');
+        if (i === seq[R.pos]) {
+          Sound.beep([330, 440, 550, 660][i], 0.15, 'triangle', 0.07); R.pos++;
+          if (R.pos >= seq.length) return rxNext(s.seqs.length);
+          const el = $('#rxSimonSt'); if (el) el.textContent = T('rxSimonGo', { i: R.pos, n: seq.length });
+        } else { rxPenalty(2000); R.pos = 0; const el = $('#rxSimonSt'); if (el) el.textContent = T('rxSimonGo', { i: 0, n: seq.length }); }
+      }));
       return;
     }
     const btn = $('#rxBtn') || $('#rxMash');
@@ -17551,7 +17918,7 @@ window.__launchGate = (() => {
   }
   function rxAwards(F, award, mostWins) {
     const B = F.rxBest || {};
-    const pick = ['light', 'stop', 'aim', 'mash', 'stroop', 'odd', 'math'].filter(g => B[g]).slice(0, 4);
+    const pick = ['light', 'stop', 'aim', 'mash', 'stroop', 'odd', 'math', 'seq', 'arrow', 'big', 'count', 'simon'].filter(g => B[g]).slice(0, 4);
     const jp = F.jackpot ? award('🎯', T('rxJackAward'), F.jackpot, T('rxJackAwardX', { t: esc(rxFmt('stop', F.jackpot.res, { target: Math.round(F.jackpot.res) }).split(' (')[0]) })) : '';
     return jp + [...pick.map(g => award(RX[g].e, T('rxAward')[g] || rxName(g), B[g], esc(rxFmt(g, B[g].res, { target: B[g].target })))),
       mostWins && mostWins.wins ? award('👑', T('king'), { pid: mostWins.pid }, T('kingText', { n: mostWins.wins })) : ''].join('');
@@ -17955,16 +18322,21 @@ window.__launchGate = (() => {
     H.used.add(it.id);
     H.range = null;
   }
+  // Zwei getrennte Teile: Interpret (ein Klick = festgelegt, Tempo zählt) und Jahr (eigener Knopf, Entwurf zählt auch)
   function hitGuessIn(pid, d) {
-    const q = H.q, y = d.y == null ? null : Math.round(+d.y);
-    if (y != null && !(y >= q.lo && y <= q.hi)) return;
-    const pick = Number.isInteger(+d.pick) && +d.pick >= 0 && +d.pick < q.opts.length ? +d.pick : -1;
-    if (y == null && pick < 0) return;
-    // Entwürfe zählen, falls die Zeit abläuft; eingeloggt ist eingeloggt.
-    // Für das Tempo zählt, wann der Interpret (zuletzt) gewählt wurde; wer umentscheidet, bekommt die spätere Zeit.
-    const old = H.guesses[pid], pickT = pick < 0 ? null : old && old.pick === pick ? old.pickT : Date.now();
-    H.guesses[pid] = { y, pick, pickT, locked: !!d.lock, t: Date.now() };
-    if (d.lock) { publish(); checkAllLocked(); }
+    const q = H.q, g = H.guesses[pid] || (H.guesses[pid] = { y: null, pick: -1, pickT: null, aLocked: false, yLocked: false, locked: false });
+    if (d.a === 'artist') {
+      const pick = Math.floor(+d.pick);
+      if (g.aLocked || !(pick >= 0 && pick < q.opts.length)) return;
+      Object.assign(g, { pick, pickT: Date.now(), aLocked: true });
+    } else if (d.a === 'year') {
+      const y = Math.round(+d.y);
+      if (g.yLocked || !(y >= q.lo && y <= q.hi)) return;
+      g.y = y; if (d.lock) g.yLocked = true;
+    } else return;
+    // Fertig ist, wer beides festgelegt hat
+    g.locked = g.aLocked && g.yLocked;
+    if (d.a === 'artist' || d.lock) { publish(); checkAllLocked(); }
   }
   function endHitRound() {
     const q = H.q, before = rankOf(H.players), res = [], total = H.settings.time * 1000;
@@ -17981,9 +18353,9 @@ window.__launchGate = (() => {
       if (d != null) { s.n++; s.off += d; if (d === 0) s.exact++; }
       if (artistOk) s.artists++;
     }
-    // Rundensieg: die meisten Punkte dieser Runde
-    const best = Math.max(0, ...res.map(r => r.pts));
-    if (best > 0) res.filter(r => r.pts === best).forEach(r => { r.crown = true; r.pts += 100; });
+    // Rundensieg: wer den Interpreten am schnellsten richtig hatte (+100)
+    const rights = res.filter(r => r.artistOk);
+    if (rights.length) { const m = Math.min(...rights.map(r => r.ms)); rights.filter(r => r.ms === m).forEach(r => { r.crown = true; r.pts += 100; }); }
     roundExtras(res, r => r.artistOk);
     for (const r of res) {
       const p = findP(r.pid);
@@ -18004,7 +18376,8 @@ window.__launchGate = (() => {
 
   // ---------- Client ----------
   function mountHit(q, keep) {
-    if (!keep || G.hitY == null) Object.assign(G, { hitY: Math.round((q.lo + q.hi) / 2 / 5) * 5, hitTouched: false, hitPick: -1 });
+    if (!keep || G.hitY == null) Object.assign(G, { hitY: Math.round((q.lo + q.hi) / 2 / 5) * 5, hitTouched: false, hitPick: -1, aLocked: false, yLocked: false });
+    if (S.locked.includes(me.pid)) Object.assign(G, { aLocked: true, yLocked: true });
     app().innerHTML = `
       <section class="screen hitq">
         <div class="gamebar">
@@ -18019,6 +18392,7 @@ window.__launchGate = (() => {
           </div>
           <div class="hitq-t">🎤 ${T('hitArtistQ')} <em class="smuted">⏱ ${HIT_ARTIST / 2}–${HIT_ARTIST}</em></div>
           <div class="mopts" id="hitOpts">${q.opts.map((o, i) => `<button class="mopt ${G.hitPick === i ? 'picked' : ''}" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
+          <small class="hitnote" id="hitANote">${T('hitArtistNote')}</small>
         </div>
         <div class="card hitbonus hityear">
           <div class="slabel">📅 ${T('hitQ')} <em class="smuted">+${HIT_YEAR}</em></div>
@@ -18029,10 +18403,7 @@ window.__launchGate = (() => {
             <button class="btn hitstep" data-step="1" aria-label="+1">+</button>
           </div>
           <div class="hitdec">${hitDecades(q).map(y => `<button data-dec="${y}">${y}</button>`).join('')}</div>
-        </div>
-        <div class="controls hitctl">
-          <span class="hint" id="hitHint">${T('hitHint')}</span>
-          <button class="btn primary big" id="hitLock">${T('lock')}</button>
+          <button class="btn primary" id="hitYLock">📅 ${T('hitYearLock')}</button>
         </div>
         <div class="lockstrip" id="lockstrip"></div>
         ${keep ? '' : `<div class="intro" id="intro"><div><small>${T('roundOf', { r: S.round, n: S.total })}</small><b>🎵</b><em>${T('hitIntro')}</em></div></div>`}
@@ -18042,8 +18413,8 @@ window.__launchGate = (() => {
     r.oninput = () => hitSet(+r.value);
     $$('.hitstep').forEach(b => b.onclick = () => hitSet(G.hitY + +b.dataset.step));
     $$('[data-dec]').forEach(b => b.onclick = () => hitSet(+b.dataset.dec + (+b.dataset.dec < 2020 ? 5 : 2)));
-    $$('#hitOpts .mopt').forEach(b => b.onclick = () => { if (G.locked) return; G.hitPick = G.hitPick === +b.dataset.i ? -1 : +b.dataset.i; Sound.pop(); hitUi(); hitDraft(); });
-    $('#hitLock').onclick = hitLock;
+    $$('#hitOpts .mopt').forEach(b => b.onclick = () => hitPickArtist(+b.dataset.i));
+    $('#hitYLock').onclick = hitYearLock;
     $('#musicPlay').onclick = playMusic;
     if (!keep) {
       if (q.audio && player.dataset.src !== q.audio) { player.dataset.src = q.audio; player.src = q.audio; try { player.load(); } catch { /* ignore */ } }
@@ -18053,45 +18424,50 @@ window.__launchGate = (() => {
     hitUi();
   }
   const hitDecades = q => { const a = []; for (let y = Math.ceil(q.lo / 10) * 10; y <= q.hi; y += 10) a.push(y); return a; };
+  // Interpret: wie beim Musik-Quiz, ein Klick ist die Antwort (kein Umentscheiden)
+  function hitPickArtist(i) {
+    if (G.aLocked || !S || S.phase !== 'question') return;
+    G.hitPick = i; G.aLocked = true;
+    send({ t: 'guess', a: 'artist', pick: i });
+    Sound.lock(); hitUi();
+  }
   function hitSet(y) {
-    if (G.locked || !S?.q) return;
+    if (G.yLocked || !S?.q) return;
     y = clamp(Math.round(y), S.q.lo, S.q.hi);
     if (y !== G.hitY && y % 10 === 0) Sound.tick();
     G.hitY = y; G.hitTouched = true;
-    hitUi(); hitDraft();
-  }
-  // Zwischenstand an den Host, damit ein Tipp auch ohne Einloggen zählt
-  function hitDraft() {
+    hitUi();
+    // Zwischenstand an den Host, damit das Jahr auch ohne Festlegen zählt
     clearTimeout(G.hitT);
-    G.hitT = setTimeout(() => { if (!G.locked && (G.hitTouched || G.hitPick >= 0)) send({ t: 'guess', y: G.hitTouched ? G.hitY : null, pick: G.hitPick }); }, 250);
+    G.hitT = setTimeout(() => { if (!G.yLocked) send({ t: 'guess', a: 'year', y: G.hitY }); }, 250);
   }
-  function hitLock() {
-    if (G.locked) return;
-    if (!G.hitTouched && G.hitPick < 0) { shake($('#hitOpts')); toast(T('hitMoveFirst')); return; }
+  function hitYearLock() {
+    if (G.yLocked) return;
+    if (!G.hitTouched) { shake($('#hitY')); toast(T('hitMoveFirst')); return; }
     clearTimeout(G.hitT);
-    G.locked = true;
-    send({ t: 'guess', y: G.hitTouched ? G.hitY : null, pick: G.hitPick, lock: true });
-    Sound.lock(); hitUi();
+    G.yLocked = true;
+    send({ t: 'guess', a: 'year', y: G.hitY, lock: true });
+    Sound.pop(); hitUi();
   }
   function hitUi() {
     const y = $('#hitY'); if (!y) return;
+    G.locked = !!(G.aLocked && G.yLocked);
     y.textContent = G.hitTouched ? G.hitY : '????';
     y.classList.toggle('idle', !G.hitTouched);
     const r = $('#hitRange'); if (r && +r.value !== G.hitY) r.value = G.hitY;
-    $$('#hitOpts .mopt').forEach((b, i) => b.classList.toggle('picked', G.hitPick === i));
-    const lk = $('#hitLock');
-    if (lk) { lk.disabled = !!G.locked; lk.textContent = G.locked ? '✓' : T('lock'); }
-    $$('.hitq input, .hitq .hitstep, .hitq [data-dec], #hitOpts .mopt').forEach(el => { el.disabled = !!G.locked; });
-    const h = $('#hitHint'); if (h) h.textContent = G.locked ? T('lockedShort') : T('hitHint');
+    $$('#hitOpts .mopt').forEach((b, i) => { b.classList.toggle('picked', G.hitPick === i); b.disabled = !!G.aLocked; });
+    const an = $('#hitANote'); if (an) an.textContent = G.aLocked ? T('hitArtistDone') : T('hitArtistNote');
+    $$('.hityear input, .hityear .hitstep, .hityear [data-dec]').forEach(el => { el.disabled = !!G.yLocked; });
+    const lk = $('#hitYLock'); if (lk) { lk.disabled = !!G.yLocked; lk.textContent = G.yLocked ? `✓ ${G.hitY}` : `📅 ${T('hitYearLock')}`; }
   }
-  // Tastatur: Pfeile ±1, Bild ±10, 1–4 Interpret, Enter einloggen
+  // Tastatur: 1–4 Interpret, Pfeile ±1, Bild ±10, Enter legt das Jahr fest
   document.addEventListener('keydown', e => {
-    if (!S || S.phase !== 'question' || S.q?.type !== 'hit' || G.locked) return;
+    if (!S || S.phase !== 'question' || S.q?.type !== 'hit') return;
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName) && document.activeElement.type !== 'range') return;
     const k = e.key, step = { ArrowLeft: -1, ArrowDown: -1, ArrowRight: 1, ArrowUp: 1, PageDown: -10, PageUp: 10 }[k];
-    if (step && document.activeElement?.id !== 'hitRange') { e.preventDefault(); hitSet(G.hitY + step); }
-    else if (/^[1-4]$/.test(k)) { G.hitPick = G.hitPick === +k - 1 ? -1 : +k - 1; hitUi(); hitDraft(); }
-    else if (k === 'Enter') { e.preventDefault(); hitLock(); }
+    if (/^[1-4]$/.test(k)) hitPickArtist(+k - 1);
+    else if (step && document.activeElement?.id !== 'hitRange') { e.preventDefault(); hitSet(G.hitY + step); }
+    else if (k === 'Enter') { e.preventDefault(); hitYearLock(); }
   });
 
   function renderHitReveal() {
@@ -18580,6 +18956,197 @@ window.__launchGate = (() => {
       art ? award('🎨', T('drawArtA'), art, T('drawArtX', { n: art.n })) : '',
       fast ? award('⚡', T('drawFastA'), { pid: fast[0] }, T('drawFastX', { s: num(fast[1].fast / 1000, 1) })) : '',
       fox ? award('🔎', T('drawFoxA'), fox, T('drawFoxX', { n: fox.n })) : '',
+      mostWins && mostWins.wins ? award('👑', T('king'), { pid: mostWins.pid }, T('kingText', { n: mostWins.wins })) : '',
+    ].join('');
+  }
+
+  // =====================================================================
+  //  WORD CLASH: wie „Kelime Oyunu“. Definition und Buchstabenkästchen (4 bis 10 Buchstaben),
+  //  jeder kann für sich Buchstaben nehmen („Harf alayım“), jeder Buchstabe und jeder falsche Tipp kostet 100.
+  //  Das Wort kennt nur der Host; genommene Buchstaben bekommt jeder Spieler einzeln.
+  //  (wird von build.js an der Stelle /* @include word.js */ in game.js eingefügt)
+  // =====================================================================
+  const WORDW = window.WORDW || {};
+  const WORD_STEP = 100;
+  const wordLen = w => [...w].length;
+  const wordLangs = () => Object.keys(WORDW);
+
+  // ---------- Host ----------
+  function buildWordRounds() {
+    const lang = WORDW[H.settings.wordlang] ? H.settings.wordlang : 'tr', list = WORDW[lang];
+    // Wie in der Sendung: von kurz nach lang, jede Länge gleich oft
+    const per = Math.max(1, Math.round(H.settings.rounds / 7)), rounds = [];
+    for (let n = 4; n <= 10; n++) {
+      const pool = shuffle(list.map((w, i) => i).filter(i => wordLen(list[i][0]) === n));
+      const fresh = pool.filter(i => !H.used.has(`word-${lang}-${i}`));
+      for (let k = 0; k < per; k++) { const i = (fresh[k] ?? pool[k % pool.length]); if (i != null) rounds.push({ type: 'word', lang, i }); }
+    }
+    return rounds;
+  }
+  function startWordRound(spec) {
+    const [w, def] = WORDW[spec.lang][spec.i];
+    H.q = { type: 'word', id: `word-${spec.lang}-${spec.i}-${H.round}`, lang: spec.lang, w, def, n: wordLen(w), acc: [qnorm(w)] };
+    H.used.add(`word-${spec.lang}-${spec.i}`);
+    H.range = null;
+  }
+  const wordG = pid => (H.guesses[pid] = H.guesses[pid] || { taken: [], wrong: 0, ok: false, locked: false });
+  function wordIn(pid, d) {
+    const q = H.q, g = wordG(pid);
+    if (g.ok) return;
+    if (d.a === 'letter') {
+      // Mindestens ein Buchstabe bleibt verdeckt
+      const free = [...Array(q.n).keys()].filter(i => !g.taken.includes(i));
+      if (free.length <= 1) return;
+      const i = free[Math.floor(Math.random() * free.length)];
+      g.taken.push(i);
+      return sendTo(pid, { t: 'wordL', gid: H.gid || 0, r: H.round, i, ch: [...q.w][i] });
+    }
+    if (d.a === 'guess') {
+      const txt = String(d.txt || '').replace(/\s+/g, '').slice(0, 20);
+      if (!txt || !spamGuard(spamOf(pid, 'word'), 8, 5000, 3000).ok) return;
+      if (qnorm(txt) === qnorm(q.w)) {
+        Object.assign(g, { ok: true, locked: true, t: Date.now() });
+        sendTo(pid, { t: 'wordOk', gid: H.gid || 0, r: H.round, w: q.w });
+        publish(); return checkAllLocked();
+      }
+      g.wrong++;
+      return sendTo(pid, { t: 'wordNo', gid: H.gid || 0, r: H.round, txt });
+    }
+  }
+  // Nach Neuverbindung: genommene Buchstaben und ggf. Lösung erneut schicken
+  function wordSecrets(pid) {
+    const g = H.guesses[pid]; if (!g || H.q?.type !== 'word') return;
+    for (const i of g.taken) sendTo(pid, { t: 'wordL', gid: H.gid || 0, r: H.round, i, ch: [...H.q.w][i] });
+    if (g.ok) sendTo(pid, { t: 'wordOk', gid: H.gid || 0, r: H.round, w: H.q.w });
+  }
+  const wordValue = (n, g) => Math.max(0, (n - g.taken.length - g.wrong) * WORD_STEP);
+  function endWordRound() {
+    const q = H.q, before = rankOf(H.players), res = [];
+    H.wordStats = H.wordStats || {};
+    const st = pid => (H.wordStats[pid] = H.wordStats[pid] || { ok: 0, clean: 0, letters: 0 });
+    for (const p of H.players) {
+      const g = H.guesses[p.pid];
+      if (!g) { if (p.online) res.push({ pid: p.pid, ok: false, taken: 0, wrong: 0, ms: null, pts: 0 }); continue; }
+      const pts = g.ok ? wordValue(q.n, g) : 0, ms = g.ok ? Math.max(0, g.t - H.qStart) : null;
+      res.push({ pid: p.pid, ok: g.ok, taken: g.taken.length, wrong: g.wrong, ms, pts });
+      const s = st(p.pid); s.letters += g.taken.length; if (g.ok) { s.ok++; if (!g.taken.length && !g.wrong) s.clean++; }
+    }
+    // Rundensieg: wer das Wort am schnellsten hatte (+100)
+    const rights = res.filter(r => r.ok);
+    if (rights.length) { const m = Math.min(...rights.map(r => r.ms)); rights.filter(r => r.ms === m).forEach(r => { r.crown = true; r.pts += 100; }); }
+    roundExtras(res, r => r.ok);
+    for (const r of res) {
+      const p = findP(r.pid);
+      p.score += r.pts;
+      if (r.crown) p.wins++;
+      if (r.ok) p.hits++;
+    }
+    const after = rankOf(H.players);
+    for (const r of res) { r.total = findP(r.pid).score; r.move = before[r.pid] - after[r.pid]; }
+    res.sort((a, b) => b.pts - a.pts || (a.ms ?? 1e12) - (b.ms ?? 1e12));
+    H.reveal = { w: q.w, def: q.def, n: q.n, lang: q.lang, res };
+    H.phase = 'reveal';
+    H.deadlineAt = Date.now() + REVEAL_MS;
+    H.timer = setTimeout(advance, REVEAL_MS);
+    publish();
+  }
+  const wordPublic = q => ({ type: 'word', id: q.id, n: q.n, def: q.def, lang: q.lang });
+
+  // ---------- Client ----------
+  let wordSec = { key: '', rev: {}, ok: null, wrong: 0 };
+  const wordKey = () => `${S?.gid || 0}|${S?.round}`;
+  const mySec = () => { if (wordSec.key !== wordKey()) wordSec = { key: wordKey(), rev: {}, ok: null, wrong: 0 }; return wordSec; };
+  function wordMsgIn(d) {
+    if (`${d.gid}|${d.r}` !== wordKey()) return;
+    const w = mySec();
+    if (d.t === 'wordL') { w.rev[d.i] = d.ch; Sound.pop(); }
+    if (d.t === 'wordOk') { w.ok = d.w; Sound.win(); confetti(); }
+    if (d.t === 'wordNo') { w.wrong++; Sound.beep(180, 0.2, 'sawtooth', 0.07); shake($('#wordBoxes')); toast('✗ ' + T('wordWrong', { w: esc(d.txt) })); }
+    wordUi();
+  }
+  function mountWord(q, keep) {
+    app().innerHTML = `
+      <section class="screen wordq">
+        <div class="gamebar">
+          <div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div>
+          <div class="pill wordbrand">🔤 WORD CLASH</div>
+          <div class="pill wordlen">${T('wordLen', { n: q.n })}</div>
+          ${timerHtml()}
+        </div>
+        <div class="card wordcard">
+          <div class="worddef">${esc(q.def)}</div>
+          <div class="wordboxes" id="wordBoxes" style="--n:${q.n}">${Array.from({ length: q.n }, (_, i) => `<span class="wbox" data-i="${i}"></span>`).join('')}</div>
+          <div class="wordval"><span>${T('wordValue')}</span><b id="wordVal"></b></div>
+          <div class="wordacts">
+            <button class="btn wordletter" id="wordLetter">🔡 ${T('wordLetter')} <small>−${WORD_STEP}</small></button>
+          </div>
+          <form class="qinput wordform" id="wordForm" autocomplete="off"><input id="wordIn" maxlength="20" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="${T('wordPh')}"><button class="btn primary" id="wordSend">${T('wordSend')}</button></form>
+          <small class="hint" id="wordHint">${T('wordHint')}</small>
+        </div>
+        <div class="lockstrip" id="lockstrip"></div>
+        ${keep ? '' : `<div class="intro" id="intro"><div><small>${T('roundOf', { r: S.round, n: S.total })}</small><b>🔤</b><em>${T('wordLen', { n: q.n })}</em></div></div>`}
+      </section>`;
+    setTimeout(() => { const el = $('#intro'); if (el) el.remove(); }, keep ? 0 : INTRO_MS);
+    $('#wordLetter').onclick = () => { const w = mySec(); if (w.ok || Object.keys(w.rev).length >= q.n - 1) return; send({ t: 'guess', a: 'letter' }); };
+    $('#wordForm').onsubmit = e => {
+      e.preventDefault();
+      const inp = $('#wordIn'), txt = inp.value.trim(); if (!txt || mySec().ok) return;
+      send({ t: 'guess', a: 'guess', txt }); inp.value = '';
+    };
+    wordUi();
+    setTimeout(() => { const i = $('#wordIn'); if (i && !mySec().ok && matchMedia('(pointer: fine)').matches) i.focus(); }, keep ? 0 : INTRO_MS);
+  }
+  function wordUi() {
+    const q = S?.q; if (!q || q.type !== 'word' || !$('#wordBoxes')) return;
+    const w = mySec(), solved = w.ok ? [...w.ok] : null;
+    $$('#wordBoxes .wbox').forEach((b, i) => {
+      const ch = solved ? solved[i] : w.rev[i] || '';
+      b.textContent = ch; b.classList.toggle('on', !!ch); b.classList.toggle('ok', !!solved);
+    });
+    const val = Math.max(0, (q.n - Object.keys(w.rev).length - w.wrong) * WORD_STEP);
+    $('#wordVal').textContent = solved ? `✓ ${val}` : val;
+    const done = !!solved, noMore = Object.keys(w.rev).length >= q.n - 1;
+    $('#wordLetter').disabled = done || noMore;
+    $('#wordIn').disabled = done; $('#wordSend').disabled = done;
+    $('#wordHint').textContent = done ? T('wordSolved') : T('wordHint');
+    G.locked = done;
+  }
+  function renderWordReveal() {
+    const R = S.reveal;
+    const rows = R.res.map((r, i) => {
+      const p = pById(r.pid); if (!p) return '';
+      const mv = r.move > 0 ? `<i class="up">▲${r.move}</i>` : r.move < 0 ? `<i class="down">▼${-r.move}</i>` : '';
+      const tags = `${r.crown ? `<span class="tag crown">${T('tagCrown')}</span>` : ''}${r.taken ? `<span class="tag">🔡 ${T('wordTaken', { n: r.taken })}</span>` : r.ok ? `<span class="tag hit">💎 ${T('wordClean')}</span>` : ''}${r.wrong ? `<span class="tag miss">✗ ${r.wrong}</span>` : ''}`;
+      return `<div class="rrow ${p.pid === me.pid ? 'me' : ''}" style="--pc:${p.color};animation-delay:${0.5 + i * 0.08}s">
+        <div class="rk">${r.ok ? i + 1 : '–'}</div><div class="ra">${p.avatar}</div>
+        <div class="rn"><b>${esc(p.name)}</b><div class="tags">${tags}</div></div>
+        <div class="rg ${r.ok ? 'ok' : 'no'}">${r.ok ? `⏱️ ${num(r.ms / 1000, 1)} s` : T('noAnswer')}</div>
+        <div class="rp">+${r.pts}</div><div class="rt">${r.total}${mv}</div></div>`;
+    }).join('');
+    app().innerHTML = `
+      <section class="screen reveal wordrev">
+        <div class="gamebar"><div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div><div class="pill wordbrand">🔤 WORD CLASH</div>${timerHtml()}</div>
+        <div class="card wordsol">
+          <small>${T('wordWas')}</small>
+          <div class="wordboxes sol" style="--n:${R.n}">${[...R.w].map((ch, i) => `<span class="wbox on ok" style="animation-delay:${i * 0.06}s">${esc(ch)}</span>`).join('')}</div>
+          <p class="worddef small">${esc(R.def)}</p>
+        </div>
+        <div class="card results">
+          <div class="rrow head"><div class="rk">#</div><div class="ra"></div><div class="rn">${T('thPlayer')}</div><div class="rg">${T('drawTime')}</div><div class="rp">${T('thPoints')}</div><div class="rt">${T('thTotal')}</div></div>
+          ${rows || `<p class="hint">${T('nobody')}</p>`}
+        </div>
+        <div class="reveal-foot" id="revealFoot"></div>
+      </section>`;
+    renderRevealFooter();
+  }
+  function wordAwards(F, award, mostWins) {
+    const st = Object.entries(F.word || {});
+    const top = f => { const e = st.filter(([, s]) => f(s) > 0).sort((a, b) => f(b[1]) - f(a[1]))[0]; return e ? { pid: e[0], n: f(e[1]) } : null; };
+    const clean = top(s => s.clean), ok = top(s => s.ok), lett = top(s => s.letters);
+    return [
+      clean ? award('💎', T('wordCleanA'), clean, T('wordCleanX', { n: clean.n })) : '',
+      ok ? award('📚', T('wordOkA'), ok, T('wordOkX', { n: ok.n })) : '',
+      lett ? award('🔡', T('wordLetA'), lett, T('wordLetX', { n: lett.n })) : '',
       mostWins && mostWins.wins ? award('👑', T('king'), { pid: mostWins.pid }, T('kingText', { n: mostWins.wins })) : '',
     ].join('');
   }
