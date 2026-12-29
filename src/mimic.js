@@ -263,6 +263,28 @@
   }
 
   // ---------- Client ----------
+  // Aufnahmen der laufenden Partie zum Herunterladen: nur im Speicher dieses Geräts, weg beim Neuladen oder mit der nächsten Partie
+  let mimicRecs = [], mimicRecsFor = '';
+  const recMime = t => (/^audio\/(mp4|webm|ogg)\b/i.test(t || '') ? t : 'audio/webm');
+  function mimicRecsNew() {
+    const k = `${S.code}|${S.gid || 0}`; if (k === mimicRecsFor) return;
+    mimicRecsFor = k; mimicRecs.forEach(r => URL.revokeObjectURL(r.url)); mimicRecs = [];
+  }
+  function mimicRecAdd(id, blob) {
+    mimicRecsNew();
+    const q = S.q || S.reveal, p = pById(q?.actor), had = mimicRecs.find(r => r.id === id); if (had) return had.url;   // nach Neuverbindung kommt dieselbe noch einmal
+    const title = q ? mimicTitle(q) : '', ext = /mp4/i.test(blob.type) ? 'm4a' : /ogg/i.test(blob.type) ? 'ogg' : 'webm';
+    const file = `Mimic ${mimicRecs.length + 1} ${p?.name || ''} ${title}`.replace(/ı/g, 'i').replace(/ß/g, 'ss').normalize('NFD').replace(/\p{M}/gu, '')   // Umlaute und türkische Zeichen vertragen nicht alle Geräte im Dateinamen
+      .replace(/[^\p{L}\p{N} _-]+/gu, '').replace(/\s+/g, ' ').trim().slice(0, 80) + '.' + ext;
+    const r = { id, round: S.round, name: p?.name || '?', avatar: p?.avatar || '🎤', color: p?.color || '#fff', title, file, url: URL.createObjectURL(blob) };
+    mimicRecs.push(r); return r.url;
+  }
+  const mimicSaveBtn = r => `<a class="btn msave" href="${r.url}" download="${esc(r.file)}">⬇️ ${T('mimicSave')}</a>`;
+  // Liste: eine Runde (Auflösung) oder die ganze Partie (Ende und Lobby danach)
+  function mimicRecList(round) {
+    const l = mimicRecs.filter(r => (round ? r.round === round : true)); if (!l.length || !mimicRecsFor.startsWith(S.code + '|')) return '';
+    return `<div class="card mrecs"><h3>🎙️ ${T('mimicRecs')}</h3><div class="mrecl">${l.map(r => `<div class="mrec" style="--pc:${r.color}"><span>${r.avatar}</span><div><b>${esc(r.name)}</b><small>${esc(r.title)}</small></div>${mimicSaveBtn(r)}</div>`).join('')}</div>${round ? '' : `<small class="mhint">${T('mimicRecsHint')}</small>`}</div>`;
+  }
   const clips = {};
   function mimicClipIn(m) {
     if (!S || `${m.gid}|${m.r}` !== `${S.gid || 0}|${S.round}`) return;
@@ -271,7 +293,7 @@
     if (c.parts.filter(Boolean).length === c.n) {
       const bin = atob(c.parts.join('')), buf = new Uint8Array(bin.length);
       for (let k = 0; k < bin.length; k++) buf[k] = bin.charCodeAt(k);
-      G.mimicClip = URL.createObjectURL(new Blob([buf], { type: c.mime || 'audio/webm' }));
+      G.mimicClip = mimicRecAdd(m.id, new Blob([buf], { type: recMime(c.mime) }));
       mimicClipAudio(G.mimicClip);
       delete clips[m.id];
       Sound.pop(); toast('🎙️ ' + T('mimicClipNew'));
@@ -311,6 +333,7 @@
   }
   const isActor = () => S?.q?.actor === me.pid;
   function mountMimic(q, keep) {
+    mimicRecsNew();
     if (!keep) { G.mimicClip = null; G.mimicRate = null; G.vidOpen = null; mimicStopAll(); }
     const actor = pById(q.actor);
     app().innerHTML = `
@@ -343,6 +366,7 @@
     let html = `<div class="mcard"><small>${mine ? mt(q, 'mimicYouAct') : mt(q, 'mimicActing', { name: esc(actor?.name || '?') })}</small>
       ${q.art ? `<img class="mart" src="${esc(q.art)}" alt="">` : `<div class="mc-e">${meme?.e || '🎤'}</div>`}
       <b class="mc-title">${esc(mimicTitle(q))}</b>${meme ? `<b class="mc-line">${esc(memeLine(meme))}</b>` : ''}<span class="mc-task">${T(meme && !meme.song ? 'mimicSingTaskM' : meme ? 'mimicSingTaskMS' : 'mimicSingTask')}</span></div>`;
+    const myRec = mimicRecs.filter(r => r.round === S.round).pop();
     if (mine) {
       html += q.step === 'act' ? `
         <div class="mbtns2">
@@ -351,10 +375,11 @@
           <button class="btn primary" id="mimicDone">✅ ${T('mimicDone')}</button>
           ${q.skips < 1 ? `<button class="btn" id="mimicSkip" ${q.busy || G.rec ? 'disabled' : ''}>🔄 ${mt(q, 'mimicSkip')}</button>` : ''}
         </div>
-        <small class="mhint">${G.rec ? mt(q, 'mimicRecOn') : q.clip ? T('mimicClipSent', { n: q.clip }) : mt(q, 'mimicActHint')}</small>`
-        : `<p class="mhint"><span class="dots"><i></i><i></i><i></i></span> ${T('mimicBeingRated', { n: q.rated.length, m: nRaters })}</p>`;
+        <small class="mhint">${G.rec ? mt(q, 'mimicRecOn') : q.clip ? T('mimicClipSent', { n: q.clip }) : mt(q, 'mimicActHint')}</small>
+        ${myRec ? mimicSaveBtn(myRec) : ''}<small class="mhint">ℹ️ ${T('mimicSaveNote')}</small>`
+        : `<p class="mhint"><span class="dots"><i></i><i></i><i></i></span> ${T('mimicBeingRated', { n: q.rated.length, m: nRaters })}</p>${myRec ? mimicSaveBtn(myRec) : ''}`;
     } else {
-      if (G.mimicClip) html += `<div class="mclip"><button class="btn ${clipOn ? '' : 'primary'}" id="mimicPlay">${clipOn ? `⏹️ ${T('mimicClipStop')}` : `▶️ ${T('mimicPlay')}`}</button><div class="mclipbar"><i id="mclipBar"></i></div></div>`;
+      if (G.mimicClip) html += `<div class="mclip"><button class="btn ${clipOn ? '' : 'primary'}" id="mimicPlay">${clipOn ? `⏹️ ${T('mimicClipStop')}` : `▶️ ${T('mimicPlay')}`}</button><div class="mclipbar"><i id="mclipBar"></i></div>${myRec ? mimicSaveBtn(myRec) : ''}</div>`;
       else if (q.step === 'act') html += `<p class="mhint">${mt(q, 'mimicLiveHint')}</p>`;
       if (q.audio && q.step === 'act' && !clipOn) html += MA.bgOk === false ? `<small class="mhint">${T('mimicBgNo')}</small>`
         : `<button class="btn mbg" id="mimicBg">${bgOn ? `🔇 ${T('mimicBgOff')}` : `🎵 ${T('mimicBgOn')}`}</button>`;
@@ -411,6 +436,7 @@
         if (S?.q?.id !== qid) return;
         if (!n || n > 120) { toast('🎙️ ' + T('mimicNoMic')); mimicRender(true); return done(); }
         for (let k = 0; k < n; k++) send({ t: 'guess', a: 'clip', id, i: k, n, ms, mime: blob.type, data: b64.slice(k * MIMIC_CHUNK, (k + 1) * MIMIC_CHUNK) });
+        mimicRecAdd(id, new Blob(chunks, { type: recMime(blob.type) }));
         done(); toast('🎙️ ' + T('mimicSent')); mimicRender(true);
       };
       rec._q = qid; rec.start(); G.rec = mimicMic = rec; Sound.pop();
@@ -445,6 +471,7 @@
           ${R.n ? `<p class="mhint">${mt(R, 'mimicVerdict')[Math.max(0, Math.round(R.avg) - 1)]}</p>` : ''}
           ${meme ? `<a class="btn memelink" href="${ytLink(meme)}" target="_blank" rel="noopener">🎬 ${T('memeOriginal')} ↗</a>` : ''}
         </div>
+        ${mimicRecList(S.round)}
         <div class="card results">
           <div class="rrow head"><div class="rk"></div><div class="ra"></div><div class="rn">${T('thPlayer')}</div><div class="rg">${T('mimicRating')}</div><div class="rp">${T('thPoints')}</div><div class="rt">${T('thTotal')}</div></div>
           ${rows}

@@ -1278,6 +1278,11 @@ body.deep-app .bg i:nth-child(3) { background: #5fe0ef; opacity: .16; }
 .deepmiss { display: grid; gap: 8px; padding: 14px; text-align: center; } .deepmiss small { color: var(--muted); font-weight: 700; }
 .gamebar .deepbrand { } @media (max-width: 560px) { .gamebar .deepbrand { display: none; } }
 
+.btn.msave { color: var(--text); padding: 9px 14px; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.final .mrecs { margin-top: 18px; }
+.mrecs { display: grid; gap: 10px; grid-column: 1 / -1; } .mrecs h3 { margin: 0; } .mrecl { display: grid; gap: 8px; max-height: 330px; overflow-y: auto; }
+.mrec { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 10px; padding: 8px 10px; border-radius: 12px; background: color-mix(in srgb, var(--pc) 12%, transparent); text-align: left; } .mrec > span { font-size: 22px; }
+.mrec b, .mrec small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .mrec small { color: var(--muted); font-size: 13px; }
 .mclipbar { width: min(100%, 320px); height: 6px; border-radius: 99px; background: rgba(255,255,255,.12); overflow: hidden; }
 .mclipbar i { display: block; height: 100%; width: 0; background: var(--grad); transition: width .25s linear; }
 

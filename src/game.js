@@ -1753,6 +1753,7 @@
             }).join('')}</div>
             <p class="hint">${T('teamHint')}</p>
           </div>` : ''}
+          ${mimicRecList()}
           <div class="card settings">
             <div class="card-head"><h3>${T('settings')}</h3>${host ? '' : `<span class="count">${T('hostOnly')}</span>`}</div>
             ${appSwitch}
@@ -2554,6 +2555,7 @@
           </div>
           <div class="card"><h3>${T('awards')}</h3>${awards || `<p class="hint">${T('noAwards')}</p>`}</div>
         </div>
+        ${S.settings.app === 'mimic' ? mimicRecList() : ''}
         <div class="lobby-cta">
           ${isHost() ? `<button class="btn primary huge" id="againBtn">${T('again')}</button>` : `<div class="waiting">${T('waitRematch')}</div>`}
         </div>
