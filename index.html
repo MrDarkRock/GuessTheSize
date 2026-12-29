@@ -959,8 +959,14 @@ input[type=range]:disabled { filter: grayscale(.7); opacity: .6; cursor: default
 .reactbar { align-items: center; }
 .reactbar.blocked button[data-r] { opacity: .25; pointer-events: none; filter: grayscale(1); }
 .reactwait { position: absolute; left: 50%; bottom: calc(100% + 8px); transform: translateX(-50%); white-space: nowrap; background: var(--bad); color: #fff; font-weight: 700; font-size: 13px; padding: 4px 12px; border-radius: 99px; }
-.chatbtn { position: relative; border-left: 1px solid var(--card-b) !important; border-radius: 50% !important; }
-.chatbtn i { position: absolute; top: 0; right: -2px; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 99px; background: var(--acc1); color: #fff; font: 700 11px/18px var(--body); font-style: normal; }
+.reactbar { max-width: calc(100vw - 16px); }
+.rscroll { display: flex; gap: inherit; min-width: 0; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.rscroll::-webkit-scrollbar { display: none; }
+.rscroll button { flex: 0 0 auto; }
+@media (hover: hover) { .rscroll { overflow: visible; } }
+.reactbar .chatbtn { position: relative; flex: 0 0 auto; width: auto; padding: 0 14px; border-radius: 99px; background: linear-gradient(90deg, var(--acc1), var(--acc2)); color: #14102e; font: 800 15px/1 var(--body); white-space: nowrap; }
+.reactbar .chatbtn:hover { background: linear-gradient(90deg, var(--acc1), var(--acc2)); transform: scale(1.04); }
+.chatbtn i { position: absolute; top: -7px; right: -3px; border: 2px solid #12153a; box-sizing: content-box; min-width: 18px; height: 18px; padding: 0 4px; border-radius: 99px; background: var(--acc1); color: #fff; font: 700 11px/18px var(--body); font-style: normal; }
 .chatbox { position: fixed; right: 16px; bottom: 78px; width: min(340px, calc(100vw - 32px)); max-height: min(420px, 55vh); display: flex; flex-direction: column; z-index: 45;
   background: rgba(18, 21, 58, .97); border: 1px solid var(--card-b); border-radius: 18px; box-shadow: 0 16px 40px rgba(0, 0, 0, .5); animation: popin .2s; }
 .chathead { display: flex; align-items: center; justify-content: space-between; padding: 8px 10px 8px 16px; border-bottom: 1px solid var(--card-b); }
@@ -1010,6 +1016,9 @@ input[type=range]:disabled { filter: grayscale(.7); opacity: .6; cursor: default
   .reactbar button { width: 34px; height: 34px; font-size: 19px; }
   .reactbar { gap: 3px; padding: 5px; }
   .chatbox { right: 8px; left: 8px; width: auto; bottom: 66px; }
+  .chatbox.mini .chatlist, .chatbox.kb .chatlist { min-height: 0; max-height: 92px; }
+  .chatbox.mini .chathead { padding: 3px 6px 3px 14px; }
+  .reactbar .chatbtn { padding: 0 11px; font-size: 13px; }
   .chatpeek { bottom: 66px; }
   .ticks span { font-size: 10.5px; }
   .ticks span:not(:first-child):not(:last-child):not(:nth-child(4)) { display: none; }
@@ -2013,6 +2022,13 @@ input[type=range].snhue { background: linear-gradient(90deg, hsl(0 72% 52%), hsl
 .snlampwrap { display: grid; place-items: center; min-height: 230px; }
 .snlamp { width: 170px; height: 170px; border-radius: 50%; border: 3px solid var(--card-b); background: rgba(255, 255, 255, .05); font-size: 74px; line-height: 1; touch-action: none; filter: grayscale(1) brightness(.6); }
 .snlamp.on { filter: none; background: #ffe27a; border-color: #fff3c0; box-shadow: 0 0 90px rgba(255, 220, 90, .75); }
+.sndrum { width: 190px; height: 190px; border-radius: 50%; border: 5px solid #ffc93c; background: radial-gradient(circle, #fff3dc 0 58%, #c8321f 60%); font-size: 78px; line-height: 1; touch-action: none; }
+.sndrum:disabled { opacity: 1; }
+.sndrum.hit { animation: sndrum .16s ease-out; }
+@keyframes sndrum { 0% { transform: scale(1.12); box-shadow: 0 0 60px rgba(255, 201, 60, .8); } 100% { transform: scale(1); box-shadow: none; } }
+.sndots { display: flex; gap: 10px; justify-content: center; }
+.sndots i { width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--card-b); }
+.sndots i.on { background: #ffc93c; border-color: #ffc93c; }
 .snwave { display: flex; align-items: center; justify-content: center; gap: 10px; height: 130px; }
 .snwave i { width: 14px; height: 100%; border-radius: 99px; background: var(--grad); transform-origin: center; animation: snwave .7s ease-in-out infinite alternate; animation-duration: calc(.95s / var(--k, 1.4) / var(--k, 1.4)); }
 .snwave i:nth-child(2n) { animation-delay: -.3s; } .snwave i:nth-child(3n) { animation-delay: -.5s; }
@@ -2034,7 +2050,7 @@ input[type=range].snhue { background: linear-gradient(90deg, hsl(0 72% 52%), hsl
 .sntones .btn { max-width: 100%; overflow: hidden; text-overflow: ellipsis; padding: 9px 14px; font-size: 14px; }
 @media (max-width: 760px) { .snarena { min-height: max(380px, calc(100dvh - 230px)); } }
 @media (max-width: 560px) { .snbody { padding: 16px 14px; gap: 14px; } .snlamp { width: 150px; height: 150px; font-size: 64px; } }
-@media (max-height: 560px) { .snarena { min-height: 0; } .snbody { gap: 10px; padding: 12px; } .snstage { min-height: 0; } .snlampwrap { min-height: 0; } .snlamp { width: 120px; height: 120px; font-size: 50px; } .snnow { min-height: 60px; } .snwave { height: 70px; } .snbig { font-size: 48px; } }
+@media (max-height: 560px) { .snarena { min-height: 0; } .snbody { gap: 10px; padding: 12px; } .snstage { min-height: 0; } .snlampwrap { min-height: 0; } .snlamp, .sndrum { width: 120px; height: 120px; font-size: 50px; } .snnow { min-height: 60px; } .snwave { height: 70px; } .snbig { font-size: 48px; } }
 /* Startseite: einzelnes letztes Spiel in zwei Spalten über die ganze Breite */
 @media (max-width: 1100px) { .apps > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (max-width: 760px) { .seg.apps-seg > :last-child:nth-child(odd) { grid-column: 1 / -1; } }
@@ -2254,7 +2270,7 @@ window.I18N = (() => {
       qprompt: { flaggen: 'Welches Land hat diese Flagge?', logos: 'Welche Marke ist das?', autos: 'Welche Automarke ist das?', fussball: 'Welcher Verein ist das?', diziler: 'Welche Serie oder welcher Film?', yabanci: 'Welche Serie oder welcher Film?', orte: 'Welche Sehenswürdigkeit ist das?', tuerkei: 'Welcher Ort in der Türkei ist das?', muzik_int: 'Welcher Song läuft?', muzik_tr: 'Welches Lied läuft?' },
       quizHint: 'Tippe die Antwort ein, auf Deutsch oder Türkisch. Kleine Tippfehler sind ok, Versuche unbegrenzt.',
       quizInput: 'Antwort eintippen …', quizSend: 'Raten', quizHintLbl: 'Tipp', thTime: 'Zeit',
-      quizFoundOther: '{who} hat es!', quizClose: '🔥 nah dran', chatTitle: '💬 Chat', quizCloseOther: 'ganz nah dran …', rejVersionHost: 'Der Host hat eine ältere Spielversion. Der Host muss die Seite neu laden und den Raum neu erstellen.', rejVersion: 'Du hast eine andere Spielversion als der Host. Bitte lade die Seite neu (ggf. Browser-Cache leeren) und tritt erneut bei.', noRounds: 'Für diese Auswahl gibt es keine Runden.',
+      quizFoundOther: '{who} hat es!', quizClose: '🔥 nah dran', chatTitle: '💬 Chat', chatBtn: 'Chat', quizCloseOther: 'ganz nah dran …', rejVersionHost: 'Der Host hat eine ältere Spielversion. Der Host muss die Seite neu laden und den Raum neu erstellen.', rejVersion: 'Du hast eine andere Spielversion als der Host. Bitte lade die Seite neu (ggf. Browser-Cache leeren) und tritt erneut bei.', noRounds: 'Für diese Auswahl gibt es keine Runden.',
       rxJackShowSub: 'auf die Hundertstel genau: {t} Sekunden!', rxJackClose: 'Weiter 🏆', rxJackLines: ['Hundertstel-genau. Der Rest kann nach Hause gehen. 🏠', 'Diese Präzision ist nicht von dieser Welt. 👽', 'Schweizer Uhrwerk? Nein, {name}! ⌚', 'Alle anderen gerade: 😐😐😐', 'Ab heute heißt die Stoppuhr {name}. ⏱️', 'Bitte Doping-Test machen. 🧪'],
       rxJackTitle: 'JACKPOT!', rxJackText: '{name} hat genau {t} gestoppt und gewinnt das ganze Spiel!', rxJackWin: '{name} gewinnt per Jackpot!', rxJackAward: 'Jackpot', rxJackAwardX: 'stoppte auf die Hundertstel genau: {t}',
       sceneLoading: '🎬 Poster werden geladen …', sceneHint: 'Schau dir das Poster und die Hinweise an und tippe die richtige Antwort. Nur ein Versuch, je schneller desto mehr Punkte.',
@@ -2403,9 +2419,9 @@ window.I18N = (() => {
         '👆 <b>Tipp-Marathon</b>: 6 Sekunden lang so oft tippen wie möglich.',
         '🏆 Bis 1000 Punkte pro Runde, der Beste der Runde +100. Die Zeit misst jedes Handy selbst, also fair auch bei schlechtem Netz.',
       ],
-      snTagline: 'Zehn Tests für Auge, Ohr und Zeitgefühl. Alle bekommen dieselbe Aufgabe, danach seht ihr, wer wie weit daneben lag.<br><b>Kein Wissen nötig, nur gute Sinne. 2 bis 10 Spieler.</b>',
+      snTagline: 'Sechzehn Tests für Auge, Ohr und Zeitgefühl. Alle bekommen dieselbe Aufgabe, danach seht ihr, wer wie weit daneben lag.<br><b>Kein Wissen nötig, nur gute Sinne. 2 bis 10 Spieler.</b>',
       snPick: 'Sinnestests',
-      snGames: { mix: 'Gelbanteil', farbe: 'Farbgedächtnis', ton: 'Tonsuche', dauer: 'Lampendauer', ort: 'Wo lag es?', balance: 'Balance', gerade: 'Bild gerade hängen', cay: 'Çay einschenken', tunnel: 'Dolmuş im Tunnel', faden: 'Fadenlänge' },
+      snGames: { mix: 'Gelbanteil', farbe: 'Farbgedächtnis', ton: 'Tonsuche', dauer: 'Lampendauer', ort: 'Wo lag es?', balance: 'Balance', gerade: 'Bild gerade hängen', cay: 'Çay einschenken', tunnel: 'Dolmuş im Tunnel', faden: 'Fadenlänge', takt: 'Im Takt bleiben', pizza: 'Pizza teilen', schafe: 'Schafe schätzen', melone: 'Melonengröße', ball: 'Wo landet der Ball?', wand: 'Hinter der Wand' },
       snHelp: {
         mix: 'Gleich siehst du kurz <b>gelbe und blaue Punkte</b>. Wie viel Prozent waren gelb?',
         farbe: 'Merk dir die <b>Farbe</b>. Danach mischst du sie aus dem Kopf nach.',
@@ -2417,15 +2433,21 @@ window.I18N = (() => {
         cay: 'Füll <b>{p} %</b> des Glases, gemessen an der <b>Menge</b>, nicht an der Höhe. Zurückschütten geht nicht!',
         tunnel: 'Der Dolmuş fährt gleich schnell durch den Tunnel. Tippe, wenn er <b>vorne herauskommt</b>.',
         faden: 'Mach den grünen Strich <b>so lang wie den Faden</b>, wenn man ihn gerade zieht.',
+        takt: 'Hör und schau auf die Trommel. Klopf danach <b>im selben Tempo</b> weiter, 7 Schläge lang.',
+        pizza: 'Schneide genau <b>{p} %</b> der Pizza ab. Wie viel dein Stück hat, steht nirgends: Augenmaß zählt.',
+        schafe: 'Eine Herde taucht kurz auf. <b>Wie viele Schafe</b> waren es? Zum Zählen reicht die Zeit nicht.',
+        melone: 'Merk dir, <b>wie groß</b> die Melone ist. Danach stellst du die Größe aus dem Kopf ein.',
+        ball: 'Der Ball fliegt los und <b>verschwindet in der Luft</b>. Wo kommt er auf dem Boden auf?',
+        wand: 'Ein gerader Strich läuft <b>hinter der Wand</b> durch. Schieb das rechte Stück dorthin, wo er wieder herauskommt.',
       },
-      snLook: { mix: 'Wie viel ist gelb?', farbe: 'Merk dir die Farbe', ton: 'Hör genau hin', dauer: 'Wie lange leuchtet sie?', ort: 'Merk dir, was wo liegt' },
-      snAsk: { mix: 'Wie viel Prozent waren gelb?', farbe: 'Misch die Farbe nach', ton: 'Finde den Ton wieder', dauer: 'Genauso lange gedrückt halten', ort: 'Wo lag {e}?', balance: 'Wo muss die Stütze hin?', gerade: 'Häng das Bild gerade', cay: 'Füll {p} % der Menge ein', tunnel: 'Tippe, wenn er herauskommt', faden: 'Wie lang ist der Faden?' },
+      snLook: { mix: 'Wie viel ist gelb?', farbe: 'Merk dir die Farbe', ton: 'Hör genau hin', dauer: 'Wie lange leuchtet sie?', ort: 'Merk dir, was wo liegt', takt: 'Merk dir das Tempo', schafe: 'Wie viele Schafe?', melone: 'Merk dir die Größe', ball: 'Verfolge den Ball' },
+      snAsk: { mix: 'Wie viel Prozent waren gelb?', farbe: 'Misch die Farbe nach', ton: 'Finde den Ton wieder', dauer: 'Genauso lange gedrückt halten', ort: 'Wo lag {e}?', balance: 'Wo muss die Stütze hin?', gerade: 'Häng das Bild gerade', cay: 'Füll {p} % der Menge ein', tunnel: 'Tippe, wenn er herauskommt', faden: 'Wie lang ist der Faden?', takt: 'Klopf {n}-mal im selben Tempo', pizza: 'Schneide {p} % ab', schafe: 'Wie viele Schafe waren es?', melone: 'Wie groß war sie?', ball: 'Wo landet der Ball?', wand: 'Wo kommt der Strich heraus?' },
       snOk: 'Festlegen', snPour: 'Halten zum Einschenken', snNow: 'JETZT!', snHue: 'Farbton', snLight: 'Helligkeit', snUnmute: '🔊 Ton einschalten',
       snIn: 'Ist drin!', snMissed: 'Zeit abgelaufen', snWait: 'Warte auf die anderen …', snOrig: 'Original',
       snOff: '{n} % daneben', snNone: 'keine Antwort', snOffCol: 'Farbe {h}°, Licht {l}', snSemi: '{n} Halbtöne',
-      snTrueMix: '{p} % gelb ({k} von {n})', snTrueCay: '{p} % der Menge',
-      snEnds: { mix: ['zu wenig', 'zu viel'], ton: ['zu tief', 'zu hoch'], dauer: ['zu kurz', 'zu lang'], balance: ['zu weit links', 'zu weit rechts'], gerade: ['links gekippt', 'rechts gekippt'], cay: ['zu wenig', 'zu viel'], tunnel: ['zu früh', 'zu spät'], faden: ['zu kurz', 'zu lang'] },
-      snAward: { mix: 'Goldauge', farbe: 'Farbmeister', ton: 'Goldenes Ohr', dauer: 'Innere Uhr', ort: 'Fotogedächtnis', balance: 'Waagemeister', gerade: 'Lebende Wasserwaage', cay: 'Çaycı des Abends', tunnel: 'Tunnelblick', faden: 'Augenmaß' },
+      snTrueMix: '{p} % gelb ({k} von {n})', snTrueCay: '{p} % der Menge', snTruePizza: '{p} % der Pizza', snTrueSheep: '{n} Schafe',
+      snEnds: { mix: ['zu wenig', 'zu viel'], ton: ['zu tief', 'zu hoch'], dauer: ['zu kurz', 'zu lang'], balance: ['zu weit links', 'zu weit rechts'], gerade: ['links gekippt', 'rechts gekippt'], cay: ['zu wenig', 'zu viel'], tunnel: ['zu früh', 'zu spät'], faden: ['zu kurz', 'zu lang'], takt: ['zu schnell', 'zu langsam'], pizza: ['zu klein', 'zu groß'], schafe: ['zu wenig', 'zu viel'], melone: ['zu klein', 'zu groß'], ball: ['zu kurz', 'zu weit'], wand: ['zu hoch', 'zu tief'] },
+      snAward: { mix: 'Goldauge', farbe: 'Farbmeister', ton: 'Goldenes Ohr', dauer: 'Innere Uhr', ort: 'Fotogedächtnis', balance: 'Waagemeister', gerade: 'Lebende Wasserwaage', cay: 'Çaycı des Abends', tunnel: 'Tunnelblick', faden: 'Augenmaß', takt: 'Metronom', pizza: 'Pizzabäcker', schafe: 'Oberhirte', melone: 'Marktprofi', ball: 'Torwartinstinkt', wand: 'Röntgenblick' },
       snRules: [
         '👁️ Jede Runde testet einen anderen Sinn. Vorher gibt es eine kurze Anleitung und einen Countdown.',
         '🤝 Alle bekommen genau dieselbe Aufgabe. In der Auflösung seht ihr alle Schätzungen nebeneinander.',
@@ -2564,7 +2586,7 @@ window.I18N = (() => {
       qprompt: { flaggen: 'Bu bayrak hangi ülkenin?', logos: 'Bu hangi marka?', autos: 'Bu hangi otomobil markası?', fussball: 'Bu hangi kulüp?', diziler: 'Hangi dizi ya da film?', yabanci: 'Hangi dizi ya da film?', orte: 'Burası neresi?', tuerkei: 'Türkiye’de burası neresi?', muzik_int: 'Hangi şarkı çalıyor?', muzik_tr: 'Hangi şarkı çalıyor?' },
       quizHint: 'Cevabı Türkçe ya da Almanca yaz. Küçük yazım hataları sorun değil, deneme hakkı sınırsız.',
       quizInput: 'Cevabını yaz …', quizSend: 'Tahmin et', quizHintLbl: 'İpucu', thTime: 'Süre',
-      quizFoundOther: '{who} buldu!', quizClose: '🔥 çok yakın', chatTitle: '💬 Sohbet', quizCloseOther: 'çok yakın …', rejVersionHost: 'Oda sahibinde oyunun eski sürümü var. Oda sahibi sayfayı yenileyip odayı yeniden kurmalı.', rejVersion: 'Oyun sürümün oda sahibininkinden farklı. Lütfen sayfayı yenile (gerekirse önbelleği temizle) ve tekrar katıl.', noRounds: 'Bu seçim için tur yok.',
+      quizFoundOther: '{who} buldu!', quizClose: '🔥 çok yakın', chatTitle: '💬 Sohbet', chatBtn: 'Sohbet', quizCloseOther: 'çok yakın …', rejVersionHost: 'Oda sahibinde oyunun eski sürümü var. Oda sahibi sayfayı yenileyip odayı yeniden kurmalı.', rejVersion: 'Oyun sürümün oda sahibininkinden farklı. Lütfen sayfayı yenile (gerekirse önbelleği temizle) ve tekrar katıl.', noRounds: 'Bu seçim için tur yok.',
       rxJackShowSub: 'salisesine kadar: {t} saniye!', rxJackClose: 'Devam 🏆', rxJackLines: ['Salisesine kadar! Diğerleri eve gidebilir. 🏠', 'Bu hassasiyet bu dünyadan değil. 👽', 'İsviçre saati mi? Hayır, {name}! ⌚', 'Diğerlerinin şu anki hâli: 😐😐😐', 'Bugünden itibaren kronometrenin adı {name}. ⏱️', 'Doping testi lazım. 🧪'],
       rxJackTitle: 'JACKPOT!', rxJackText: '{name} tam {t} durdurdu ve oyunun tamamını kazandı!', rxJackWin: '{name} jackpot ile kazandı!', rxJackAward: 'Jackpot', rxJackAwardX: 'salisesine kadar tutturdu: {t}',
       sceneLoading: '🎬 Kapak resimleri yükleniyor …', sceneHint: 'Kapak resmine ve ipuçlarına bak, doğru cevaba dokun. Tek hakkın var, ne kadar hızlıysan o kadar puan.',
@@ -2713,9 +2735,9 @@ window.I18N = (() => {
         '👆 <b>Dokunma maratonu</b>: 6 saniye boyunca olabildiğince çok dokun.',
         '🏆 Tur başına en fazla 1000 puan, turun en iyisi +100. Süreyi her telefon kendisi ölçer, kötü internette de adil.',
       ],
-      snTagline: 'Göz, kulak ve zaman hissi için on test. Herkes aynı görevi alır, sonra kimin ne kadar yanıldığını görürsünüz.<br><b>Bilgi gerekmez, keskin duyular yeter. 2 ila 10 oyuncu.</b>',
+      snTagline: 'Göz, kulak ve zaman hissi için on altı test. Herkes aynı görevi alır, sonra kimin ne kadar yanıldığını görürsünüz.<br><b>Bilgi gerekmez, keskin duyular yeter. 2 ila 10 oyuncu.</b>',
       snPick: 'Duyu testleri',
-      snGames: { mix: 'Sarı oranı', farbe: 'Renk hafızası', ton: 'Sesi bul', dauer: 'Lamba süresi', ort: 'Neredeydi?', balance: 'Denge', gerade: 'Tabloyu düzelt', cay: 'Çay doldur', tunnel: 'Tüneldeki dolmuş', faden: 'İpin boyu' },
+      snGames: { mix: 'Sarı oranı', farbe: 'Renk hafızası', ton: 'Sesi bul', dauer: 'Lamba süresi', ort: 'Neredeydi?', balance: 'Denge', gerade: 'Tabloyu düzelt', cay: 'Çay doldur', tunnel: 'Tüneldeki dolmuş', faden: 'İpin boyu', takt: 'Ritmi tut', pizza: 'Pizzayı böl', schafe: 'Kaç koyun?', melone: 'Karpuz boyu', ball: 'Top nereye düşer?', wand: 'Duvarın arkası' },
       snHelp: {
         mix: 'Birazdan kısa süre <b>sarı ve mavi noktalar</b> göreceksin. Yüzde kaçı sarıydı?',
         farbe: '<b>Rengi</b> aklında tut. Sonra aynı rengi ezberden ayarla.',
@@ -2727,15 +2749,21 @@ window.I18N = (() => {
         cay: 'Bardağın <b>%{p}</b> kadarını doldur. Yükseklik değil, <b>miktar</b> önemli. Geri dökmek yok!',
         tunnel: 'Dolmuş tünelde aynı hızla gidiyor. <b>Ön tarafı çıktığı anda</b> dokun.',
         faden: 'Yeşil çizgiyi, ip <b>dümdüz çekilse ne kadar olursa</b> o uzunluğa getir.',
+        takt: 'Davulu dinle ve izle. Sonra <b>aynı hızda</b> 7 kez vurarak devam et.',
+        pizza: 'Pizzanın tam <b>%{p}</b> kadarını kes. Kestiğin dilimin yüzdesi yazmaz, gözüne güven.',
+        schafe: 'Bir sürü kısa süre görünecek. <b>Kaç koyun</b> vardı? Tek tek saymaya vakit yetmez.',
+        melone: 'Karpuzun <b>ne kadar büyük</b> olduğunu aklında tut. Sonra boyunu ezberden ayarla.',
+        ball: 'Top havalanıp <b>havada kaybolacak</b>. Yere nerede düşer?',
+        wand: 'Düz bir çizgi <b>duvarın arkasından</b> geçiyor. Sağdaki parçayı çizginin çıkacağı yere kaydır.',
       },
-      snLook: { mix: 'Ne kadarı sarı?', farbe: 'Rengi aklında tut', ton: 'Dikkatle dinle', dauer: 'Ne kadar yanıyor?', ort: 'Ne nerede, aklında tut' },
-      snAsk: { mix: 'Yüzde kaçı sarıydı?', farbe: 'Aynı rengi ayarla', ton: 'Aynı sesi bul', dauer: 'Aynı süre basılı tut', ort: '{e} neredeydi?', balance: 'Destek nereye gelmeli?', gerade: 'Tabloyu düzelt', cay: 'Miktarın %{p} kadarını doldur', tunnel: 'Çıktığı anda dokun', faden: 'İpin boyu ne kadar?' },
+      snLook: { mix: 'Ne kadarı sarı?', farbe: 'Rengi aklında tut', ton: 'Dikkatle dinle', dauer: 'Ne kadar yanıyor?', ort: 'Ne nerede, aklında tut', takt: 'Ritmi aklında tut', schafe: 'Kaç koyun var?', melone: 'Boyunu aklında tut', ball: 'Topu takip et' },
+      snAsk: { mix: 'Yüzde kaçı sarıydı?', farbe: 'Aynı rengi ayarla', ton: 'Aynı sesi bul', dauer: 'Aynı süre basılı tut', ort: '{e} neredeydi?', balance: 'Destek nereye gelmeli?', gerade: 'Tabloyu düzelt', cay: 'Miktarın %{p} kadarını doldur', tunnel: 'Çıktığı anda dokun', faden: 'İpin boyu ne kadar?', takt: 'Aynı hızda {n} kez vur', pizza: 'Pizzanın %{p} kadarını kes', schafe: 'Kaç koyun vardı?', melone: 'Ne kadar büyüktü?', ball: 'Top nereye düşer?', wand: 'Çizgi nereden çıkar?' },
       snOk: 'Onayla', snPour: 'Doldurmak için basılı tut', snNow: 'ŞİMDİ!', snHue: 'Renk tonu', snLight: 'Açıklık', snUnmute: '🔊 Sesi aç',
       snIn: 'Tamamdır!', snMissed: 'Süre doldu', snWait: 'Diğerleri bekleniyor …', snOrig: 'Asıl',
       snOff: '%{n} uzakta', snNone: 'cevap yok', snOffCol: 'Renk {h}°, ışık {l}', snSemi: '{n} yarım ses',
-      snTrueMix: '%{p} sarı ({n} noktadan {k})', snTrueCay: 'miktarın %{p} kadarı',
-      snEnds: { mix: ['az', 'çok'], ton: ['pes', 'tiz'], dauer: ['kısa', 'uzun'], balance: ['fazla sol', 'fazla sağ'], gerade: ['sola yatık', 'sağa yatık'], cay: ['az', 'çok'], tunnel: ['erken', 'geç'], faden: ['kısa', 'uzun'] },
-      snAward: { mix: 'Altın göz', farbe: 'Renk ustası', ton: 'Altın kulak', dauer: 'İç saat', ort: 'Fotoğrafik hafıza', balance: 'Terazi ustası', gerade: 'Canlı su terazisi', cay: 'Gecenin çaycısı', tunnel: 'Tünel ustası', faden: 'Göz kararı ustası' },
+      snTrueMix: '%{p} sarı ({n} noktadan {k})', snTrueCay: 'miktarın %{p} kadarı', snTruePizza: 'pizzanın %{p} kadarı', snTrueSheep: '{n} koyun',
+      snEnds: { mix: ['az', 'çok'], ton: ['pes', 'tiz'], dauer: ['kısa', 'uzun'], balance: ['fazla sol', 'fazla sağ'], gerade: ['sola yatık', 'sağa yatık'], cay: ['az', 'çok'], tunnel: ['erken', 'geç'], faden: ['kısa', 'uzun'], takt: ['hızlı', 'yavaş'], pizza: ['küçük', 'büyük'], schafe: ['az', 'çok'], melone: ['küçük', 'büyük'], ball: ['kısa', 'uzun'], wand: ['yukarıda', 'aşağıda'] },
+      snAward: { mix: 'Altın göz', farbe: 'Renk ustası', ton: 'Altın kulak', dauer: 'İç saat', ort: 'Fotoğrafik hafıza', balance: 'Terazi ustası', gerade: 'Canlı su terazisi', cay: 'Gecenin çaycısı', tunnel: 'Tünel ustası', faden: 'Göz kararı ustası', takt: 'Canlı metronom', pizza: 'Pizza ustası', schafe: 'Baş çoban', melone: 'Karpuz ustası', ball: 'Kaleci içgüdüsü', wand: 'Röntgen göz' },
       snRules: [
         '👁️ Her tur başka bir duyuyu sınar. Önce kısa bir açıklama ve geri sayım var.',
         '🤝 Herkes birebir aynı görevi alır. Sonuçta bütün tahminleri yan yana görürsünüz.',
@@ -18088,7 +18116,7 @@ window.__launchGate = (() => {
   const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch { /* privater Modus */ } return ''; };
   const MAX_PLAYERS = 10;
   const INTRO_MS = 1800;
-  const BUILD = '6acbc0cb47';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
+  const BUILD = 'e4a484048d';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
   const REVEAL_MS = 22000;
   const HIT = Math.log10(1.05);       // Volltreffer: max. 5 % daneben
   const JOKER_MIN = 700;              // Joker gewinnt ab 700 Grundpunkten (≈ Faktor 2)
@@ -18448,7 +18476,7 @@ window.__launchGate = (() => {
   // Zwei Spiele auf einer Seite: Size Clash (Quiz) und Geo Clash (Street View)
   const APP_DEF = { size: { app: 'size', rounds: 10, time: 25 }, geo: { app: 'geo', rounds: 5, time: 120 }, reflex: { app: 'reflex', rounds: 7, time: 30 }, spy: { app: 'spy', rounds: 5, time: 30, teams: 0 },
     hit: { app: 'hit', rounds: 10, time: 25 }, price: { app: 'price', rounds: 10, time: 25 }, mimic: { app: 'mimic', time: 60, teams: 0, mimicpass: 1 }, deep: { app: 'deep', rounds: 7, time: 25 }, draw: { app: 'draw', time: 80, teams: 0, drawpass: 1 }, word: { app: 'word', rounds: 14, time: 45 }, sense: { app: 'sense', rounds: 10, time: 25 } };
-  const APPS = ['size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word', 'price', 'mimic', 'deep', 'sense'];
+  const APPS = ['sense', 'deep', 'mimic', 'size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word', 'price'];   // Reihenfolge auf Startseite und in der Lobby: neue Spiele zuerst
   const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'], price: ['🏷️', 'PRICE'], mimic: ['🎤', 'MIMIC'], deep: ['🦐', 'TIEFGANG', 'TIEFGANG'], sense: ['👁️', 'SENSE'] };
   // Anzeigename: meist „X CLASH“, eigene Spiele behalten ihren Namen
   const appName = a => APP_UI[a][2] || `${APP_UI[a][1]} CLASH`;
@@ -18537,6 +18565,7 @@ window.__launchGate = (() => {
       p.lastAct = p.seen = Date.now(); p.away = false;
       conn.send({ t: 'welcome', pid });
       publish();
+      if (H.chat?.length) sendTo(pid, { t: 'chatLog', log: H.chat });
       if (H.phase === 'question' && H.q?.type === 'spy') spySecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'draw') drawSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'word') wordSecrets(pid);
@@ -18605,6 +18634,7 @@ window.__launchGate = (() => {
     if (H.phase === 'question' && H.q?.type === 'draw' && H.q.cat && spyLeak(txt, drawForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     if (H.phase === 'question' && H.q?.type === 'deep' && txt.split(/[\s,;.!?]+/).some(w => w.length > 2 && deepFinde(H.q.lang, H.q.qid, w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     const msg = { t: 'chat', pid, text: txt };
+    (H.chat = H.chat || []).push({ pid, text: txt, n: p.name, a: p.avatar }); if (H.chat.length > 40) H.chat.shift();
     broadcast(msg); onClientMsg(msg);
   }
 
@@ -19426,6 +19456,7 @@ window.__launchGate = (() => {
       case 'state': applyState(d.s); break;
       case 'react': showReaction(d.pid, d.e); break;
       case 'chat': addChat(d.pid, d.text); break;
+      case 'chatLog': chatLogIn(d.log); break;
       case 'chatNo': chatNotice(T(d.code)); break;
       case 'banned': onBanned(d.by, d.target); break;
       case 'banNo': G.banSent = false; G.banAt = 0; toast('🚫 ' + T(d.code)); updateBanBar(); break;
@@ -19548,6 +19579,7 @@ window.__launchGate = (() => {
     $('#endBtn').title = T('endGame');
     $('#playersBtn').title = T('pmTitle');
     $('#reactbar').hidden = !inRoom;
+    $('#chatLbl').textContent = T('chatBtn'); chatPhase();
     if (!inRoom && (chat.log.length || chat.open)) resetChat();
     if (inRoom) $('#roomCode').textContent = S.code;
     $('#muteBtn').textContent = Sound.muted || !Sound.vol ? '🔇' : Sound.vol < 0.4 ? '🔈' : Sound.vol < 0.75 ? '🔉' : '🔊';
@@ -19691,7 +19723,7 @@ window.__launchGate = (() => {
               <div class="cats">${catBtns('rxg', RXDEF, st.rxg || [], k => (k === 'all' ? T('rxAll') : rxName(k)), k => (k === 'all' ? RX_KEYS.length : 1)).replace(/<small>[^<]*<\/small>/g, '')}</div>
             </div>`;
     const senseSettings = `
-            ${seg('rounds', [[5, '5'], [7, '7'], [10, '10'], [15, '15']], T('rounds'))}
+            ${seg('rounds', [[5, '5'], [7, '7'], [10, '10'], [16, '16']], T('rounds'))}
             ${teamSeg}
             <div class="setting">
               <div class="slabel">${T('snPick')} <em class="smuted">${T('multiHint')}</em></div>
@@ -19962,7 +19994,7 @@ window.__launchGate = (() => {
     bindCommon();
     G.feedN = -1;
     updateFeed();
-    setTimeout(() => { const i = $('#quizIn'); if (i && !G.locked && matchMedia('(pointer: fine)').matches) i.focus(); }, keep ? 0 : INTRO_MS);
+    setTimeout(() => { const i = $('#quizIn'); if (i && !chatTyping() && !G.locked && matchMedia('(pointer: fine)').matches) i.focus(); }, keep ? 0 : INTRO_MS);
   }
 
   // ---------- Musik erraten ----------
@@ -21686,7 +21718,7 @@ window.__launchGate = (() => {
     const inp = $('#spyIn');
     if (inp) {
       inp.oninput = () => { G.draft = inp.value; };
-      if (!focusId && !G.spyOpen) setTimeout(() => { if (document.activeElement?.id !== 'spyGuessIn') inp.focus(); }, 50);
+      if (!focusId && !G.spyOpen) setTimeout(() => { if (document.activeElement?.id !== 'spyGuessIn' && !chatTyping()) inp.focus(); }, 50);
       $('#spyForm').onsubmit = e => {
         e.preventDefault();
         const txt = inp.value.trim(); if (!txt || G.spySent) return;
@@ -21705,7 +21737,7 @@ window.__launchGate = (() => {
     const gi = $('#spyGuessIn');
     if (gi) {
       gi.oninput = () => { G.guessDraft = gi.value; };
-      if (q.step === 'last') setTimeout(() => gi.focus(), 60);
+      if (q.step === 'last') setTimeout(() => { if (!chatTyping()) gi.focus(); }, 60);
       $('#spyGuessForm').onsubmit = e => {
         e.preventDefault();
         const txt = gi.value.trim(); if (!txt) return;
@@ -22555,7 +22587,7 @@ window.__launchGate = (() => {
       send({ t: 'guess', a: 'guess', txt }); inp.value = '';
     };
     wordUi();
-    setTimeout(() => { const i = $('#wordIn'); if (i && !mySec().ok && matchMedia('(pointer: fine)').matches) i.focus(); }, keep ? 0 : INTRO_MS);
+    setTimeout(() => { const i = $('#wordIn'); if (i && !chatTyping() && !mySec().ok && matchMedia('(pointer: fine)').matches) i.focus(); }, keep ? 0 : INTRO_MS);
   }
   function wordUi() {
     const q = S?.q; if (!q || q.type !== 'word' || !$('#wordBoxes')) return;
@@ -23234,7 +23266,7 @@ window.__launchGate = (() => {
     };
     $('#deepDone').onclick = () => { const m = myDeep(); if (m.done) return; m.done = true; send({ t: 'guess', a: 'done' }); deepUi(); };
     deepUi();
-    setTimeout(() => { const i = $('#deepIn'); if (i && !myDeep().done && matchMedia('(pointer: fine)').matches) i.focus(); }, keep ? 0 : INTRO_MS);
+    setTimeout(() => { const i = $('#deepIn'); if (i && !chatTyping() && !myDeep().done && matchMedia('(pointer: fine)').matches) i.focus(); }, keep ? 0 : INTRO_MS);
   }
   function deepUi() {
     const q = S?.q; if (!q || q.type !== 'deep' || !$('#deepMine')) return;
@@ -23287,7 +23319,7 @@ window.__launchGate = (() => {
   }
 
   // =====================================================================
-  //  SENSE CLASH: zehn Sinnestests für Auge, Ohr und Zeitgefühl
+  //  SENSE CLASH: sechzehn Sinnestests für Auge, Ohr und Zeitgefühl
   //  Alle bekommen dieselbe Aufgabe (gleicher Startwert) und schätzen lokal, der Host wertet aus.
   //  In der Auflösung liegen alle Schätzungen nebeneinander.
   //  (wird von build.js in game.js eingefügt)
@@ -23296,6 +23328,7 @@ window.__launchGate = (() => {
   const SN_ANS = 18000;   // Zeit zum Einstellen
   const SN_PAD = 1500;
   // show: wie lange die Vorlage zu sehen ist. sc: Fehler, bei dem es noch rund 370 Punkte gibt. r: Bereich der Skala in der Auflösung
+  const SN_BEATS = 6, SN_TAPS = 7;   // Takt: so viele Schläge vorgespielt, so viele nachzuklopfen
   const SN = {
     mix: { e: '🟡', show: () => 1800, sc: 13, r: 40 },
     farbe: { e: '🌈', show: () => 2500, sc: 28 },
@@ -23307,6 +23340,12 @@ window.__launchGate = (() => {
     cay: { e: '🫖', show: () => 0, sc: 10, r: 30 },
     tunnel: { e: '🚇', show: () => 0, sc: 0.38, r: 1.5 },
     faden: { e: '🧵', show: () => 0, sc: 9, r: 35 },
+    takt: { e: '🥁', show: s => 600 + (SN_BEATS - 1) * s.v + 350, sc: 5, r: 20 },
+    pizza: { e: '🍕', show: () => 0, sc: 4.5, r: 16 },
+    schafe: { e: '🐑', show: () => 1600, sc: 16, r: 60 },
+    melone: { e: '🍉', show: () => 2000, sc: 7, r: 28 },
+    ball: { e: '⚽', show: s => 700 + s.cut * s.dur + 350, sc: 7, r: 28 },
+    wand: { e: '🧱', show: () => 0, sc: 3, r: 12 },
   };
   const SN_KEYS = Object.keys(SN);
   const SNDEF = Object.assign({ all: { e: '🎲' } }, SN);
@@ -23362,6 +23401,22 @@ window.__launchGate = (() => {
     if (g === 'gerade') { const d = sgn(); return { v: 0, a: d * R(14, 38), bg: -d * R(3, 8), hue: R(0, 360) }; }
     if (g === 'cay') return { v: [25, 30, 40, 50, 60, 70, 75][Math.floor(r() * 7)], rate: R(16, 30) };
     if (g === 'tunnel') { const sp = R(15, 30); return { sp, v: SN_OUT / sp, hue: R(0, 360) }; }
+    if (g === 'takt') return { v: Math.round(R(430, 950)) };   // ms zwischen zwei Schlägen
+    if (g === 'pizza') { let v; do v = Math.round(R(8, 92)); while ([25, 50, 75].some(x => Math.abs(v - x) < 4)); return { v, a0: R(0, 360), top: Array.from({ length: 11 }, () => [R(0, 360), 6 + 20 * Math.sqrt(r()), Math.floor(r() * 3)]) }; }
+    if (g === 'schafe') {
+      const n = Math.round(R(17, 78)), cells = Array.from({ length: 88 }, (_, i) => [i, r()]).sort((a, b) => a[1] - b[1]).slice(0, n).map(x => x[0]);
+      return { v: n, v0: Math.round(R(15, 95)), dots: cells.map(c => [6 + (c % 11) * 8.8 + R(-1.6, 1.6), 6 + Math.floor(c / 11) * 7.8 + R(-1.4, 1.4), r() < 0.5]) };
+    }
+    if (g === 'melone') { const v = R(11, 29); return { v, v0: R(8, 32), x: R(v + 3, 97 - v), y: R(v + 2, 68 - v) }; }
+    if (g === 'ball') { const v = R(56, 93); return { v, hi: R(20, 40), cut: R(0.4, 0.56), dur: R(2100, 2900) }; }
+    if (g === 'wand') {
+      for (;;) {
+        const w = R(24, 38), xl = R(26, 38), xr = xl + w, m = sgn() * R(0.45, 1.1), v = R(12, 54), yl = v - m * w;
+        if (yl < 8 || yl > 58) continue;
+        let v0; do v0 = R(8, 58); while (Math.abs(v0 - v) < 8);
+        return { v, v0, xl, xr, m };
+      }
+    }
     // faden: geschlängelte Linie mit bekannter Länge
     const f1 = R(1, 1.9), f2 = R(2, 3), p1 = R(0, 6.28), p2 = R(0, 6.28), v = R(48, 90), pts = [];
     for (let i = 0; i <= 90; i++) { const u = i / 90; pts.push([u + 0.025 * Math.sin(6.28 * f2 * u + p2), 0.2 * Math.sin(6.28 * f1 * u + p1) + 0.06 * Math.sin(6.28 * f2 * u + p2)]); }
@@ -23372,7 +23427,7 @@ window.__launchGate = (() => {
   const snHueDiff = (a, b) => ((a - b + 540) % 360) - 180;
   // Vorzeichenbehafteter Fehler in der Einheit des Spiels (für Skala und Anzeige)
   function snDelta(g, s, v) {
-    if (g === 'faden') return (v / s.v - 1) * 100;
+    if (['faden', 'takt', 'schafe', 'melone'].includes(g)) return (v / s.v - 1) * 100;
     return v - s.v;
   }
   function snErr(g, s, v) {
@@ -23440,6 +23495,9 @@ window.__launchGate = (() => {
     if (g === 'ort') return T('snOff', { n: snNum(snErr(g, s, v), 1) });
     const d = snDelta(g, s, v);
     if (g === 'mix' || g === 'cay') return `${snNum(v)} % (${snSig(d)})`;
+    if (g === 'pizza') return `${snNum(v, 1)} % (${snSig(d, 1)})`;
+    if (g === 'takt') return `${snNum(60000 / v)} BPM (${snSig(-d, 1)} %)`;
+    if (g === 'schafe') return `${snNum(v)} (${snSig(d)} %)`;
     if (g === 'ton') return T('snSemi', { n: snSig(d, 1) });
     if (g === 'dauer' || g === 'tunnel') return `${snNum(v, 2)} s (${snSig(d, 2)})`;
     if (g === 'gerade') return `${snSig(v, 1)}°`;
@@ -23449,8 +23507,13 @@ window.__launchGate = (() => {
     if (g === 'mix') return T('snTrueMix', { p: snNum(s.v), k: s.k, n: s.n });
     if (g === 'dauer' || g === 'tunnel') return `${snNum(s.v, 2)} s`;
     if (g === 'cay') return T('snTrueCay', { p: s.v });
+    if (g === 'pizza') return T('snTruePizza', { p: s.v });
+    if (g === 'schafe') return T('snTrueSheep', { n: s.v });
+    if (g === 'takt') return `${snNum(60000 / s.v)} BPM`;
     return '';
   }
+  // Ball: Wurfparabel vom Anstoß bis zum Aufprall, u = 0..1
+  const snBallAt = (s, u) => [4 + (s.v - 4) * u, 48 - 4 * s.hi * u * (1 - u)];
   const snSvg = (h, inner, cls = '') => `<svg class="snsvg ${cls}" viewBox="0 0 100 ${h}" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${inner}</svg>`;
   const snCol = (h, l) => `hsl(${h.toFixed(1)} 72% ${l.toFixed(1)}%)`;
   const snMark = (x, y, p) => `<g transform="translate(${x.toFixed(2)} ${y.toFixed(2)})"><circle r="4.2" fill="#12153a" stroke="${p?.color || '#fff'}" stroke-width=".9"/><text class="sntx" y="1.7" font-size="4.8">${p?.avatar || ''}</text></g>`;
@@ -23481,6 +23544,25 @@ window.__launchGate = (() => {
         <path d="M${SN_IN} 33V16Q${SN_IN} 8 ${SN_IN + 8} 8H${SN_OUT - 8}Q${SN_OUT} 8 ${SN_OUT} 16V33Z" fill="#3a3f78" stroke="#7a80c9" stroke-width=".7"/><text class="sntx" x="${(SN_IN + SN_OUT) / 2}" y="23" font-size="8">🏔️</text><path d="M${SN_OUT} 5V36" stroke="#5ef0c0" stroke-width=".8" stroke-dasharray="2 1.4"/>`);
     }
     if (g === 'faden') return snSvg(62, `<path d="${s.path}" fill="none" stroke="#ff7ac8" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><rect id="snBar" x="4" y="54" width="${(+v).toFixed(2)}" height="2.4" rx="1.2" fill="#5ef0c0"/>`);
+    if (g === 'pizza') {
+      const P = (a, r) => { const t = (a + s.a0) * Math.PI / 180; return `${(50 + r * Math.cos(t)).toFixed(2)} ${(36 + r * Math.sin(t)).toFixed(2)}`; }, a = v * 3.6;
+      return snSvg(72, `<circle cx="50" cy="36" r="33" fill="#c98a3c"/><circle cx="50" cy="36" r="29.5" fill="#f6c65b"/>${s.top.map(o => { const [x, y] = P(o[0], o[1]).split(' '); return `<circle cx="${x}" cy="${y}" r="${[3, 2.2, 1.7][o[2]]}" fill="${['#c8321f', '#3f8f46', '#5a2a4a'][o[2]]}"/>`; }).join('')}
+        <path d="M50 36L${P(a, 33.6)}A33.6 33.6 0 ${a < 180 ? 1 : 0} 1 ${P(0, 33.6)}Z" fill="rgba(14,16,48,.72)"/><path id="snSlice" d="M50 36L${P(0, 33.4)}A33.4 33.4 0 ${a > 180 ? 1 : 0} 1 ${P(a, 33.4)}Z" fill="none" stroke="#5ef0c0" stroke-width="1.4" stroke-linejoin="round"/>`);
+    }
+    if (g === 'schafe') return snSvg(66, `<rect class="snfield" x=".5" y=".5" width="99" height="65" rx="4" style="fill:#2f7d4a"/>${s.dots.map(d => `<text class="sntx" x="${d[0].toFixed(1)}" y="${(d[1] + 2.4).toFixed(1)}" font-size="6.6"${d[2] ? ` transform="translate(${(2 * d[0]).toFixed(1)} 0) scale(-1 1)"` : ''}>🐑</text>`).join('')}`);
+    if (g === 'melone') {
+      const x = extra ? s.x : 50, y = extra ? s.y : 35;
+      return snSvg(70, `<rect class="snfield" x=".5" y=".5" width="99" height="69" rx="4"/><g id="snMelon" transform="translate(${x.toFixed(2)} ${y.toFixed(2)}) scale(${(+v).toFixed(3)})"><circle r="1" fill="#2f8f46"/>${[-0.72, -0.36, 0, 0.36, 0.72].map(k => `<path d="M0 -.97Q${(k * 1.9).toFixed(2)} 0 0 .97" fill="none" stroke="#14532a" stroke-width=".11"/>`).join('')}<path d="M0 -.98Q.04 -1.12 .16 -1.16" fill="none" stroke="#8a6a3a" stroke-width=".07" stroke-linecap="round"/></g>`);
+    }
+    if (g === 'ball') {
+      const [cx, cy] = snBallAt(s, s.cut);
+      return snSvg(58, `<rect x="0" y="50" width="100" height="8" fill="#2f7d4a"/><path d="M0 50H100" stroke="#bff5d0" stroke-width=".6"/><text class="sntx" x="4" y="49.4" font-size="7">🦶</text>${extra || `<text class="sntx" x="${cx.toFixed(1)}" y="${(cy + 2).toFixed(1)}" font-size="6" opacity=".75">💨</text><g id="snLand" transform="translate(${(+v).toFixed(2)} 0)"><path d="M0 51.4L3.4 57H-3.4Z" fill="#5ef0c0"/><path d="M0 50V38" stroke="#5ef0c0" stroke-width=".7" stroke-dasharray="1.6 1.2"/></g>`}`);
+    }
+    if (g === 'wand') {
+      const yl = s.v - s.m * (s.xr - s.xl);
+      return snSvg(66, `<rect class="snfield" x=".5" y=".5" width="99" height="65" rx="4"/><g stroke="#ffc93c" stroke-width="1.5"><path d="M${s.xl.toFixed(2)} ${yl.toFixed(2)}L0 ${(yl - s.m * s.xl).toFixed(2)}"/><path id="snOutL" transform="translate(0 ${(+v).toFixed(2)})" d="M${s.xr.toFixed(2)} 0L100 ${(s.m * (100 - s.xr)).toFixed(2)}"/></g>
+        <rect x="${s.xl.toFixed(2)}" y="0" width="${(s.xr - s.xl).toFixed(2)}" height="66" fill="#a4502f"/><path d="${Array.from({ length: 10 }, (_, i) => `M${s.xl.toFixed(2)} ${(i + 1) * 6}h${(s.xr - s.xl).toFixed(2)}`).join('')}${Array.from({ length: 11 }, (_, i) => `M${(s.xl + (s.xr - s.xl) * (i % 2 ? 0.3 : 0.55)).toFixed(2)} ${i * 6}v6`).join('')}" stroke="#7a3519" stroke-width=".7" fill="none"/>${extra}`);
+    }
     return '';
   }
 
@@ -23533,7 +23615,7 @@ window.__launchGate = (() => {
     snTick = setInterval(snLoop, 16);
   }
   function snStartVal(g, s) {
-    return { mix: 50, farbe: [s.h0, 52], ton: 0, dauer: 0, ort: null, balance: 50, gerade: s.a, cay: 0, tunnel: 0, faden: 22 }[g];
+    return { mix: 50, farbe: [s.h0, 52], ton: 0, dauer: 0, ort: null, balance: 50, gerade: s.a, cay: 0, tunnel: 0, faden: 22, takt: 0, pizza: 3, schafe: s.v0, melone: s.v0, ball: 18, wand: s.v0 }[g];
   }
   const snT = () => Date.now() - G.sn.start;   // ms seit Teststart
   function snDone(v, fail) {
@@ -23562,6 +23644,11 @@ window.__launchGate = (() => {
     const left = $('#snLeft'); if (left && R.state === 'play') left.style.transform = `scaleX(${clamp((R.ms - t) / SN_ANS, 0, 1)})`;
     if (R.state === 'show') {
       if (g === 'dauer') { const b = $('#snLamp'), on = t >= 900 && t < 900 + R.s.v * 1000; if (b) b.classList.toggle('on', on); }
+      if (g === 'takt') { const n = Math.min(SN_BEATS, Math.floor((t - 600) / R.s.v) + 1); if (n > (R.beat || 0)) { R.beat = n; snDrumHit(); } }
+      if (g === 'ball') {
+        const u = (t - 700) / R.s.dur, el = $('#snBall');
+        if (el) { const [x, y] = snBallAt(R.s, clamp(u, 0, R.s.cut)); el.setAttribute('transform', `translate(${x.toFixed(2)} ${y.toFixed(2)}) rotate(${(clamp(u, 0, 1) * 500).toFixed(0)})`); el.style.display = u > R.s.cut ? 'none' : ''; }
+      }
       if (t >= show) { R.state = 'play'; snRender(); }
       return;
     }
@@ -23576,6 +23663,7 @@ window.__launchGate = (() => {
     }
     if (t > R.ms) {
       if (g === 'dauer') return R.hold ? snRelease() : snDone(null, true);
+      if (g === 'takt') return snTaktEnd();
       return R.touched ? snDone(R.v) : snDone(null, true);
     }
   }
@@ -23591,13 +23679,32 @@ window.__launchGate = (() => {
     if (v < 0.15) return;  // versehentlich angetippt
     snDone(Math.round(v * 1000) / 1000);
   }
+  // Takt: Trommel klopfen, gewertet wird der mittlere Abstand der Schläge
+  function snDrumHit() {
+    Sound.beep(170, 0.13, 'triangle', 0.3);
+    const d = $('#snDrum'); if (d) { d.classList.remove('hit'); void d.offsetWidth; d.classList.add('hit'); }
+  }
+  function snDrumTap() {
+    const R = G.sn; if (!R || R.state !== 'play') return;
+    const now = performance.now(), a = R.taps = R.taps || [];
+    if (a.length && now - a[a.length - 1] < 130) return;                 // Prellen
+    if (a.length && now - a[a.length - 1] > 2200) { a.length = 0; }      // zu lange Pause: neu anfangen
+    a.push(now); snDrumHit();
+    $$('#snDots i').forEach((x, i) => x.classList.toggle('on', i < a.length));
+    if (a.length >= SN_TAPS) snTaktEnd();
+  }
+  function snTaktEnd() {
+    const a = G.sn.taps || [];
+    if (a.length < 4) return snDone(null, true);
+    snDone(Math.round((a[a.length - 1] - a[0]) / (a.length - 1) * 10) / 10);
+  }
   function snTunnelTap() {
     const R = G.sn; if (!R || R.state !== 'play') return;
     const ct = (snT() - 700) / 1000;
     if (ct * R.s.sp < SN_IN + 14) { shake($('#snArena')); return; }  // noch nicht im Tunnel verschwunden
     snDone(Math.round(ct * 1000) / 1000);
   }
-  const SN_RANGE = { mix: [0, 100, 1], ton: [-12, 12, 0.05], balance: [2, 98, 0.2], gerade: [-45, 45, 0.1], faden: [12, 96, 0.2] };
+  const SN_RANGE = { mix: [0, 100, 1], ton: [-12, 12, 0.05], balance: [2, 98, 0.2], gerade: [-45, 45, 0.1], faden: [12, 96, 0.2], pizza: [1, 99, 0.5], schafe: [5, 120, 1], melone: [6, 34, 0.1], ball: [12, 98, 0.2], wand: [4, 62, 0.1] };
   const snOkBtn = () => `<button class="btn primary big snok" id="snOk">${T('snOk')}</button>`;
   function snRender() {
     const a = $('#snArena'); if (!a) return;
@@ -23615,26 +23722,30 @@ window.__launchGate = (() => {
       return;
     }
     const lamp = `<div class="snlampwrap"><button class="snlamp" id="snLamp" aria-label="${esc(snName(g))}">💡</button></div>`;
+    const drum = `<div class="snlampwrap"><button class="sndrum" id="snDrum" aria-label="${esc(snName(g))}">🥁</button></div>`;
     if (R.state === 'show') {
       const pic = g === 'mix' ? snPic(g, s) : g === 'farbe' ? `<div class="snswatch" style="background:${snCol(s.h, s.l)}"></div>`
         : g === 'ton' ? '<div class="snwave"><i></i><i></i><i></i><i></i><i></i></div>'
-          : g === 'dauer' ? lamp : snPic(g, s, null, s.items.map(o => `<text class="sntx" x="${o.x.toFixed(1)}" y="${(o.y + 3.4).toFixed(1)}" font-size="10">${o.e}</text>`).join(''));
+          : g === 'dauer' ? lamp : g === 'takt' ? drum : g === 'schafe' ? snPic(g, s) : g === 'melone' ? snPic(g, s, s.v, ' ')
+          : g === 'ball' ? snPic(g, s, 0, '<g id="snBall"><text class="sntx" y="2.4" font-size="7">⚽</text></g>') : snPic(g, s, null, s.items.map(o => `<text class="sntx" x="${o.x.toFixed(1)}" y="${(o.y + 3.4).toFixed(1)}" font-size="10">${o.e}</text>`).join(''));
       a.innerHTML = `<div class="snbody"><b class="snq">${T('snLook')[g]}</b><div class="snstage" id="snStage">${pic}</div></div>`;
       if (g === 'dauer') $('#snLamp').disabled = true;
+      if (g === 'takt') $('#snDrum').disabled = true;
       return;
     }
     // Einstellen
-    const q = T('snAsk')[g].replace('{e}', g === 'ort' ? s.items[s.q].e : '').replace('{p}', s.v);
+    const q = T('snAsk')[g].replace('{e}', g === 'ort' ? s.items[s.q].e : '').replace('{p}', s.v).replace('{n}', SN_TAPS);
     const rg = SN_RANGE[g];
     const slider = rg ? `<div class="snslide"><button class="btn snstep" data-d="-1" aria-label="−">−</button><input type="range" id="snIn" min="${rg[0]}" max="${rg[1]}" step="${rg[2]}" value="${R.v}" aria-label="${esc(snName(g))}"><button class="btn snstep" data-d="1" aria-label="+">+</button></div>` : '';
-    const stage = g === 'mix' ? `<div class="snbig" id="snVal"></div><div class="snratio" id="snRatio"><i></i></div>`
+    const stage = g === 'schafe' ? '<div class="snbig" id="snVal"></div>' : g === 'takt' ? drum : g === 'mix' ? `<div class="snbig" id="snVal"></div><div class="snratio" id="snRatio"><i></i></div>`
       : g === 'farbe' ? '<div class="snswatch" id="snSw"></div>'
         : g === 'ton' ? '<div class="snwave" id="snWave"><i></i><i></i><i></i><i></i><i></i></div>'
           : g === 'dauer' ? lamp : snPic(g, s, R.v);
     const ctl = g === 'farbe' ? `<div class="sncol"><label>${T('snHue')}<input type="range" id="snH" class="snhue" min="0" max="360" step="1" value="${R.v[0]}"></label><label>${T('snLight')}<input type="range" id="snL" min="20" max="85" step="1" value="${R.v[1]}"></label></div>`
       : g === 'cay' ? `<button class="btn big snpour" id="snPour">🫖 ${T('snPour')}</button>`
+        : g === 'takt' ? `<div class="sndots" id="snDots">${'<i></i>'.repeat(SN_TAPS)}</div>`
         : g === 'tunnel' ? `<button class="btn primary big snnow" id="snNow">${T('snNow')}</button>` : slider;
-    a.innerHTML = `<div class="snbody"><div class="snleft"><i id="snLeft"></i></div><b class="snq">${q}</b><div class="snstage" id="snStage">${stage}</div>${ctl}${g === 'tunnel' || g === 'dauer' ? '' : snOkBtn()}</div>`;
+    a.innerHTML = `<div class="snbody"><div class="snleft"><i id="snLeft"></i></div><b class="snq">${q}</b><div class="snstage" id="snStage">${stage}</div>${ctl}${g === 'tunnel' || g === 'dauer' || g === 'takt' ? '' : snOkBtn()}</div>`;
     snPaint();
     const ok = $('#snOk');
     if (ok) {
@@ -23644,7 +23755,7 @@ window.__launchGate = (() => {
     if (rg) {
       const inp = $('#snIn'), set = v => { R.v = clamp(Math.round(v / rg[2]) * rg[2], rg[0], rg[1]); R.touched = true; snPaint(); if (g === 'ton') snTone(R.v); };
       inp.addEventListener('input', () => set(+inp.value));
-      $$('#snArena .snstep').forEach(b => { b.onclick = () => { set(R.v + b.dataset.d * rg[2] * (g === 'mix' ? 1 : 2)); inp.value = R.v; }; });
+      $$('#snArena .snstep').forEach(b => { b.onclick = () => { set(R.v + b.dataset.d * rg[2] * (g === 'mix' || g === 'schafe' ? 1 : 2)); inp.value = R.v; }; });
       if (g === 'ton') inp.addEventListener('pointerdown', () => snTone(R.v, 900));
     }
     if (g === 'farbe') ['snH', 'snL'].forEach((id, i) => $('#' + id).addEventListener('input', e => { R.v[i] = +e.target.value; R.touched = true; snPaint(); }));
@@ -23662,6 +23773,7 @@ window.__launchGate = (() => {
       ['pointerup', 'pointercancel'].forEach(n => el.addEventListener(n, up));
     };
     if (g === 'dauer') hold($('#snLamp'), snPress, snRelease);
+    if (g === 'takt') { const d = $('#snDrum'); d.addEventListener('contextmenu', e => e.preventDefault()); d.addEventListener('pointerdown', e => { e.preventDefault(); snDrumTap(); }); }
     if (g === 'cay') hold($('#snPour'), snPourOn, snPourOff);
     if (g === 'tunnel') $('#snNow').addEventListener('pointerdown', e => { e.preventDefault(); snTunnelTap(); });
   }
@@ -23684,16 +23796,21 @@ window.__launchGate = (() => {
     else if (g === 'balance') $('#snPivot').setAttribute('transform', `translate(${v} 0)`);
     else if (g === 'gerade') $('#snFrame').setAttribute('transform', `rotate(${v} 50 38)`);
     else if (g === 'faden') $('#snBar').setAttribute('width', v);
+    else if (g === 'schafe') $('#snVal').textContent = snNum(v);
+    else if (g === 'pizza') $('#snStage').innerHTML = snPic(g, R.s, v);
+    else if (g === 'melone') $('#snMelon').setAttribute('transform', `translate(50 35) scale(${v.toFixed(2)})`);
+    else if (g === 'ball') $('#snLand').setAttribute('transform', `translate(${v} 0)`);
+    else if (g === 'wand') $('#snOutL').setAttribute('transform', `translate(0 ${v})`);
     else if (g === 'ort') $('#snStage').innerHTML = snPic(g, R.s, null, v ? `<circle cx="${v[0]}" cy="${v[1]}" r="6" fill="rgba(94,240,192,.18)" stroke="#5ef0c0" stroke-width=".7"/><text class="sntx" x="${v[0]}" y="${v[1] + 2.4}" font-size="7">${R.s.items[R.s.q].e}</text>` : '');
   }
   // Tastatur: Leertaste/Enter für Lampe, Kanne und Tunnel
   document.addEventListener('keydown', e => {
     if (!S || S.phase !== 'question' || S.q?.type !== 'sn' || (e.key !== ' ' && e.key !== 'Enter')) return;
     if (['INPUT', 'TEXTAREA'].includes(document.activeElement?.tagName) && document.activeElement.type !== 'range') return;
-    const g = S.q.g; if (!['dauer', 'cay', 'tunnel'].includes(g) || G.sn?.state !== 'play') return;
+    const g = S.q.g; if (!['dauer', 'cay', 'tunnel', 'takt'].includes(g) || G.sn?.state !== 'play') return;
     if (g === 'cay' && document.activeElement?.id === 'snOk') return;
     e.preventDefault(); if (e.repeat) return;
-    if (g === 'dauer') snPress(); else if (g === 'cay') snPourOn(); else snTunnelTap();
+    if (g === 'dauer') snPress(); else if (g === 'cay') snPourOn(); else if (g === 'takt') snDrumTap(); else snTunnelTap();
   });
   document.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') { snRelease(); snPourOff(); } });
   // Fenster gewechselt oder Anruf: nichts weiterlaufen lassen
@@ -23719,7 +23836,10 @@ window.__launchGate = (() => {
         + ok.map(r => `<path d="M${t.x.toFixed(1)} ${t.y.toFixed(1)}L${r.v[0]} ${r.v[1]}" stroke="${pById(r.pid).color}" stroke-width=".6" stroke-dasharray="1.6 1.2"/>`).join('') + ok.map(r => snMark(clamp(r.v[0], 5, 95), clamp(r.v[1], 5, 65), pById(r.pid))).join('')
         + `<circle cx="${t.x.toFixed(1)}" cy="${t.y.toFixed(1)}" r="6.6" fill="none" stroke="#5ef0c0" stroke-width=".9"/>`);
     }
-    const pic = g === 'faden' || g === 'balance' || g === 'cay' || g === 'mix' ? snPic(g, s, s.v) : '';
+    const path = () => 'M' + Array.from({ length: 41 }, (_, i) => snBallAt(s, i / 40).map(x => x.toFixed(2)).join(' ')).join('L');
+    const pic = g === 'ball' ? snPic(g, s, s.v, `<path d="${path()}" fill="none" stroke="#fff" stroke-width=".7" stroke-dasharray="1.8 1.4" opacity=".8"/><text class="sntx" x="${s.v.toFixed(1)}" y="50.4" font-size="7">⚽</text>`)
+      : g === 'wand' ? snPic(g, s, s.v, `<path d="M${s.xl.toFixed(2)} ${(s.v - s.m * (s.xr - s.xl)).toFixed(2)}L${s.xr.toFixed(2)} ${s.v.toFixed(2)}" stroke="#ffc93c" stroke-width="1.5" stroke-dasharray="2.4 1.8"/>`)
+        : ['faden', 'balance', 'cay', 'mix', 'pizza', 'schafe', 'melone'].includes(g) ? snPic(g, s, s.v) : '';
     return `${pic ? `<div class="snstage rev">${pic}</div>` : ''}${snScale(g, s, res)}`;
   }
   function renderSnReveal() {
@@ -23773,13 +23893,14 @@ window.__launchGate = (() => {
 
   // ---------- Chat ----------
   const chat = { log: [], open: false, unread: 0, peekT: 0 };
+  const chatTyping = () => document.activeElement?.id === 'chatIn';   // dann darf kein Antwortfeld den Cursor klauen
   function chatHtml(m) {
     const p = pById(m.pid);
-    return `<div class="cmsg ${m.pid === me.pid ? 'me' : ''}"><b style="color:${p?.color || '#aaa'}">${p?.avatar || ''} ${esc(p?.name || '?')}</b> ${esc(m.text)}</div>`;
+    return `<div class="cmsg ${m.pid === me.pid ? 'me' : ''}"><b style="color:${p?.color || '#aaa'}">${esc(p?.avatar || m.a || '')} ${esc(p?.name || m.n || '?')}</b> ${esc(m.text)}</div>`;
   }
   function addChat(pid, text) {
     if (!S) return;
-    chat.log.push({ pid, text });
+    const w = pById(pid); chat.log.push({ pid, text, n: w?.name, a: w?.avatar });   // Name merken, falls jemand später geht
     if (chat.log.length > 60) chat.log.shift();
     const list = $('#chatList');
     if (list) { list.insertAdjacentHTML('beforeend', chatHtml({ pid, text })); while (list.children.length > 60) list.firstChild.remove(); list.scrollTop = list.scrollHeight; }
@@ -23792,6 +23913,24 @@ window.__launchGate = (() => {
       pk.innerHTML = chatHtml({ pid, text }); pk.hidden = false; pk.classList.remove('show'); void pk.offsetWidth; pk.classList.add('show');
       clearTimeout(chat.peekT); chat.peekT = setTimeout(() => { pk.hidden = true; }, 4500);
     }
+  }
+  function chatLogIn(log) {
+    if (!Array.isArray(log)) return;
+    chat.log = log.slice(-60).map(m => ({ pid: String(m?.pid || ''), text: String(m?.text || '').slice(0, 140), n: String(m?.n || ''), a: String(m?.a || '') }));
+    if (chat.open) toggleChat(true);
+  }
+  // Handy: neue Runde klappt den offenen Chat zu, damit er keine Antworten verdeckt (außer man schreibt gerade)
+  const chatNarrow = matchMedia('(max-width: 860px)');
+  function chatPhase() {
+    const ph = S?.phase || '', was = chat.phase; chat.phase = ph;
+    $('#chatbox').classList.toggle('mini', ph === 'question');
+    if (ph === 'question' && was !== ph && chat.open && chatNarrow.matches && document.activeElement !== $('#chatIn') && !$('#chatIn').value) toggleChat(false);
+  }
+  // Bildschirmtastatur: Chatfenster darüber halten (iPhone verschiebt feste Elemente sonst nicht)
+  function chatKb() {
+    const v = window.visualViewport; if (!v) return;
+    const kb = Math.max(0, Math.round(innerHeight - v.height - v.offsetTop)), on = kb > 100 && document.activeElement === $('#chatIn');
+    $('#chatbox').classList.toggle('kb', on); $('#chatbox').style.bottom = on ? kb + 8 + 'px' : '';
   }
   function chatNotice(text) {
     const list = $('#chatList');
@@ -23888,8 +24027,8 @@ window.__launchGate = (() => {
 
   // ---------- Init ----------
   function init() {
-    $('#reactbar').innerHTML = REACTIONS.map(e => `<button data-r="${e}">${e}</button>`).join('') +
-      `<button id="chatBtn" class="chatbtn">💬<i id="chatBadge" hidden></i></button><div class="reactwait" id="reactWait" hidden></div>`;
+    $('#reactbar').innerHTML = `<div class="rscroll">${REACTIONS.map(e => `<button data-r="${e}">${e}</button>`).join('')}</div>` +
+      `<button id="chatBtn" class="chatbtn">💬 <span id="chatLbl"></span><i id="chatBadge" hidden></i></button><div class="reactwait" id="reactWait" hidden></div>`;
     $$('#reactbar [data-r]').forEach(b => b.onclick = () => reactClick(b.dataset.r));
     document.body.insertAdjacentHTML('beforeend', `
       <div class="chatpeek" id="chatPeek" hidden></div>
@@ -23904,6 +24043,8 @@ window.__launchGate = (() => {
     $('#chatBtn').onclick = () => toggleChat();
     $('#chatClose').onclick = () => toggleChat(false);
     $('#chatPeek').onclick = () => toggleChat(true);
+    window.visualViewport?.addEventListener('resize', chatKb); window.visualViewport?.addEventListener('scroll', chatKb);
+    $('#chatIn').onfocus = $('#chatIn').onblur = () => setTimeout(chatKb, 60);
     $('#chatForm').onsubmit = e => {
       e.preventDefault();
       const i = $('#chatIn'), txt = i.value.replace(/\s+/g, ' ').trim();
