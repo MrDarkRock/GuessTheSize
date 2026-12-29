@@ -1863,6 +1863,9 @@ body.word-app .bg i:nth-child(3) { background: #ffcc33; opacity: .18; }
 .wordval b { font-family: var(--head); font-size: 30px; color: var(--acc2); }
 .btn.wordletter { padding: 12px 20px; font-size: 17px; border-color: var(--acc2); }
 .btn.wordletter small { color: #ff9aa8; font-weight: 800; margin-left: 4px; }
+.wordfeed { min-height: 34px; display: grid; place-items: center; max-width: 100%; margin: -6px 0; }
+.wordfeed span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 14px; border-radius: 99px; font-size: 15px; background: color-mix(in srgb, var(--pc) 24%, transparent); border: 1px solid var(--pc); animation: popin .25s; }
+.lchip .wmini { display: flex; gap: 2px; } .wmini u { width: 7px; height: 11px; border-radius: 2px; background: rgba(255, 255, 255, .22); } .wmini u.on { background: #ffcc33; }
 .wordform { width: min(100%, 560px); }
 .wordform input { text-transform: uppercase; letter-spacing: .08em; }
 .wordsol { display: grid; justify-items: center; gap: 12px; padding: 22px; text-align: center; }
@@ -2338,13 +2341,13 @@ window.I18N = (() => {
       wordTagline: 'Wie „Kelime Oyunu“: eine Definition, die Buchstabenkästchen, die Uhr tickt. <b>Buchstabe gefällig?</b> Kostet Punkte!<br><b>Wer das Wort zuerst hat, räumt ab.</b>',
       wordRules: [
         '🔤 Pro Runde gibt es eine <b>Definition</b> und so viele Kästchen, wie das Wort Buchstaben hat (von 4 bis 10, wie in der Sendung).',
-        '🔡 Mit <b>„Buchstabe bitte“</b> deckst du einen zufälligen Buchstaben auf, nur für dich. Jeder Buchstabe kostet <b>100</b>, ein falscher Tipp auch.',
+        '🔡 Mit <b>„Buchstabe bitte“</b> deckst du einen zufälligen Buchstaben auf. Die anderen sehen, dass du einen genommen hast, aber nicht welchen. Jeder Buchstabe kostet <b>100</b>, ein falscher Tipp auch.',
         '💯 Richtig geraten: <b>100 Punkte pro Buchstabe</b>, der noch verdeckt war. Wer es am schnellsten hat, bekommt <b>+100</b>.',
         '🌍 Der Host wählt, ob die Wörter auf Türkisch oder Deutsch kommen. Kleine Unterschiede wie ı/i oder ü/u zählen nicht.',
       ],
       wordLang: 'Sprache der Wörter', wordNWords: '{n} Wörter', wordRounds: 'Wörter', wordTime: 'Zeit pro Wort',
       wordLen: '{n} Buchstaben', wordValue: 'Wert:', wordLetter: 'Buchstabe bitte', wordPh: 'Deine Lösung …', wordSend: 'Antworten',
-      wordHint: 'Tippe die Lösung ein. Jeder genommene Buchstabe und jeder Fehler kostet 100.', wordSolved: '✓ Richtig! Warte auf die anderen …',
+      wordFeed: 'nimmt einen Buchstaben ({n})', wordHint: 'Tippe die Lösung ein. Jeder genommene Buchstabe und jeder Fehler kostet 100.', wordSolved: '✓ Richtig! Warte auf die anderen …',
       wordWrong: '„{w}“ ist falsch (−100)', wordWas: 'Gesucht war', wordTaken: '{n} Buchst.', wordClean: 'ohne Hilfe',
       wordCleanA: 'Wortprofi', wordCleanX: 'löste {n} Wörter ganz ohne Buchstaben.', wordOkA: 'Wörterbuch', wordOkX: 'löste {n} Wörter.', wordLetA: 'Buchstabensammler', wordLetX: 'nahm {n} Buchstaben.',
       priceTagline: 'Was kostet das? Vom Döner bis zur Villa, vom Akkuschrauber bis zum Porsche: echte Preise aus Deutschland.<br><b>Wer am nächsten dran ist, räumt ab.</b>',
@@ -2682,13 +2685,13 @@ window.I18N = (() => {
       wordTagline: 'Tıpkı „Kelime Oyunu“ gibi: bir tanım, harf kutuları ve işleyen saat. <b>Harf alayım mı?</b> Puan götürür!<br><b>Kelimeyi ilk bilen kazanır.</b>',
       wordRules: [
         '🔤 Her turda bir <b>tanım</b> ve kelimenin harf sayısı kadar kutu gelir (yarışmadaki gibi 4’ten 10 harfe kadar).',
-        '🔡 <b>„Harf alayım“</b> ile rastgele bir harf açılır, sadece sana. Her harf <b>100</b> puan götürür, yanlış cevap da öyle.',
+        '🔡 <b>„Harf alayım“</b> ile rastgele bir harf açılır. Diğerleri harf aldığını görür ama hangi harf olduğunu görmez. Her harf <b>100</b> puan götürür, yanlış cevap da öyle.',
         '💯 Doğru bilirsen: kapalı kalan <b>her harf için 100 puan</b>. En hızlı bilen <b>+100</b> alır.',
         '🌍 Kelimelerin Türkçe mi Almanca mı geleceğini oda sahibi seçer. ı/i ya da ü/u gibi küçük farklar sayılmaz.',
       ],
       wordLang: 'Kelimelerin dili', wordNWords: '{n} kelime', wordRounds: 'Kelime sayısı', wordTime: 'Kelime başına süre',
       wordLen: '{n} harfli', wordValue: 'Değer:', wordLetter: 'Harf alayım', wordPh: 'Cevabın …', wordSend: 'Cevapla',
-      wordHint: 'Cevabı yaz. Alınan her harf ve her yanlış cevap 100 puan götürür.', wordSolved: '✓ Doğru! Diğerleri bekleniyor …',
+      wordFeed: 'harf aldı ({n})', wordHint: 'Cevabı yaz. Alınan her harf ve her yanlış cevap 100 puan götürür.', wordSolved: '✓ Doğru! Diğerleri bekleniyor …',
       wordWrong: '„{w}“ yanlış (−100)', wordWas: 'Aranan kelime', wordTaken: '{n} harf', wordClean: 'harf almadan',
       wordCleanA: 'Kelime ustası', wordCleanX: '{n} kelimeyi hiç harf almadan bildi.', wordOkA: 'Sözlük', wordOkX: '{n} kelime bildi.', wordLetA: 'Harf koleksiyoncusu', wordLetX: '{n} harf aldı.',
       priceTagline: 'Bu kaç para? Dönerden villaya, matkaptan Porsche’ye: Almanya’dan gerçek fiyatlar.<br><b>En yakın tahmin eden kazanır.</b>',
@@ -18132,7 +18135,7 @@ window.__launchGate = (() => {
   const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch { /* privater Modus */ } return ''; };
   const MAX_PLAYERS = 10;
   const INTRO_MS = 1800;
-  const BUILD = '11a96767b3';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
+  const BUILD = 'def04275c5';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
   const REVEAL_MS = 22000;
   const HIT = Math.log10(1.05);       // Volltreffer: max. 5 % daneben
   const JOKER_MIN = 700;              // Joker gewinnt ab 700 Grundpunkten (≈ Faktor 2)
@@ -20272,7 +20275,7 @@ window.__launchGate = (() => {
   function updateLockstrip() {
     $('#lockstrip').innerHTML = S.players.filter(p => p.online).map(p => {
       const l = S.locked.includes(p.pid), b = S.banned?.[p.pid];
-      return `<div class="lchip ${l ? 'done' : ''} ${b ? 'banned' : ''}" style="--pc:${p.color}"><span>${p.avatar}</span>${S.settings.teams && p.team != null ? TEAMS[p.team].e : ''}${esc(p.name)}${S.settings.bonus && p.streak >= 2 ? `<em class="fire">🔥${p.streak}</em>` : ''}<i>${b ? '🚫' : l ? '✓' : '…'}</i></div>`;
+      return `<div class="lchip ${l ? 'done' : ''} ${b ? 'banned' : ''}" style="--pc:${p.color}"><span>${p.avatar}</span>${S.settings.teams && p.team != null ? TEAMS[p.team].e : ''}${esc(p.name)}${S.settings.bonus && p.streak >= 2 ? `<em class="fire">🔥${p.streak}</em>` : ''}${S.q?.type === 'word' ? wordMini(S.q, p.pid) : ''}<i>${b ? '🚫' : l ? '✓' : '…'}</i></div>`;
     }).join('');
   }
 
@@ -22500,7 +22503,7 @@ window.__launchGate = (() => {
   // =====================================================================
   //  WORD CLASH: wie „Kelime Oyunu“. Definition und Buchstabenkästchen (4 bis 10 Buchstaben),
   //  jeder kann für sich Buchstaben nehmen („Harf alayım“), jeder Buchstabe und jeder falsche Tipp kostet 100.
-  //  Das Wort kennt nur der Host; genommene Buchstaben bekommt jeder Spieler einzeln.
+  //  Das Wort kennt nur der Host; genommene Buchstaben bekommt jeder Spieler einzeln, die anderen sehen nur, dass und wo einer genommen wurde.
   //  (wird von build.js an der Stelle /* @include word.js */ in game.js eingefügt)
   // =====================================================================
   const WORDW = window.WORDW || {};
@@ -22536,7 +22539,8 @@ window.__launchGate = (() => {
       if (free.length <= 1) return;
       const i = free[Math.floor(Math.random() * free.length)];
       g.taken.push(i);
-      return sendTo(pid, { t: 'wordL', gid: H.gid || 0, r: H.round, i, ch: [...q.w][i] });
+      sendTo(pid, { t: 'wordL', gid: H.gid || 0, r: H.round, i, ch: [...q.w][i] });
+      return publish();
     }
     if (d.a === 'guess') {
       const txt = String(d.txt || '').replace(/\s+/g, '').slice(0, 20);
@@ -22587,7 +22591,8 @@ window.__launchGate = (() => {
     H.timer = setTimeout(advance, REVEAL_MS);
     publish();
   }
-  const wordPublic = q => ({ type: 'word', id: q.id, n: q.n, def: q.def, lang: q.lang });
+  // tk: welche Kästchen jeder schon aufgedeckt hat (nur die Stellen, nie die Buchstaben, sonst lohnt sich Abwarten)
+  const wordPublic = q => ({ type: 'word', id: q.id, n: q.n, def: q.def, lang: q.lang, tk: Object.fromEntries(Object.entries(H.guesses).filter(([, g]) => g.taken?.length).map(([pid, g]) => [pid, g.taken])) });
 
   // ---------- Client ----------
   let wordSec = { key: '', rev: {}, ok: null, wrong: 0 };
@@ -22613,6 +22618,7 @@ window.__launchGate = (() => {
         <div class="card wordcard">
           <div class="worddef">${esc(q.def)}</div>
           <div class="wordboxes" id="wordBoxes" style="--n:${q.n}">${Array.from({ length: q.n }, (_, i) => `<span class="wbox" data-i="${i}"></span>`).join('')}</div>
+          <div class="wordfeed" id="wordFeed" aria-live="polite"></div>
           <div class="wordval"><span>${T('wordValue')}</span><b id="wordVal"></b></div>
           <div class="wordacts">
             <button class="btn wordletter" id="wordLetter">🔡 ${T('wordLetter')} <small>−${WORD_STEP}</small></button>
@@ -22633,6 +22639,16 @@ window.__launchGate = (() => {
     wordUi();
     setTimeout(() => { const i = $('#wordIn'); if (i && !chatTyping() && !mySec().ok && matchMedia('(pointer: fine)').matches) i.focus(); }, keep ? 0 : INTRO_MS);
   }
+  // Kleine Kästchenreihe im Spielerstreifen: gelb = Buchstabe genommen
+  const wordMini = (q, pid) => `<span class="wmini">${Array.from({ length: q.n }, (_, i) => `<u class="${(q.tk?.[pid] || []).includes(i) ? 'on' : ''}"></u>`).join('')}</span>`;
+  // Meldung im Kasten, wenn ein anderer gerade einen Buchstaben genommen hat
+  function wordFeed(q, w) {
+    const tk = q.tk || {}, old = w.tk; w.tk = tk; if (!old) return;
+    const p = S.players.find(p => p.pid !== me.pid && (tk[p.pid] || []).length > (old[p.pid] || []).length); if (!p) return;
+    const el = $('#wordFeed'); el.innerHTML = `<span style="--pc:${p.color}">${p.avatar} <b>${esc(p.name)}</b> ${T('wordFeed', { n: tk[p.pid].length })}</span>`;
+    Sound.beep(620, 0.07, 'sine', 0.05);
+    clearTimeout(w.feedT); w.feedT = setTimeout(() => { if (el.isConnected) el.innerHTML = ''; }, 3500);
+  }
   function wordUi() {
     const q = S?.q; if (!q || q.type !== 'word' || !$('#wordBoxes')) return;
     const w = mySec(), solved = w.ok ? [...w.ok] : null;
@@ -22640,6 +22656,7 @@ window.__launchGate = (() => {
       const ch = solved ? solved[i] : w.rev[i] || '';
       b.textContent = ch; b.classList.toggle('on', !!ch); b.classList.toggle('ok', !!solved);
     });
+    wordFeed(q, w);
     const val = Math.max(0, (q.n - Object.keys(w.rev).length - w.wrong) * WORD_STEP);
     $('#wordVal').textContent = solved ? `✓ ${val}` : val;
     const done = !!solved, noMore = Object.keys(w.rev).length >= q.n - 1;

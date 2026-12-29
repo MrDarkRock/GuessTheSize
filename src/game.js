@@ -2159,7 +2159,7 @@
   function updateLockstrip() {
     $('#lockstrip').innerHTML = S.players.filter(p => p.online).map(p => {
       const l = S.locked.includes(p.pid), b = S.banned?.[p.pid];
-      return `<div class="lchip ${l ? 'done' : ''} ${b ? 'banned' : ''}" style="--pc:${p.color}"><span>${p.avatar}</span>${S.settings.teams && p.team != null ? TEAMS[p.team].e : ''}${esc(p.name)}${S.settings.bonus && p.streak >= 2 ? `<em class="fire">🔥${p.streak}</em>` : ''}<i>${b ? '🚫' : l ? '✓' : '…'}</i></div>`;
+      return `<div class="lchip ${l ? 'done' : ''} ${b ? 'banned' : ''}" style="--pc:${p.color}"><span>${p.avatar}</span>${S.settings.teams && p.team != null ? TEAMS[p.team].e : ''}${esc(p.name)}${S.settings.bonus && p.streak >= 2 ? `<em class="fire">🔥${p.streak}</em>` : ''}${S.q?.type === 'word' ? wordMini(S.q, p.pid) : ''}<i>${b ? '🚫' : l ? '✓' : '…'}</i></div>`;
     }).join('');
   }
 

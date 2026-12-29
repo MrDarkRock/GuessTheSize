@@ -1187,6 +1187,9 @@ body.word-app .bg i:nth-child(3) { background: #ffcc33; opacity: .18; }
 .wordval b { font-family: var(--head); font-size: 30px; color: var(--acc2); }
 .btn.wordletter { padding: 12px 20px; font-size: 17px; border-color: var(--acc2); }
 .btn.wordletter small { color: #ff9aa8; font-weight: 800; margin-left: 4px; }
+.wordfeed { min-height: 34px; display: grid; place-items: center; max-width: 100%; margin: -6px 0; }
+.wordfeed span { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; padding: 5px 14px; border-radius: 99px; font-size: 15px; background: color-mix(in srgb, var(--pc) 24%, transparent); border: 1px solid var(--pc); animation: popin .25s; }
+.lchip .wmini { display: flex; gap: 2px; } .wmini u { width: 7px; height: 11px; border-radius: 2px; background: rgba(255, 255, 255, .22); } .wmini u.on { background: #ffcc33; }
 .wordform { width: min(100%, 560px); }
 .wordform input { text-transform: uppercase; letter-spacing: .08em; }
 .wordsol { display: grid; justify-items: center; gap: 12px; padding: 22px; text-align: center; }

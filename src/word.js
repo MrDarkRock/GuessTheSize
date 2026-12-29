@@ -1,7 +1,7 @@
   // =====================================================================
   //  WORD CLASH: wie „Kelime Oyunu“. Definition und Buchstabenkästchen (4 bis 10 Buchstaben),
   //  jeder kann für sich Buchstaben nehmen („Harf alayım“), jeder Buchstabe und jeder falsche Tipp kostet 100.
-  //  Das Wort kennt nur der Host; genommene Buchstaben bekommt jeder Spieler einzeln.
+  //  Das Wort kennt nur der Host; genommene Buchstaben bekommt jeder Spieler einzeln, die anderen sehen nur, dass und wo einer genommen wurde.
   //  (wird von build.js an der Stelle /* @include word.js */ in game.js eingefügt)
   // =====================================================================
   const WORDW = window.WORDW || {};
@@ -37,7 +37,8 @@
       if (free.length <= 1) return;
       const i = free[Math.floor(Math.random() * free.length)];
       g.taken.push(i);
-      return sendTo(pid, { t: 'wordL', gid: H.gid || 0, r: H.round, i, ch: [...q.w][i] });
+      sendTo(pid, { t: 'wordL', gid: H.gid || 0, r: H.round, i, ch: [...q.w][i] });
+      return publish();
     }
     if (d.a === 'guess') {
       const txt = String(d.txt || '').replace(/\s+/g, '').slice(0, 20);
@@ -88,7 +89,8 @@
     H.timer = setTimeout(advance, REVEAL_MS);
     publish();
   }
-  const wordPublic = q => ({ type: 'word', id: q.id, n: q.n, def: q.def, lang: q.lang });
+  // tk: welche Kästchen jeder schon aufgedeckt hat (nur die Stellen, nie die Buchstaben, sonst lohnt sich Abwarten)
+  const wordPublic = q => ({ type: 'word', id: q.id, n: q.n, def: q.def, lang: q.lang, tk: Object.fromEntries(Object.entries(H.guesses).filter(([, g]) => g.taken?.length).map(([pid, g]) => [pid, g.taken])) });
 
   // ---------- Client ----------
   let wordSec = { key: '', rev: {}, ok: null, wrong: 0 };
@@ -114,6 +116,7 @@
         <div class="card wordcard">
           <div class="worddef">${esc(q.def)}</div>
           <div class="wordboxes" id="wordBoxes" style="--n:${q.n}">${Array.from({ length: q.n }, (_, i) => `<span class="wbox" data-i="${i}"></span>`).join('')}</div>
+          <div class="wordfeed" id="wordFeed" aria-live="polite"></div>
           <div class="wordval"><span>${T('wordValue')}</span><b id="wordVal"></b></div>
           <div class="wordacts">
             <button class="btn wordletter" id="wordLetter">🔡 ${T('wordLetter')} <small>−${WORD_STEP}</small></button>
@@ -134,6 +137,16 @@
     wordUi();
     setTimeout(() => { const i = $('#wordIn'); if (i && !chatTyping() && !mySec().ok && matchMedia('(pointer: fine)').matches) i.focus(); }, keep ? 0 : INTRO_MS);
   }
+  // Kleine Kästchenreihe im Spielerstreifen: gelb = Buchstabe genommen
+  const wordMini = (q, pid) => `<span class="wmini">${Array.from({ length: q.n }, (_, i) => `<u class="${(q.tk?.[pid] || []).includes(i) ? 'on' : ''}"></u>`).join('')}</span>`;
+  // Meldung im Kasten, wenn ein anderer gerade einen Buchstaben genommen hat
+  function wordFeed(q, w) {
+    const tk = q.tk || {}, old = w.tk; w.tk = tk; if (!old) return;
+    const p = S.players.find(p => p.pid !== me.pid && (tk[p.pid] || []).length > (old[p.pid] || []).length); if (!p) return;
+    const el = $('#wordFeed'); el.innerHTML = `<span style="--pc:${p.color}">${p.avatar} <b>${esc(p.name)}</b> ${T('wordFeed', { n: tk[p.pid].length })}</span>`;
+    Sound.beep(620, 0.07, 'sine', 0.05);
+    clearTimeout(w.feedT); w.feedT = setTimeout(() => { if (el.isConnected) el.innerHTML = ''; }, 3500);
+  }
   function wordUi() {
     const q = S?.q; if (!q || q.type !== 'word' || !$('#wordBoxes')) return;
     const w = mySec(), solved = w.ok ? [...w.ok] : null;
@@ -141,6 +154,7 @@
       const ch = solved ? solved[i] : w.rev[i] || '';
       b.textContent = ch; b.classList.toggle('on', !!ch); b.classList.toggle('ok', !!solved);
     });
+    wordFeed(q, w);
     const val = Math.max(0, (q.n - Object.keys(w.rev).length - w.wrong) * WORD_STEP);
     $('#wordVal').textContent = solved ? `✓ ${val}` : val;
     const done = !!solved, noMore = Object.keys(w.rev).length >= q.n - 1;
