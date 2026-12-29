@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ekip Oyun Odası</title>
+<meta name="description" content="Ekip Oyun Odası: Multiplayer-Partyspiele im Browser auf Deutsch und Türkisch. Bis zu 10 Spieler live, ohne Anmeldung.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📏</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<!-- @inline-css vendor/leaflet.css -->
+<!-- @inline-css style.css -->
+</head>
+<body>
+<div class="bg"><i></i><i></i><i></i></div>
+<header class="topbar">
+  <button class="logo" id="logo" aria-label="Ekip Oyun Odası"><span class="mark">🎮</span><span>EKİP <b>OYUN ODASI</b></span></button>
+  <div class="top-right">
+    <button class="chip" id="roomChip" hidden><em id="roomLabel">Raum</em> <b id="roomCode"></b> <span>📋</span></button>
+    <button class="iconbtn" id="langBtn"></button>
+    <button class="iconbtn" id="muteBtn" title="Ton an/aus">🔊</button>
+    <button class="iconbtn" id="playersBtn" hidden title="Spieler">👥</button>
+    <button class="iconbtn" id="endBtn" hidden title="Spiel beenden">🏁</button>
+    <button class="iconbtn" id="leaveBtn" hidden title="Raum verlassen">🚪</button>
+  </div>
+</header>
+<main id="app"></main>
+<div class="reactbar" id="reactbar" hidden></div>
+<div id="toasts"></div>
+<div class="overlay" id="overlay" hidden></div>
+<div class="overlay" id="busy" hidden><div class="modal card busy"><div class="spinner"></div><p id="busyText"></p></div></div>
+<canvas id="confetti" hidden></canvas>
+<!-- @inline-js peerjs.min.js -->
+<!-- @inline-js data/_loader.js -->
+<!-- @inline-js data/refs.js -->
+<!-- @inline-js i18n.js -->
+<!-- @DATA -->
+<!-- @inline-js num/_loader.js -->
+<!-- @NUM -->
+<!-- @inline-js quiz/_loader.js -->
+<!-- @inline-js quiz/_aliases.js -->
+<!-- @QUIZ -->
+<!-- @inline-js vendor/leaflet.js -->
+<!-- @GEO -->
+<!-- @inline-js spy/words.js -->
+<!-- @inline-js draw/words.js -->
+<!-- @inline-js word/words.js -->
+<!-- @inline-js meme.js -->
+<!-- @inline-js deep/fragen-de.js -->
+<!-- @inline-js deep/fragen-tr.js -->
+<!-- @inline-js deep/fragen-laender.js -->
+<!-- @inline-js deep/fragen-mehr.js -->
+<!-- @inline-js deep/neu-erdkunde.js -->
+<!-- @inline-js deep/neu-sport.js -->
+<!-- @inline-js deep/neu-film.js -->
+<!-- @inline-js deep/neu-musik.js -->
+<!-- @inline-js deep/neu-kueche.js -->
+<!-- @inline-js deep/neu-alltag.js -->
+<!-- @inline-js deep/neu-alltag2.js -->
+<!-- @inline-js deep/neu-woerter.js -->
+<!-- @inline-js deep/neu-mix.js -->
+<!-- @inline-js deep/neu-mix2.js -->
+<!-- @inline-js launch.js -->
+<!-- @inline-js game.js -->
+</body>
+</html>
