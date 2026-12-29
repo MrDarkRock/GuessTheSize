@@ -2095,8 +2095,7 @@ body.hide-app .bg i:nth-child(1) { background: #c23a8a; } body.hide-app .bg i:nt
 .hiderow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 42px; }
 .hidecur { width: 46px; height: 46px; border-radius: 12px; border: 3px solid #fff; flex: none; }
 .hidetools .dcol { width: 36px; height: 36px; } .hidetools .dsz { width: 42px; height: 42px; } .hfill { padding: 9px 12px; }
-.hshape { width: 46px; height: 46px; padding: 5px; border-radius: 12px; border: 2px solid var(--card-b); background: var(--card); } .hshape svg { display: block; width: 100%; height: 100%; fill: #fff; } .hshape.on { border-color: var(--acc2); background: color-mix(in srgb, var(--acc2) 22%, transparent); }
-.hiderow .hsp { flex: 1; } .hiderow.shapes { flex-wrap: nowrap; justify-content: space-between; } .hiderow.shapes .hshape { flex: 0 1 46px; min-width: 0; height: auto; aspect-ratio: 1; } .hfill { flex: 1; white-space: nowrap; }
+.hiderow .hsp { flex: 1; } .hfill { flex: 1; white-space: nowrap; }
 .hidetools.off .hiderow, .hidetools.off .hidetabs { opacity: .4; }
 .hideinfo { display: grid; gap: 8px; } .hideinfo b { font-family: var(--head); font-size: 18px; } .hideinfo small { color: var(--muted); }
 .hidecnt { display: flex; flex-wrap: wrap; gap: 6px; } .hidecnt i { font-style: normal; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; border: 2px dashed var(--card-b); color: var(--muted); font-weight: 800; } .hidecnt i.on { border: 2px solid var(--good); background: color-mix(in srgb, var(--good) 18%, transparent); }
@@ -2104,7 +2103,7 @@ body.hide-app .bg i:nth-child(1) { background: #c23a8a; } body.hide-app .bg i:nt
 .hidetag { position: absolute; transform: translateX(-50%); max-width: 24%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(11, 13, 31, .85); border: 2px solid var(--pc); }
 .hidersl { display: grid; gap: 2px; } .hidersl small { font-weight: 500; color: var(--muted); font-size: 12px; }
 @media (max-width: 860px) { .hidegrid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 8px 0; } .hidegrid .hidestage { width: min(100%, calc((100dvh - 412px) * 5 / 6)); min-width: min(100%, 240px); }
-  .hiderow { flex-wrap: nowrap; gap: 6px; } .hiderow.shapes { justify-content: space-between; } .hshape { flex: 0 1 46px; min-width: 0; height: auto; aspect-ratio: 1; } .hidetools .btn { padding-top: 10px; padding-bottom: 10px; } .hidetools .dcol { flex: 0 1 36px; min-width: 0; height: 36px; }
+  .hiderow { flex-wrap: nowrap; gap: 6px; } .hidetools .btn { padding-top: 10px; padding-bottom: 10px; } .hidetools .dcol { flex: 0 1 36px; min-width: 0; height: 36px; }
   .hideq:not(.st-hide) .hidestage { width: min(100%, calc((100dvh - 330px) * 5 / 6)); min-width: min(100%, 280px); } .hiderevgrid { grid-template-columns: minmax(0, 1fr); } .hidetools { padding: 10px; gap: 8px; } }
 @media (max-width: 560px) { .gamebar .hidebrand { display: none; } .hidetip { font-size: 13px; } }
 @media (max-height: 560px) and (min-width: 600px) { .hidegrid { grid-template-columns: auto minmax(0, 1fr); } .hidegrid .hidestage { width: calc((100dvh - 24px) * 5 / 6); min-width: 0; } }
@@ -2358,20 +2357,19 @@ window.I18N = (() => {
       pcats: { all: 'Alles gemischt', p_alltag: 'Supermarkt & Alltag', p_haushalt: 'Haushalt & Möbel', p_technik: 'Technik & Geräte', p_werkzeug: 'Werkzeug & Material', p_fahrzeug: 'Autos & Fahrzeuge', p_wohnen: 'Haus & Wohnen', p_luxus: 'Luxus & Kurioses' },
       siteTagline: 'Euer Spieleabend im Browser: {n} Spiele auf Deutsch und Türkisch, 2 bis 10 Spieler, ohne Anmeldung.<br><b>Spiel aussuchen, Raum erstellen, Link teilen.</b>',
       lvlEasy: 'Leicht', lvlNormal: 'Normal', lvlHard: 'Schwer',
-      hideTagline: 'Alle verstecken gleichzeitig einen Klecks im selben Bild: Platz suchen, Farben aus dem Bild aufnehmen, anmalen. Danach sucht jeder die Kleckse der anderen.<br><b>Wer verschwindet im Muster? 2 bis 10 Spieler.</b>',
+      hideTagline: 'Alle verstecken gleichzeitig ihre weiße Figur im selben Bild: Platz suchen, Farben aus dem Bild aufnehmen, anmalen. Danach sucht jeder die Figuren der anderen.<br><b>Wer verschwindet im Muster? 2 bis 10 Spieler.</b>',
       hideRules: [
-        '📍 <b>Platz:</b> Klecks verschieben, Form wählen, drehen.',
-        '🎨 <b>Malen:</b> Neben den Klecks tippen nimmt dort die Farbe auf, auf dem Klecks wird gemalt. 🪣 füllt alles.',
+        '📍 <b>Platz:</b> Figur verschieben und drehen. Alle haben dieselbe.',
+        '🎨 <b>Malen:</b> Neben die Figur tippen nimmt dort die Farbe auf, auf der Figur wird gemalt. 🪣 füllt alles.',
         '🔎 Dann suchen alle gleichzeitig. Daneben getippt = kurz gesperrt.',
-        '👀 Jeder Klecks <b>blinzelt</b> ab und zu, gegen Ende öfter.',
         '🏆 Bis 600 Punkte fürs Finden (schneller = mehr), bis 500 fürs Nicht-gefunden-Werden.',
       ],
-      hideMin: 'Hide Clash braucht mindestens 2 Spieler. Lade noch Freunde ein!', hideTime: 'Zeit zum Verstecken', hideLvl: 'Größe der Kleckse (schwer = klein)', hideIntro: 'Versteck deinen Klecks',
-      hidePlace: 'Platz', hidePaint: 'Malen', hidePlaceTip: 'Zieh den Klecks an eine Stelle, wo er kaum auffällt.', hidePaintTip: 'Neben dem Klecks: Farbe nehmen. Darauf: malen.',
-      hideFill: 'Füllen', hidePeek: 'Klecks kurz ausblenden', hideTurn: 'Drehen', hideReady: 'Fertig', hideEdit: 'Ändern', hideGo: 'Jetzt suchen!',
-      hideFind: 'Finde {n} versteckte Kleckse', hideAll: 'Alle gefunden! Warte auf die anderen …', hideSeekTip: 'Antippen. Achte auf blinzelnde Augen. Dein eigener ist gestrichelt.', hideZoomOn: 'Vergrößern', hideZoomOff: 'Ganzes Bild',
+      hideMin: 'Hide Clash braucht mindestens 2 Spieler. Lade noch Freunde ein!', hideTime: 'Zeit zum Verstecken', hideLvl: 'Größe der Figuren (schwer = klein)', hideIntro: 'Versteck deine Figur',
+      hidePlace: 'Platz', hidePaint: 'Malen', hidePlaceTip: 'Zieh die Figur an eine Stelle, wo sie kaum auffällt.', hidePaintTip: 'Neben der Figur: Farbe nehmen. Darauf: malen.',
+      hideFill: 'Füllen', hidePeek: 'Figur kurz ausblenden', hideTurn: 'Drehen', hideReady: 'Fertig', hideEdit: 'Ändern', hideGo: 'Jetzt suchen!',
+      hideFind: 'Finde {n} versteckte Figuren', hideAll: 'Alle gefunden! Warte auf die anderen …', hideSeekTip: 'Schau genau hin und tippe drauf. Deine eigene ist gestrichelt.', hideZoomOn: 'Vergrößern', hideZoomOff: 'Ganzes Bild',
       hideFound: 'Gefunden', hideBy: 'von {n}/{t} entdeckt', hideNobody: 'von keinem entdeckt!',
-      hideSafeA: 'Unsichtbar', hideSafeX: 'wurde {n}× nicht gefunden.', hideEyeA: 'Adlerauge', hideEyeX: 'fand {n} Kleckse.', hideFastA: 'Schnellster Blick', hideFastX: 'fand einen Klecks nach {s} s.', hideMissA: 'Blindes Huhn', hideMissX: 'tippte {n}× daneben.',
+      hideSafeA: 'Unsichtbar', hideSafeX: 'wurde {n}× nicht gefunden.', hideEyeA: 'Adlerauge', hideEyeX: 'fand {n} Figuren.', hideFastA: 'Schnellster Blick', hideFastX: 'fand eine Figur nach {s} s.', hideMissA: 'Blindes Huhn', hideMissX: 'tippte {n}× daneben.',
       bombTagline: 'Alle gegen die Bombe: Einer sieht sie und darf drücken, die anderen haben die Anleitung. Redet miteinander, bevor die Zeit abläuft.<br><b>Es gewinnen alle oder keiner. 2 bis 10 Spieler, am besten mit Sprachchat.</b>',
       bombRules: [
         '✂️ Reihum <b>entschärft</b> einer. Nur er sieht die Bombe.',
@@ -2552,7 +2550,7 @@ window.I18N = (() => {
       youBanned: '{who} hat dich gebannt!', youBannedSub: 'Diese Runde setzt du aus. Rache ist süß …',
       streakT: 'Heißer Lauf', streakX: 'hatte {n} starke Runden in Folge.', victimT: 'Prügelknabe', victimX: 'wurde {n}× gebannt.',
       setBans: 'Bann (pro 5 Runden 1×)', setBonus: 'Bonusrunden & Serien', on: 'an', off: 'aus',
-      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret und Jahr erkennen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen', price: 'Was kostet das? Echte Preise schätzen', mimic: 'Refrain singen, die anderen geben Sterne', deep: 'Seltene Antworten sinken tiefer', sense: 'Wie genau sind eure Sinne? Farbe, Ton, Zeit, Augenmaß', hide: 'Klecks anmalen, im Bild verstecken, andere finden', bomb: 'Zusammen: einer sieht die Bombe, die anderen die Anleitung' }, isNew: 'NEU',
+      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret und Jahr erkennen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen', price: 'Was kostet das? Echte Preise schätzen', mimic: 'Refrain singen, die anderen geben Sterne', deep: 'Seltene Antworten sinken tiefer', sense: 'Wie genau sind eure Sinne? Farbe, Ton, Zeit, Augenmaß', hide: 'Figur anmalen, im Bild verstecken, andere finden', bomb: 'Zusammen: einer sieht die Bombe, die anderen die Anleitung' }, isNew: 'NEU',
       geoTagline: 'Du landest irgendwo auf der Welt. Schau dich um, lauf die Straße entlang und tipp auf der Karte, wo du bist.<br><b>Wer am nächsten dran ist, gewinnt. 2 bis 10 Spieler.</b>',
       chooseGame: 'Spiel', geoRegion: 'Region',
       geoRegions: { world: 'Ganze Welt', eu: 'Europa', am: 'Amerika', as: 'Asien', afoc: 'Afrika & Ozeanien', detr: 'Deutschland & Türkei' },
@@ -2703,20 +2701,19 @@ window.I18N = (() => {
       pcats: { all: 'Hepsi karışık', p_alltag: 'Market & günlük', p_haushalt: 'Ev & mobilya', p_technik: 'Teknoloji & cihaz', p_werkzeug: 'Alet & malzeme', p_fahrzeug: 'Araba & taşıt', p_wohnen: 'Ev & emlak', p_luxus: 'Lüks & ilginç' },
       siteTagline: 'Tarayıcıda oyun geceniz: Almanca ve Türkçe {n} oyun, 2–10 oyuncu, üyelik yok.<br><b>Oyunu seç, oda kur, linki paylaş.</b>',
       lvlEasy: 'Kolay', lvlNormal: 'Normal', lvlHard: 'Zor',
-      hideTagline: 'Herkes aynı anda aynı resme bir leke saklar: yer bul, rengi resimden al, boya. Sonra herkes diğerlerinin lekesini arar.<br><b>Desenin içinde kim kaybolacak? 2 ila 10 oyuncu.</b>',
+      hideTagline: 'Herkes aynı anda beyaz figürünü aynı resme saklar: yer bul, rengi resimden al, boya. Sonra herkes diğerlerinin figürünü arar.<br><b>Desenin içinde kim kaybolacak? 2 ila 10 oyuncu.</b>',
       hideRules: [
-        '📍 <b>Yer:</b> Lekeyi sürükle, şeklini seç, döndür.',
-        '🎨 <b>Boya:</b> Lekenin yanına dokununca oradaki renk alınır, lekenin üstünde boyarsın. 🪣 tamamını doldurur.',
+        '📍 <b>Yer:</b> Figürü sürükle ve döndür. Herkesin figürü aynı.',
+        '🎨 <b>Boya:</b> Figürün yanına dokununca oradaki renk alınır, figürün üstünde boyarsın. 🪣 tamamını doldurur.',
         '🔎 Sonra herkes aynı anda arar. Boşa dokunursan kısa süre kilitlenirsin.',
-        '👀 Her leke ara sıra <b>göz kırpar</b>, sona doğru daha sık.',
         '🏆 Bulmak en fazla 600 puan (hızlı olan çok alır), bulunmamak en fazla 500 puan.',
       ],
-      hideMin: 'Hide Clash en az 2 oyuncu ister. Arkadaşlarını davet et!', hideTime: 'Saklanma süresi', hideLvl: 'Leke boyu (zor = küçük)', hideIntro: 'Lekeni sakla',
-      hidePlace: 'Yer', hidePaint: 'Boya', hidePlaceTip: 'Lekeyi en az göze batacağı yere sürükle.', hidePaintTip: 'Lekenin yanı: renk al. Lekenin üstü: boya.',
-      hideFill: 'Doldur', hidePeek: 'Lekeyi gizle/göster', hideTurn: 'Döndür', hideReady: 'Hazırım', hideEdit: 'Değiştir', hideGo: 'Şimdi ara!',
-      hideFind: 'Saklanan {n} lekeyi bul', hideAll: 'Hepsini buldun! Diğerleri bekleniyor …', hideSeekTip: 'Bulunca dokun. Kırpılan gözlere dikkat. Kesik çizgili olan senin.', hideZoomOn: 'Yakınlaştır', hideZoomOff: 'Resmin tamamı',
+      hideMin: 'Hide Clash en az 2 oyuncu ister. Arkadaşlarını davet et!', hideTime: 'Saklanma süresi', hideLvl: 'Figür boyu (zor = küçük)', hideIntro: 'Figürünü sakla',
+      hidePlace: 'Yer', hidePaint: 'Boya', hidePlaceTip: 'Figürü en az göze batacağı yere sürükle.', hidePaintTip: 'Figürün yanı: renk al. Figürün üstü: boya.',
+      hideFill: 'Doldur', hidePeek: 'Figürü gizle/göster', hideTurn: 'Döndür', hideReady: 'Hazırım', hideEdit: 'Değiştir', hideGo: 'Şimdi ara!',
+      hideFind: 'Saklanan {n} figürü bul', hideAll: 'Hepsini buldun! Diğerleri bekleniyor …', hideSeekTip: 'İyi bak, bulunca dokun. Kesik çizgili olan senin.', hideZoomOn: 'Yakınlaştır', hideZoomOff: 'Resmin tamamı',
       hideFound: 'Buldu', hideBy: '{n}/{t} kişi buldu', hideNobody: 'kimse bulamadı!',
-      hideSafeA: 'Görünmez', hideSafeX: '{n} kez bulunamadı.', hideEyeA: 'Kartal göz', hideEyeX: '{n} leke buldu.', hideFastA: 'En hızlı bakış', hideFastX: 'bir lekeyi {s} saniyede buldu.', hideMissA: 'Karavana', hideMissX: '{n} kez boşa dokundu.',
+      hideSafeA: 'Görünmez', hideSafeX: '{n} kez bulunamadı.', hideEyeA: 'Kartal göz', hideEyeX: '{n} figür buldu.', hideFastA: 'En hızlı bakış', hideFastX: 'bir figürü {s} saniyede buldu.', hideMissA: 'Karavana', hideMissX: '{n} kez boşa dokundu.',
       bombTagline: 'Hep birlikte bombaya karşı: Biri bombayı görür ve düğmelere basar, talimatlar diğerlerindedir. Süre bitmeden konuşarak çözün.<br><b>Ya herkes kazanır ya hiç kimse. 2 ila 10 oyuncu, en iyisi sesli sohbetle.</b>',
       bombRules: [
         '✂️ Sırayla biri bombayı <b>çözer</b>. Bombayı sadece o görür.',
@@ -2897,7 +2894,7 @@ window.I18N = (() => {
       youBanned: '{who} seni banladı!', youBannedSub: 'Bu turu pas geçiyorsun. İntikam tatlıdır …',
       streakT: 'Ateşli seri', streakX: 'üst üste {n} güçlü tur yaptı.', victimT: 'Günah keçisi', victimX: '{n} kez banlandı.',
       setBans: 'Ban (her 5 turda 1)', setBonus: 'Bonus turlar ve seriler', on: 'açık', off: 'kapalı',
-      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı ve yılı bil', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al', price: 'Bu kaç para? Gerçek fiyatları tahmin et', mimic: 'Nakaratı söyle, diğerleri yıldız versin', deep: 'Nadir cevaplar daha derine batar', sense: 'Duyuların ne kadar keskin? Renk, ses, zaman, göz kararı', hide: 'Lekeni boya, resme sakla, diğerlerini bul', bomb: 'Hep birlikte: biri bombayı görür, diğerleri talimatı' }, isNew: 'YENİ',
+      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı ve yılı bil', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al', price: 'Bu kaç para? Gerçek fiyatları tahmin et', mimic: 'Nakaratı söyle, diğerleri yıldız versin', deep: 'Nadir cevaplar daha derine batar', sense: 'Duyuların ne kadar keskin? Renk, ses, zaman, göz kararı', hide: 'Figürünü boya, resme sakla, diğerlerini bul', bomb: 'Hep birlikte: biri bombayı görür, diğerleri talimatı' }, isNew: 'YENİ',
       geoTagline: 'Dünyanın herhangi bir yerine düşüyorsun. Etrafına bak, sokakta yürü ve haritada nerede olduğunu işaretle.<br><b>En yakın tahmin kazanır. 2 ila 10 oyuncu.</b>',
       chooseGame: 'Oyun', geoRegion: 'Bölge',
       geoRegions: { world: 'Tüm dünya', eu: 'Avrupa', am: 'Amerika', as: 'Asya', afoc: 'Afrika ve Okyanusya', detr: 'Almanya ve Türkiye' },
@@ -18135,7 +18132,7 @@ window.__launchGate = (() => {
   const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch { /* privater Modus */ } return ''; };
   const MAX_PLAYERS = 10;
   const INTRO_MS = 1800;
-  const BUILD = 'de01483b31';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
+  const BUILD = '11a96767b3';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
   const REVEAL_MS = 22000;
   const HIT = Math.log10(1.05);       // Volltreffer: max. 5 % daneben
   const JOKER_MIN = 700;              // Joker gewinnt ab 700 Grundpunkten (≈ Faktor 2)
@@ -23925,25 +23922,19 @@ window.__launchGate = (() => {
   }
 
   // =====================================================================
-  //  HIDE CLASH: Alle verstecken gleichzeitig ihren Klecks im selben Bild, danach suchen alle die Kleckse der anderen.
-  //  Ablauf pro Runde: verstecken (Platz, Form, Farbe aus dem Bild aufnehmen, malen) → suchen (antippen) → Auflösung.
+  //  HIDE CLASH: Alle verstecken gleichzeitig ihre Figur im selben Bild, danach suchen alle die Figuren der anderen.
+  //  Ablauf pro Runde: verstecken (Platz, Farbe aus dem Bild aufnehmen, malen) → suchen (antippen) → Auflösung.
   //  Die Bilder entstehen auf jedem Gerät aus derselben Startzahl, nur aus Flächen und Linien (keine Emojis, die sähen je Handy anders aus).
-  //  Jeder Klecks blinzelt ab und zu, damit auch ein perfekt bemalter gefunden werden kann.
+  //  Die Figur hat keine Augen und blinzelt nicht: In der Suche verrät nur die Bemalung, wo sie sitzt.
   //  (wird von build.js an der Stelle /* @include hide.js */ in game.js eingefügt)
   // =====================================================================
   const HIDE_MIN = 2, HW = 1000, HH = 1200, HIDE_LOCK = 1200, HIDE_BR = [55, 120, 260];
-  const HIDE_SIZE = [190, 150, 115];   // Größe des Kleckses je Schwierigkeit
-  const HIDE_SHAPES = [
-    'M500 90C700 90 850 240 860 470C870 720 800 910 640 900C590 896 560 850 500 850C440 850 410 896 360 900C200 910 130 720 140 470C150 240 300 90 500 90Z',
-    'M180 80H820Q880 80 880 140V860Q880 920 820 920H180Q120 920 120 860V140Q120 80 180 80Z',
-    'M500 40C620 40 690 130 690 250V750C690 870 620 960 500 960C380 960 310 870 310 750V250C310 130 380 40 500 40Z',
-    'M500 80A420 420 0 1 1 499 80Z',
-    'M500 90Q560 90 595 150L905 770Q950 890 820 900H180Q50 890 95 770L405 150Q440 90 500 90Z',
-    'M300 330C300 170 480 110 590 190C740 130 880 250 850 390C960 460 950 640 830 690C800 830 620 880 520 800C400 890 220 830 200 690C60 650 50 450 180 390C180 350 230 320 300 330Z',
-  ];
-  let hidePaths = null, hideTest = null;
-  const hidePath = s => { hidePaths = hidePaths || HIDE_SHAPES.map(d => new Path2D(d)); return hidePaths[s] || hidePaths[0]; };
-  const hideInside = (s, x, y) => { hideTest = hideTest || document.createElement('canvas').getContext('2d'); return [[0, 0], [35, 0], [-35, 0], [0, 35], [0, -35]].some(([a, b]) => hideTest.isPointInPath(hidePath(s), x + a, y + b)); };
+  const HIDE_SIZE = [225, 185, 145];   // Größe der Figur je Schwierigkeit
+  // Alle haben dieselbe Figur (eigene Zeichnung: schlichtes weißes Männchen ohne Gesicht), nur Platz, Drehung und Farbe zählen
+  const HIDE_FIG = 'M500 50C590 50 640 110 640 185C640 245 612 290 575 315C650 322 715 350 745 420L835 640C852 690 790 725 760 675L680 530L690 880C690 965 550 965 545 880L520 700Q500 680 480 700L455 880C450 965 310 965 310 880L320 530L240 675C210 725 148 690 165 640L255 420C285 350 350 322 425 315C388 290 360 245 360 185C360 110 410 50 500 50Z';
+  let hideP2 = null, hideTest = null;
+  const hidePath = () => hideP2 = hideP2 || new Path2D(HIDE_FIG);
+  const hideInside = (x, y) => { hideTest = hideTest || document.createElement('canvas').getContext('2d'); return [[0, 0], [45, 0], [-45, 0], [0, 45], [0, -45]].some(([a, b]) => hideTest.isPointInPath(hidePath(), x + a, y + b)); };
 
   // ---------- Bilder (1000 × 1200, vollständig aus der Startzahl) ----------
   const HIDE_SCENES = {
@@ -24041,7 +24032,7 @@ window.__launchGate = (() => {
     c.save(); c.beginPath(); c.rect(0, 0, HW, HH); c.clip(); HIDE_SCENES[id](c, u); c.restore();
   }
 
-  // ---------- Klecks ----------
+  // ---------- Figur ----------
   const hideCol = c => (/^#[0-9a-f]{6}$/i.test(c) ? c : '#ffffff');
   const hideNum = (v, a, b) => clamp(Number.isFinite(+v) ? Math.round(+v) : a, a, b);
   function hideClean(f) {
@@ -24050,18 +24041,17 @@ window.__launchGate = (() => {
       const p = (Array.isArray(s?.p) ? s.p.slice(0, Math.min(1600, left)) : []).map(v => hideNum(v, -200, 1200)); if (p.length < 2) continue;
       if (p.length % 2) p.pop(); left -= p.length; st.push({ c: hideCol(s.c), w: HIDE_BR.includes(+s.w) ? +s.w : HIDE_BR[1], p });
     }
-    return { x: hideNum(f?.x, 40, HW - 40), y: hideNum(f?.y, 40, HH - 40), r: hideNum(f?.r, 0, 359), s: hideNum(f?.s, 0, HIDE_SHAPES.length - 1), f: hideCol(f?.f), st };
+    return { x: hideNum(f?.x, 40, HW - 40), y: hideNum(f?.y, 40, HH - 40), r: hideNum(f?.r, 0, 359), f: hideCol(f?.f), st };
   }
-  const hideFresh = () => ({ x: Math.round(150 + Math.random() * 700), y: Math.round(200 + Math.random() * 800), r: 0, s: 0, f: '#ffffff', st: [] });
-  function hideFig(c, f, size, eyes) {
+  const hideFresh = () => ({ x: Math.round(150 + Math.random() * 700), y: Math.round(200 + Math.random() * 800), r: 0, f: '#ffffff', st: [] });
+  function hideFig(c, f, size) {
     c.save(); c.translate(f.x, f.y); c.rotate(f.r * Math.PI / 180); c.scale(size / 1000, size / 1000); c.translate(-500, -500);
-    c.save(); c.clip(hidePath(f.s)); c.fillStyle = f.f; c.fillRect(0, 0, 1000, 1000); c.lineCap = c.lineJoin = 'round';
+    c.save(); c.clip(hidePath()); c.fillStyle = f.f; c.fillRect(0, 0, 1000, 1000); c.lineCap = c.lineJoin = 'round';
     for (const s of f.st) { const p = s.p; c.fillStyle = c.strokeStyle = s.c; c.lineWidth = s.w; c.beginPath(); if (p.length === 2) { c.arc(p[0], p[1], s.w / 2, 0, 6.2832); c.fill(); continue; } c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); }
     c.restore();
-    if (eyes) for (const x of [405, 595]) { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, 430, 78, 0, 6.2832); c.fill(); c.fillStyle = '#14142b'; c.beginPath(); c.arc(x + 8, 438, 40, 0, 6.2832); c.fill(); }
     c.restore();
   }
-  function hideRing(c, f, size, k, w, dash) { c.save(); c.translate(f.x, f.y); c.rotate(f.r * Math.PI / 180); c.scale(size / 1000, size / 1000); c.translate(-500, -500); c.lineWidth = w / size * 1000; c.strokeStyle = k; if (dash) c.setLineDash([60, 45]); c.stroke(hidePath(f.s)); c.restore(); }
+  function hideRing(c, f, size, k, w, dash) { c.save(); c.translate(f.x, f.y); c.rotate(f.r * Math.PI / 180); c.scale(size / 1000, size / 1000); c.translate(-500, -500); c.lineWidth = w / size * 1000; c.strokeStyle = k; if (dash) c.setLineDash([60, 45]); c.stroke(hidePath()); c.restore(); }
 
   // ---------- Host ----------
   function buildHideRounds() {
@@ -24087,7 +24077,7 @@ window.__launchGate = (() => {
     q.step = 'seek'; for (const p of H.players) hideSecrets(p.pid);
     hideStep('seek', clamp(22 + 7 * q.order.length, 36, 80) * 1000);
   }
-  // Beim Verstecken bekommt jeder nur den eigenen Klecks zurück, beim Suchen alle (ohne Namen)
+  // Beim Verstecken bekommt jeder nur die eigene Figur zurück, beim Suchen alle (ohne Namen)
   function hideSecrets(pid) {
     const q = H.q; if (q?.type !== 'hide') return;
     if (q.step === 'hide') return q.figs[pid] && sendTo(pid, { t: 'hideMine', id: q.id, fig: q.figs[pid] });
@@ -24201,11 +24191,9 @@ window.__launchGate = (() => {
         <div class="hiderow cols"><i class="hidecur" id="hideCur" style="background:${HD.col}"></i>${HD.cols.slice(0, 4).map(c => `<button class="dcol" style="--c:${c}" data-hc="${c}" aria-label="${c}" ${dis}></button>`).join('')}<span class="hsp"></span><button class="dsz" id="hideUndo" title="${T('drawUndo')}" ${dis}>↶</button><button class="dsz ${HD.peek ? 'on' : ''}" id="hidePeek" title="${T('hidePeek')}" ${dis}>👁️</button></div>
         <div class="hiderow">${HIDE_BR.map((w, i) => `<button class="dsz ${HD.br === i ? 'on' : ''}" data-hb="${i}" ${dis}><i style="--s:${8 + i * 8}px"></i></button>`).join('')}
           <button class="btn hfill" id="hideFill" ${dis}>🪣 ${T('hideFill')}</button></div>`
-      : `<div class="hiderow shapes">${HIDE_SHAPES.map((d, i) => `<button class="hshape ${f.s === i ? 'on' : ''}" data-hs="${i}" ${dis}><svg viewBox="0 0 1000 1000"><path d="${d}"/></svg></button>`).join('')}</div>
-        <div class="hiderow"><button class="btn" data-hr="-15" ${dis}>↺</button><button class="btn" data-hr="15" ${dis}>↻</button><span class="hint">${T('hideTurn')}</span></div>`}
+      : `<div class="hiderow"><button class="btn" data-hr="-15" ${dis}>↺</button><button class="btn" data-hr="15" ${dis}>↻</button><span class="hint">${T('hideTurn')}</span></div>`}
 `;
     $$('[data-ht]', el).forEach(b => b.onclick = () => { HD.tab = b.dataset.ht; HD.view = null; HD.peek = false; Sound.pop(); hideTools(); });
-    $$('[data-hs]', el).forEach(b => b.onclick = () => { HD.fig.s = +b.dataset.hs; hideTouch(); hideTools(); });
     $$('[data-hr]', el).forEach(b => b.onclick = () => { HD.fig.r = (HD.fig.r + +b.dataset.hr + 360) % 360; hideTouch(); });
     $$('[data-hc]', el).forEach(b => b.onclick = () => { HD.col = b.dataset.hc; hideTools(); });
     $$('[data-hb]', el).forEach(b => b.onclick = () => { HD.br = +b.dataset.hb; hideTools(); });
@@ -24219,7 +24207,7 @@ window.__launchGate = (() => {
   const hideKeepCol = c => { HD.cols = [c, ...HD.cols.filter(x => x !== c)].slice(0, 5); };
   const hideFlush = () => { clearTimeout(HD.sendT); HD.sendT = 0; if (!HD.dirty || HD.ready || S?.q?.id !== HD.id || S.phase !== 'question' || S.q.step !== 'hide') return; HD.dirty = false; HD.lastSend = Date.now(); send({ t: 'guess', a: 'fig', fig: HD.fig }); };
   function hideTouch() { HD.dirty = true; if (!HD.sendT) HD.sendT = setTimeout(hideFlush, 700); }
-  // Sichtfenster: beim Malen nah am Klecks, beim Suchen ganz oder 2-fach
+  // Sichtfenster: beim Malen nah an der Figur, beim Suchen ganz oder 2-fach
   function hideView() {
     const q = S.q; if (HD.view) return HD.view;
     if (q.step === 'hide' && HD.tab === 'paint') { const w = q.size * 2.3; return HD.view = { w, x: clamp(HD.fig.x - w / 2, 0, HW - w), y: clamp(HD.fig.y - w * 0.6, 0, HH - w * 1.2) }; }
@@ -24237,12 +24225,10 @@ window.__launchGate = (() => {
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(hideBg(cv, q.scene, q.seed, v), 0, 0); c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k);
     if (q.step === 'hide') {
       if (left < 400) hideFlush();
-      if (!HD.peek) hideFig(c, HD.fig, q.size, HD.tab === 'place' && now % 3000 < 1800);
+      if (!HD.peek) hideFig(c, HD.fig, q.size);
       const lw = v.w / 260; hideRing(c, HD.fig, q.size, 'rgba(0,0,0,.55)', lw * 2); hideRing(c, HD.fig, q.size, '#fff', lw, true); return;
     }
-    // Suchen: Blinzeln am Anfang selten, am Ende öfter
-    const el = q.dur - left, P = el > q.dur * 0.5 ? 2600 : 5600;
-    HD.figs.forEach((f, i) => { const got = HD.got.includes(i), own = i === HD.mine; hideFig(c, f, q.size, got || (el + i * 1370) % P < 480); if (got || own) hideRing(c, f, q.size, got ? '#5ef0a0' : 'rgba(255,255,255,.8)', v.w / 190, own); });
+    HD.figs.forEach((f, i) => { const got = HD.got.includes(i), own = i === HD.mine; hideFig(c, f, q.size); if (got || own) hideRing(c, f, q.size, got ? '#5ef0a0' : 'rgba(255,255,255,.8)', v.w / 190, own); });
     HD.fx = HD.fx.filter(x => now - x.t < 700);
     for (const x of HD.fx) { const a = (now - x.t) / 700, f = x.k != null ? HD.figs[x.k] : x; if (!f) continue; c.globalAlpha = 1 - a; c.lineWidth = v.w / 110; c.strokeStyle = x.k != null ? '#5ef0a0' : '#ff4b4b'; c.beginPath(); if (x.k != null) c.arc(f.x, f.y, q.size * (0.5 + a * 0.7), 0, 6.2832); else { const s = v.w / 32; c.moveTo(f.x - s, f.y - s); c.lineTo(f.x + s, f.y + s); c.moveTo(f.x + s, f.y - s); c.lineTo(f.x - s, f.y + s); } c.stroke(); c.globalAlpha = 1; }
     $('#hideStage').classList.toggle('locked', now < HD.lock);
@@ -24260,7 +24246,7 @@ window.__launchGate = (() => {
       if (HD.ready) { mode = null; return; }
       if (HD.tab === 'place') { mode = 'place'; return place(p); }
       const l = local(p); HD.peek = false;
-      if (hideInside(HD.fig.s, l[0], l[1])) { if (HD.fig.st.length >= 260) { mode = null; return; } mode = 'paint'; HD.fig.st = [...HD.fig.st, { c: HD.col, w: HIDE_BR[HD.br], p: l }]; hideKeepCol(HD.col); hideTouch(); } else { mode = 'pick'; take(p); }
+      if (hideInside(l[0], l[1])) { if (HD.fig.st.length >= 260) { mode = null; return; } mode = 'paint'; HD.fig.st = [...HD.fig.st, { c: HD.col, w: HIDE_BR[HD.br], p: l }]; hideKeepCol(HD.col); hideTouch(); } else { mode = 'pick'; take(p); }
     });
     cv.addEventListener('pointermove', e => {
       if (!mode || e.pointerId !== start.id) return; e.preventDefault(); const p = at(e);
@@ -24281,7 +24267,7 @@ window.__launchGate = (() => {
   function hideRevealPaint() {
     const cv = $('#hideRev'), R = S?.reveal; if (!cv || !R || !hideFit(cv)) return; const c = cv.getContext('2d'), v = { x: 0, y: 0, w: HW }, k = cv.width / HW;
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(hideBg(cv, R.scene, R.seed, v), 0, 0); c.setTransform(k, 0, 0, k, 0, 0); if (HD.id !== R.id) return;
-    HD.figs.forEach((f, i) => { hideFig(c, f, R.size, true); hideRing(c, f, R.size, pById(R.who[i])?.color || '#fff', 7); });
+    HD.figs.forEach((f, i) => { hideFig(c, f, R.size); hideRing(c, f, R.size, pById(R.who[i])?.color || '#fff', 7); });
     $('#hideTags').innerHTML = HD.figs.map((f, i) => { const p = pById(R.who[i]); return p ? `<span class="hidetag" style="--pc:${p.color};left:${clamp(f.x / 10, 12, 88)}%;top:${clamp((f.y + R.size * 0.62) / 12, 3, 96)}%">${p.avatar} ${esc(p.name)}</span>` : ''; }).join('');
   }
   addEventListener('resize', () => { if ($('#hideRev')) hideRevealPaint(); });

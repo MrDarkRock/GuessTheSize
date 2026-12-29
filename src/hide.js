@@ -1,23 +1,17 @@
   // =====================================================================
-  //  HIDE CLASH: Alle verstecken gleichzeitig ihren Klecks im selben Bild, danach suchen alle die Kleckse der anderen.
-  //  Ablauf pro Runde: verstecken (Platz, Form, Farbe aus dem Bild aufnehmen, malen) → suchen (antippen) → Auflösung.
+  //  HIDE CLASH: Alle verstecken gleichzeitig ihre Figur im selben Bild, danach suchen alle die Figuren der anderen.
+  //  Ablauf pro Runde: verstecken (Platz, Farbe aus dem Bild aufnehmen, malen) → suchen (antippen) → Auflösung.
   //  Die Bilder entstehen auf jedem Gerät aus derselben Startzahl, nur aus Flächen und Linien (keine Emojis, die sähen je Handy anders aus).
-  //  Jeder Klecks blinzelt ab und zu, damit auch ein perfekt bemalter gefunden werden kann.
+  //  Die Figur hat keine Augen und blinzelt nicht: In der Suche verrät nur die Bemalung, wo sie sitzt.
   //  (wird von build.js an der Stelle /* @include hide.js */ in game.js eingefügt)
   // =====================================================================
   const HIDE_MIN = 2, HW = 1000, HH = 1200, HIDE_LOCK = 1200, HIDE_BR = [55, 120, 260];
-  const HIDE_SIZE = [190, 150, 115];   // Größe des Kleckses je Schwierigkeit
-  const HIDE_SHAPES = [
-    'M500 90C700 90 850 240 860 470C870 720 800 910 640 900C590 896 560 850 500 850C440 850 410 896 360 900C200 910 130 720 140 470C150 240 300 90 500 90Z',
-    'M180 80H820Q880 80 880 140V860Q880 920 820 920H180Q120 920 120 860V140Q120 80 180 80Z',
-    'M500 40C620 40 690 130 690 250V750C690 870 620 960 500 960C380 960 310 870 310 750V250C310 130 380 40 500 40Z',
-    'M500 80A420 420 0 1 1 499 80Z',
-    'M500 90Q560 90 595 150L905 770Q950 890 820 900H180Q50 890 95 770L405 150Q440 90 500 90Z',
-    'M300 330C300 170 480 110 590 190C740 130 880 250 850 390C960 460 950 640 830 690C800 830 620 880 520 800C400 890 220 830 200 690C60 650 50 450 180 390C180 350 230 320 300 330Z',
-  ];
-  let hidePaths = null, hideTest = null;
-  const hidePath = s => { hidePaths = hidePaths || HIDE_SHAPES.map(d => new Path2D(d)); return hidePaths[s] || hidePaths[0]; };
-  const hideInside = (s, x, y) => { hideTest = hideTest || document.createElement('canvas').getContext('2d'); return [[0, 0], [35, 0], [-35, 0], [0, 35], [0, -35]].some(([a, b]) => hideTest.isPointInPath(hidePath(s), x + a, y + b)); };
+  const HIDE_SIZE = [225, 185, 145];   // Größe der Figur je Schwierigkeit
+  // Alle haben dieselbe Figur (eigene Zeichnung: schlichtes weißes Männchen ohne Gesicht), nur Platz, Drehung und Farbe zählen
+  const HIDE_FIG = 'M500 50C590 50 640 110 640 185C640 245 612 290 575 315C650 322 715 350 745 420L835 640C852 690 790 725 760 675L680 530L690 880C690 965 550 965 545 880L520 700Q500 680 480 700L455 880C450 965 310 965 310 880L320 530L240 675C210 725 148 690 165 640L255 420C285 350 350 322 425 315C388 290 360 245 360 185C360 110 410 50 500 50Z';
+  let hideP2 = null, hideTest = null;
+  const hidePath = () => hideP2 = hideP2 || new Path2D(HIDE_FIG);
+  const hideInside = (x, y) => { hideTest = hideTest || document.createElement('canvas').getContext('2d'); return [[0, 0], [45, 0], [-45, 0], [0, 45], [0, -45]].some(([a, b]) => hideTest.isPointInPath(hidePath(), x + a, y + b)); };
 
   // ---------- Bilder (1000 × 1200, vollständig aus der Startzahl) ----------
   const HIDE_SCENES = {
@@ -115,7 +109,7 @@
     c.save(); c.beginPath(); c.rect(0, 0, HW, HH); c.clip(); HIDE_SCENES[id](c, u); c.restore();
   }
 
-  // ---------- Klecks ----------
+  // ---------- Figur ----------
   const hideCol = c => (/^#[0-9a-f]{6}$/i.test(c) ? c : '#ffffff');
   const hideNum = (v, a, b) => clamp(Number.isFinite(+v) ? Math.round(+v) : a, a, b);
   function hideClean(f) {
@@ -124,18 +118,17 @@
       const p = (Array.isArray(s?.p) ? s.p.slice(0, Math.min(1600, left)) : []).map(v => hideNum(v, -200, 1200)); if (p.length < 2) continue;
       if (p.length % 2) p.pop(); left -= p.length; st.push({ c: hideCol(s.c), w: HIDE_BR.includes(+s.w) ? +s.w : HIDE_BR[1], p });
     }
-    return { x: hideNum(f?.x, 40, HW - 40), y: hideNum(f?.y, 40, HH - 40), r: hideNum(f?.r, 0, 359), s: hideNum(f?.s, 0, HIDE_SHAPES.length - 1), f: hideCol(f?.f), st };
+    return { x: hideNum(f?.x, 40, HW - 40), y: hideNum(f?.y, 40, HH - 40), r: hideNum(f?.r, 0, 359), f: hideCol(f?.f), st };
   }
-  const hideFresh = () => ({ x: Math.round(150 + Math.random() * 700), y: Math.round(200 + Math.random() * 800), r: 0, s: 0, f: '#ffffff', st: [] });
-  function hideFig(c, f, size, eyes) {
+  const hideFresh = () => ({ x: Math.round(150 + Math.random() * 700), y: Math.round(200 + Math.random() * 800), r: 0, f: '#ffffff', st: [] });
+  function hideFig(c, f, size) {
     c.save(); c.translate(f.x, f.y); c.rotate(f.r * Math.PI / 180); c.scale(size / 1000, size / 1000); c.translate(-500, -500);
-    c.save(); c.clip(hidePath(f.s)); c.fillStyle = f.f; c.fillRect(0, 0, 1000, 1000); c.lineCap = c.lineJoin = 'round';
+    c.save(); c.clip(hidePath()); c.fillStyle = f.f; c.fillRect(0, 0, 1000, 1000); c.lineCap = c.lineJoin = 'round';
     for (const s of f.st) { const p = s.p; c.fillStyle = c.strokeStyle = s.c; c.lineWidth = s.w; c.beginPath(); if (p.length === 2) { c.arc(p[0], p[1], s.w / 2, 0, 6.2832); c.fill(); continue; } c.moveTo(p[0], p[1]); for (let i = 2; i < p.length; i += 2) c.lineTo(p[i], p[i + 1]); c.stroke(); }
     c.restore();
-    if (eyes) for (const x of [405, 595]) { c.fillStyle = '#fff'; c.beginPath(); c.arc(x, 430, 78, 0, 6.2832); c.fill(); c.fillStyle = '#14142b'; c.beginPath(); c.arc(x + 8, 438, 40, 0, 6.2832); c.fill(); }
     c.restore();
   }
-  function hideRing(c, f, size, k, w, dash) { c.save(); c.translate(f.x, f.y); c.rotate(f.r * Math.PI / 180); c.scale(size / 1000, size / 1000); c.translate(-500, -500); c.lineWidth = w / size * 1000; c.strokeStyle = k; if (dash) c.setLineDash([60, 45]); c.stroke(hidePath(f.s)); c.restore(); }
+  function hideRing(c, f, size, k, w, dash) { c.save(); c.translate(f.x, f.y); c.rotate(f.r * Math.PI / 180); c.scale(size / 1000, size / 1000); c.translate(-500, -500); c.lineWidth = w / size * 1000; c.strokeStyle = k; if (dash) c.setLineDash([60, 45]); c.stroke(hidePath()); c.restore(); }
 
   // ---------- Host ----------
   function buildHideRounds() {
@@ -161,7 +154,7 @@
     q.step = 'seek'; for (const p of H.players) hideSecrets(p.pid);
     hideStep('seek', clamp(22 + 7 * q.order.length, 36, 80) * 1000);
   }
-  // Beim Verstecken bekommt jeder nur den eigenen Klecks zurück, beim Suchen alle (ohne Namen)
+  // Beim Verstecken bekommt jeder nur die eigene Figur zurück, beim Suchen alle (ohne Namen)
   function hideSecrets(pid) {
     const q = H.q; if (q?.type !== 'hide') return;
     if (q.step === 'hide') return q.figs[pid] && sendTo(pid, { t: 'hideMine', id: q.id, fig: q.figs[pid] });
@@ -275,11 +268,9 @@
         <div class="hiderow cols"><i class="hidecur" id="hideCur" style="background:${HD.col}"></i>${HD.cols.slice(0, 4).map(c => `<button class="dcol" style="--c:${c}" data-hc="${c}" aria-label="${c}" ${dis}></button>`).join('')}<span class="hsp"></span><button class="dsz" id="hideUndo" title="${T('drawUndo')}" ${dis}>↶</button><button class="dsz ${HD.peek ? 'on' : ''}" id="hidePeek" title="${T('hidePeek')}" ${dis}>👁️</button></div>
         <div class="hiderow">${HIDE_BR.map((w, i) => `<button class="dsz ${HD.br === i ? 'on' : ''}" data-hb="${i}" ${dis}><i style="--s:${8 + i * 8}px"></i></button>`).join('')}
           <button class="btn hfill" id="hideFill" ${dis}>🪣 ${T('hideFill')}</button></div>`
-      : `<div class="hiderow shapes">${HIDE_SHAPES.map((d, i) => `<button class="hshape ${f.s === i ? 'on' : ''}" data-hs="${i}" ${dis}><svg viewBox="0 0 1000 1000"><path d="${d}"/></svg></button>`).join('')}</div>
-        <div class="hiderow"><button class="btn" data-hr="-15" ${dis}>↺</button><button class="btn" data-hr="15" ${dis}>↻</button><span class="hint">${T('hideTurn')}</span></div>`}
+      : `<div class="hiderow"><button class="btn" data-hr="-15" ${dis}>↺</button><button class="btn" data-hr="15" ${dis}>↻</button><span class="hint">${T('hideTurn')}</span></div>`}
 `;
     $$('[data-ht]', el).forEach(b => b.onclick = () => { HD.tab = b.dataset.ht; HD.view = null; HD.peek = false; Sound.pop(); hideTools(); });
-    $$('[data-hs]', el).forEach(b => b.onclick = () => { HD.fig.s = +b.dataset.hs; hideTouch(); hideTools(); });
     $$('[data-hr]', el).forEach(b => b.onclick = () => { HD.fig.r = (HD.fig.r + +b.dataset.hr + 360) % 360; hideTouch(); });
     $$('[data-hc]', el).forEach(b => b.onclick = () => { HD.col = b.dataset.hc; hideTools(); });
     $$('[data-hb]', el).forEach(b => b.onclick = () => { HD.br = +b.dataset.hb; hideTools(); });
@@ -293,7 +284,7 @@
   const hideKeepCol = c => { HD.cols = [c, ...HD.cols.filter(x => x !== c)].slice(0, 5); };
   const hideFlush = () => { clearTimeout(HD.sendT); HD.sendT = 0; if (!HD.dirty || HD.ready || S?.q?.id !== HD.id || S.phase !== 'question' || S.q.step !== 'hide') return; HD.dirty = false; HD.lastSend = Date.now(); send({ t: 'guess', a: 'fig', fig: HD.fig }); };
   function hideTouch() { HD.dirty = true; if (!HD.sendT) HD.sendT = setTimeout(hideFlush, 700); }
-  // Sichtfenster: beim Malen nah am Klecks, beim Suchen ganz oder 2-fach
+  // Sichtfenster: beim Malen nah an der Figur, beim Suchen ganz oder 2-fach
   function hideView() {
     const q = S.q; if (HD.view) return HD.view;
     if (q.step === 'hide' && HD.tab === 'paint') { const w = q.size * 2.3; return HD.view = { w, x: clamp(HD.fig.x - w / 2, 0, HW - w), y: clamp(HD.fig.y - w * 0.6, 0, HH - w * 1.2) }; }
@@ -311,12 +302,10 @@
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(hideBg(cv, q.scene, q.seed, v), 0, 0); c.setTransform(k, 0, 0, k, -v.x * k, -v.y * k);
     if (q.step === 'hide') {
       if (left < 400) hideFlush();
-      if (!HD.peek) hideFig(c, HD.fig, q.size, HD.tab === 'place' && now % 3000 < 1800);
+      if (!HD.peek) hideFig(c, HD.fig, q.size);
       const lw = v.w / 260; hideRing(c, HD.fig, q.size, 'rgba(0,0,0,.55)', lw * 2); hideRing(c, HD.fig, q.size, '#fff', lw, true); return;
     }
-    // Suchen: Blinzeln am Anfang selten, am Ende öfter
-    const el = q.dur - left, P = el > q.dur * 0.5 ? 2600 : 5600;
-    HD.figs.forEach((f, i) => { const got = HD.got.includes(i), own = i === HD.mine; hideFig(c, f, q.size, got || (el + i * 1370) % P < 480); if (got || own) hideRing(c, f, q.size, got ? '#5ef0a0' : 'rgba(255,255,255,.8)', v.w / 190, own); });
+    HD.figs.forEach((f, i) => { const got = HD.got.includes(i), own = i === HD.mine; hideFig(c, f, q.size); if (got || own) hideRing(c, f, q.size, got ? '#5ef0a0' : 'rgba(255,255,255,.8)', v.w / 190, own); });
     HD.fx = HD.fx.filter(x => now - x.t < 700);
     for (const x of HD.fx) { const a = (now - x.t) / 700, f = x.k != null ? HD.figs[x.k] : x; if (!f) continue; c.globalAlpha = 1 - a; c.lineWidth = v.w / 110; c.strokeStyle = x.k != null ? '#5ef0a0' : '#ff4b4b'; c.beginPath(); if (x.k != null) c.arc(f.x, f.y, q.size * (0.5 + a * 0.7), 0, 6.2832); else { const s = v.w / 32; c.moveTo(f.x - s, f.y - s); c.lineTo(f.x + s, f.y + s); c.moveTo(f.x + s, f.y - s); c.lineTo(f.x - s, f.y + s); } c.stroke(); c.globalAlpha = 1; }
     $('#hideStage').classList.toggle('locked', now < HD.lock);
@@ -334,7 +323,7 @@
       if (HD.ready) { mode = null; return; }
       if (HD.tab === 'place') { mode = 'place'; return place(p); }
       const l = local(p); HD.peek = false;
-      if (hideInside(HD.fig.s, l[0], l[1])) { if (HD.fig.st.length >= 260) { mode = null; return; } mode = 'paint'; HD.fig.st = [...HD.fig.st, { c: HD.col, w: HIDE_BR[HD.br], p: l }]; hideKeepCol(HD.col); hideTouch(); } else { mode = 'pick'; take(p); }
+      if (hideInside(l[0], l[1])) { if (HD.fig.st.length >= 260) { mode = null; return; } mode = 'paint'; HD.fig.st = [...HD.fig.st, { c: HD.col, w: HIDE_BR[HD.br], p: l }]; hideKeepCol(HD.col); hideTouch(); } else { mode = 'pick'; take(p); }
     });
     cv.addEventListener('pointermove', e => {
       if (!mode || e.pointerId !== start.id) return; e.preventDefault(); const p = at(e);
@@ -355,7 +344,7 @@
   function hideRevealPaint() {
     const cv = $('#hideRev'), R = S?.reveal; if (!cv || !R || !hideFit(cv)) return; const c = cv.getContext('2d'), v = { x: 0, y: 0, w: HW }, k = cv.width / HW;
     c.setTransform(1, 0, 0, 1, 0, 0); c.drawImage(hideBg(cv, R.scene, R.seed, v), 0, 0); c.setTransform(k, 0, 0, k, 0, 0); if (HD.id !== R.id) return;
-    HD.figs.forEach((f, i) => { hideFig(c, f, R.size, true); hideRing(c, f, R.size, pById(R.who[i])?.color || '#fff', 7); });
+    HD.figs.forEach((f, i) => { hideFig(c, f, R.size); hideRing(c, f, R.size, pById(R.who[i])?.color || '#fff', 7); });
     $('#hideTags').innerHTML = HD.figs.map((f, i) => { const p = pById(R.who[i]); return p ? `<span class="hidetag" style="--pc:${p.color};left:${clamp(f.x / 10, 12, 88)}%;top:${clamp((f.y + R.size * 0.62) / 12, 3, 96)}%">${p.avatar} ${esc(p.name)}</span>` : ''; }).join('');
   }
   addEventListener('resize', () => { if ($('#hideRev')) hideRevealPaint(); });

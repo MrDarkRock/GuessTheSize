@@ -1419,8 +1419,7 @@ body.hide-app .bg i:nth-child(1) { background: #c23a8a; } body.hide-app .bg i:nt
 .hiderow { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-height: 42px; }
 .hidecur { width: 46px; height: 46px; border-radius: 12px; border: 3px solid #fff; flex: none; }
 .hidetools .dcol { width: 36px; height: 36px; } .hidetools .dsz { width: 42px; height: 42px; } .hfill { padding: 9px 12px; }
-.hshape { width: 46px; height: 46px; padding: 5px; border-radius: 12px; border: 2px solid var(--card-b); background: var(--card); } .hshape svg { display: block; width: 100%; height: 100%; fill: #fff; } .hshape.on { border-color: var(--acc2); background: color-mix(in srgb, var(--acc2) 22%, transparent); }
-.hiderow .hsp { flex: 1; } .hiderow.shapes { flex-wrap: nowrap; justify-content: space-between; } .hiderow.shapes .hshape { flex: 0 1 46px; min-width: 0; height: auto; aspect-ratio: 1; } .hfill { flex: 1; white-space: nowrap; }
+.hiderow .hsp { flex: 1; } .hfill { flex: 1; white-space: nowrap; }
 .hidetools.off .hiderow, .hidetools.off .hidetabs { opacity: .4; }
 .hideinfo { display: grid; gap: 8px; } .hideinfo b { font-family: var(--head); font-size: 18px; } .hideinfo small { color: var(--muted); }
 .hidecnt { display: flex; flex-wrap: wrap; gap: 6px; } .hidecnt i { font-style: normal; width: 34px; height: 34px; border-radius: 10px; display: grid; place-items: center; border: 2px dashed var(--card-b); color: var(--muted); font-weight: 800; } .hidecnt i.on { border: 2px solid var(--good); background: color-mix(in srgb, var(--good) 18%, transparent); }
@@ -1428,7 +1427,7 @@ body.hide-app .bg i:nth-child(1) { background: #c23a8a; } body.hide-app .bg i:nt
 .hidetag { position: absolute; transform: translateX(-50%); max-width: 24%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; background: rgba(11, 13, 31, .85); border: 2px solid var(--pc); }
 .hidersl { display: grid; gap: 2px; } .hidersl small { font-weight: 500; color: var(--muted); font-size: 12px; }
 @media (max-width: 860px) { .hidegrid { grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 8px 0; } .hidegrid .hidestage { width: min(100%, calc((100dvh - 412px) * 5 / 6)); min-width: min(100%, 240px); }
-  .hiderow { flex-wrap: nowrap; gap: 6px; } .hiderow.shapes { justify-content: space-between; } .hshape { flex: 0 1 46px; min-width: 0; height: auto; aspect-ratio: 1; } .hidetools .btn { padding-top: 10px; padding-bottom: 10px; } .hidetools .dcol { flex: 0 1 36px; min-width: 0; height: 36px; }
+  .hiderow { flex-wrap: nowrap; gap: 6px; } .hidetools .btn { padding-top: 10px; padding-bottom: 10px; } .hidetools .dcol { flex: 0 1 36px; min-width: 0; height: 36px; }
   .hideq:not(.st-hide) .hidestage { width: min(100%, calc((100dvh - 330px) * 5 / 6)); min-width: min(100%, 280px); } .hiderevgrid { grid-template-columns: minmax(0, 1fr); } .hidetools { padding: 10px; gap: 8px; } }
 @media (max-width: 560px) { .gamebar .hidebrand { display: none; } .hidetip { font-size: 13px; } }
 @media (max-height: 560px) and (min-width: 600px) { .hidegrid { grid-template-columns: auto minmax(0, 1fr); } .hidegrid .hidestage { width: calc((100dvh - 24px) * 5 / 6); min-width: 0; } }
