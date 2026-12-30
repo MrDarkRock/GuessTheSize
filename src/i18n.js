@@ -62,9 +62,9 @@ window.I18N = (() => {
       n_tsd: 'Tsd.', n_mio: 'Mio.', n_mrd: 'Mrd.', n_bio: 'Bio.',
       nunits: { Jahre: 'Jahre', Tage: 'Tage', 'Std.': 'Std.', 'Min.': 'Min.', 'Sek.': 'Sek.', Liter: 'Liter', Kalorien: 'Kalorien' },
       qcats: {
-        all: 'Alles gemischt', logos: 'Logos & Marken', autos: 'Automarken', fussball: 'Fußballvereine', diziler: 'Türkische Serien & Filme', yabanci: 'Internationale Serien & Filme', orte: 'Sehenswürdigkeiten Welt', tuerkei: 'Sehenswürdigkeiten Türkei', muzik_int: 'Welthits', muzik_tr: 'Türkische Lieder', flaggen: 'Flaggen',
+        all: 'Alles gemischt', logos: 'Logos & Marken', autos: 'Automarken', fussball: 'Fußballvereine', diziler: 'Türkische Serien & Filme', yabanci: 'Internationale Serien & Filme', orte: 'Sehenswürdigkeiten Welt', tuerkei: 'Sehenswürdigkeiten Türkei', muzik_int: 'Welthits', muzik_tr: 'Türkische Lieder', muzik_halk: 'Türkü, Sanat & Klassiker', flaggen: 'Flaggen',
       },
-      qprompt: { flaggen: 'Welches Land hat diese Flagge?', logos: 'Welche Marke ist das?', autos: 'Welche Automarke ist das?', fussball: 'Welcher Verein ist das?', diziler: 'Welche Serie oder welcher Film?', yabanci: 'Welche Serie oder welcher Film?', orte: 'Welche Sehenswürdigkeit ist das?', tuerkei: 'Welcher Ort in der Türkei ist das?', muzik_int: 'Welcher Song läuft?', muzik_tr: 'Welches Lied läuft?' },
+      qprompt: { flaggen: 'Welches Land hat diese Flagge?', logos: 'Welche Marke ist das?', autos: 'Welche Automarke ist das?', fussball: 'Welcher Verein ist das?', diziler: 'Welche Serie oder welcher Film?', yabanci: 'Welche Serie oder welcher Film?', orte: 'Welche Sehenswürdigkeit ist das?', tuerkei: 'Welcher Ort in der Türkei ist das?', muzik_int: 'Welcher Song läuft?', muzik_tr: 'Welches Lied läuft?', muzik_halk: 'Welches Lied läuft?' },
       quizHint: 'Tippe die Antwort ein, auf Deutsch oder Türkisch. Kleine Tippfehler sind ok, Versuche unbegrenzt.',
       quizInput: 'Antwort eintippen …', quizSend: 'Raten', quizHintLbl: 'Tipp', thTime: 'Zeit',
       quizFoundOther: '{who} hat es!', quizClose: '🔥 nah dran', chatTitle: '💬 Chat', chatBtn: 'Chat', quizCloseOther: 'ganz nah dran …', rejVersionHost: 'Der Host hat eine ältere Spielversion. Der Host muss die Seite neu laden und den Raum neu erstellen.', rejVersion: 'Du hast eine andere Spielversion als der Host. Bitte lade die Seite neu (ggf. Browser-Cache leeren) und tritt erneut bei.', noRounds: 'Für diese Auswahl gibt es keine Runden.',
@@ -171,7 +171,7 @@ window.I18N = (() => {
       hitTagline: 'Ein Song-Ausschnitt läuft: <b>Wer singt das?</b> Bonus, wenn du auch das Jahr triffst. Von Elvis bis heute, Welthits und türkische Hits.<br><b>Wer die Musikgeschichte im Ohr hat, gewinnt.</b>',
       hitRules: [
         '🎵 Ein <b>Song-Ausschnitt</b> läuft. Tippe auf den richtigen <b>Interpreten</b>: <b>ein Klick, ein Versuch</b>. Bis <b>1000 Punkte</b>, je schneller desto mehr (am Ende noch 500).',
-        '📅 Bonus: Tippe auf das richtige <b>Erscheinungsjahr</b>. <b>4 Jahre zur Auswahl, eines stimmt</b>, ein Versuch: richtig <b>+300</b>, falsch 0.',
+        '📅 Bonus: Tippe auf das richtige <b>Erscheinungsjahr</b>. <b>4 Jahre zur Auswahl, eines stimmt</b>, ein Versuch: richtig <b>+300</b>, falsch 0. Bei alten Türkü ohne gesichertes Jahr entfällt die Frage.',
         '👑 Wer den Interpreten am schnellsten richtig hat, gewinnt die Runde (+100). Interpret und Jahr zählen getrennt, die Reihenfolge ist egal.',
       ],
       hitQ: 'Bonus: Aus welchem Jahr?', hitIntro: 'Wer singt?', hitArtistQ: 'Wer singt?', hitArtistNote: 'Ein Klick zählt sofort, je schneller desto mehr Punkte.', hitArtistDone: '✓ Festgelegt. Jetzt noch das Jahr auswählen!', hitYearNote: 'Eines der vier Jahre stimmt. Ein Klick zählt sofort.', hitYearDone: '✓ Festgelegt',
@@ -406,9 +406,9 @@ window.I18N = (() => {
       n_tsd: 'bin', n_mio: 'milyon', n_mrd: 'milyar', n_bio: 'trilyon',
       nunits: { Jahre: 'yıl', Tage: 'gün', 'Std.': 'saat', 'Min.': 'dk', 'Sek.': 'sn', Liter: 'litre', Kalorien: 'kalori' },
       qcats: {
-        all: 'Hepsi karışık', logos: 'Logolar ve Markalar', autos: 'Otomobil Markaları', fussball: 'Futbol Kulüpleri', diziler: 'Türk Dizi ve Filmleri', yabanci: 'Yabancı Dizi ve Filmler', orte: 'Dünyanın Simgeleri', tuerkei: 'Türkiye’nin Güzellikleri', muzik_int: 'Dünya Hitleri', muzik_tr: 'Türkçe Şarkılar', flaggen: 'Bayraklar',
+        all: 'Hepsi karışık', logos: 'Logolar ve Markalar', autos: 'Otomobil Markaları', fussball: 'Futbol Kulüpleri', diziler: 'Türk Dizi ve Filmleri', yabanci: 'Yabancı Dizi ve Filmler', orte: 'Dünyanın Simgeleri', tuerkei: 'Türkiye’nin Güzellikleri', muzik_int: 'Dünya Hitleri', muzik_tr: 'Türkçe Şarkılar', muzik_halk: 'Türkü, Sanat ve Eskiler', flaggen: 'Bayraklar',
       },
-      qprompt: { flaggen: 'Bu bayrak hangi ülkenin?', logos: 'Bu hangi marka?', autos: 'Bu hangi otomobil markası?', fussball: 'Bu hangi kulüp?', diziler: 'Hangi dizi ya da film?', yabanci: 'Hangi dizi ya da film?', orte: 'Burası neresi?', tuerkei: 'Türkiye’de burası neresi?', muzik_int: 'Hangi şarkı çalıyor?', muzik_tr: 'Hangi şarkı çalıyor?' },
+      qprompt: { flaggen: 'Bu bayrak hangi ülkenin?', logos: 'Bu hangi marka?', autos: 'Bu hangi otomobil markası?', fussball: 'Bu hangi kulüp?', diziler: 'Hangi dizi ya da film?', yabanci: 'Hangi dizi ya da film?', orte: 'Burası neresi?', tuerkei: 'Türkiye’de burası neresi?', muzik_int: 'Hangi şarkı çalıyor?', muzik_tr: 'Hangi şarkı çalıyor?', muzik_halk: 'Hangi türkü ya da şarkı çalıyor?' },
       quizHint: 'Cevabı Türkçe ya da Almanca yaz. Küçük yazım hataları sorun değil, deneme hakkı sınırsız.',
       quizInput: 'Cevabını yaz …', quizSend: 'Tahmin et', quizHintLbl: 'İpucu', thTime: 'Süre',
       quizFoundOther: '{who} buldu!', quizClose: '🔥 çok yakın', chatTitle: '💬 Sohbet', chatBtn: 'Sohbet', quizCloseOther: 'çok yakın …', rejVersionHost: 'Oda sahibinde oyunun eski sürümü var. Oda sahibi sayfayı yenileyip odayı yeniden kurmalı.', rejVersion: 'Oyun sürümün oda sahibininkinden farklı. Lütfen sayfayı yenile (gerekirse önbelleği temizle) ve tekrar katıl.', noRounds: 'Bu seçim için tur yok.',
@@ -515,7 +515,7 @@ window.I18N = (() => {
       hitTagline: 'Bir şarkıdan bir parça çalıyor: <b>Kim söylüyor?</b> Yılı da bilirsen bonus. Elvis’ten bugüne, dünya hitleri ve Türk hitleri.<br><b>Müzik tarihini kulağında taşıyan kazanır.</b>',
       hitRules: [
         '🎵 Bir <b>şarkı parçası</b> çalıyor. Doğru <b>şarkıcıya</b> dokun: <b>tek tık, tek hak</b>. <b>1000 puana</b> kadar, ne kadar hızlıysan o kadar çok (en sonda bile 500).',
-        '📅 Bonus: Doğru <b>çıkış yılına</b> dokun. <b>4 yıldan biri doğru</b>, tek hak: doğruysa <b>+300</b>, yanlışsa 0.',
+        '📅 Bonus: Doğru <b>çıkış yılına</b> dokun. <b>4 yıldan biri doğru</b>, tek hak: doğruysa <b>+300</b>, yanlışsa 0. Yılı kesin bilinmeyen eski türkülerde bu soru çıkmaz.',
         '👑 Şarkıcıyı en hızlı doğru bilen turu kazanır (+100). Şarkıcı ve yıl ayrı sayılır, sırası önemli değil.',
       ],
       hitQ: 'Bonus: Hangi yıldan?', hitIntro: 'Kim söylüyor?', hitArtistQ: 'Kim söylüyor?', hitArtistNote: 'Tek tık hemen sayılır, ne kadar hızlıysan o kadar çok puan.', hitArtistDone: '✓ Kilitlendi. Şimdi yılı seç!', hitYearNote: 'Dört yıldan biri doğru. Tek tık hemen sayılır.', hitYearDone: '✓ Kilitlendi',

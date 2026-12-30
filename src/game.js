@@ -79,7 +79,7 @@
   };
 
   // ---------- Modus „Erraten“ ----------
-  const QCATS = { all: { e: '🎲' }, logos: { e: '🏷️' }, autos: { e: '🚗' }, fussball: { e: '⚽' }, diziler: { e: '📺', mc: true }, yabanci: { e: '🎬', mc: true }, orte: { e: '🌍' }, tuerkei: { e: '🇹🇷' }, muzik_int: { e: '🎧' }, muzik_tr: { e: '🎵' }, flaggen: { e: '🏳️' } };
+  const QCATS = { all: { e: '🎲' }, logos: { e: '🏷️' }, autos: { e: '🚗' }, fussball: { e: '⚽' }, diziler: { e: '📺', mc: true }, yabanci: { e: '🎬', mc: true }, orte: { e: '🌍' }, tuerkei: { e: '🇹🇷' }, muzik_int: { e: '🎧' }, muzik_tr: { e: '🎵' }, muzik_halk: { e: '🪕' }, flaggen: { e: '🏳️' } };
   const QUIZ = window.QUIZ || [];
   const QZBYID = Object.fromEntries(QUIZ.map(q => [q.id, q]));
   const qcatName = k => T('qcats')[k] || k;
@@ -926,7 +926,7 @@
       const r = d && (d.data || []).find(x => x.preview && fit(x.artist?.name || '', x.title || ''));
       return r ? { audio: r.preview, art: r.album?.cover_medium || '' } : null;
     };
-    const [c1, c2] = it.cat === 'muzik_tr' ? ['TR', 'DE'] : ['DE', 'US'];
+    const [c1, c2] = it.cat !== 'muzik_int' ? ['TR', 'DE'] : ['DE', 'US'];
     const hit = await itunes(c1) || await deezer() || await itunes(c2);
     if (hit) musicCache[it.id] = { hit, t: Date.now() }; // Fehlschläge nicht merken, beim nächsten Spiel neu versuchen
     return hit;
@@ -942,7 +942,7 @@
     await pool(rounds, 3, async r => {
       let it = QZBYID[r.id], hit = Date.now() < until ? await findPreview(it) : null;
       for (let k = 0; !hit && k < 3 && Date.now() < until; k++) {
-        const alt = shuffle(QUIZ.filter(x => x.cat === it.cat && !taken.has(x.id) && (r.type !== 'hit' || x.year > 0)))[0];
+        const alt = shuffle(QUIZ.filter(x => x.cat === it.cat && !taken.has(x.id) && (r.type !== 'hit' || hitOk(x))))[0];
         if (!alt) break;
         taken.add(alt.id); r.id = alt.id; it = alt;
         hit = await findPreview(alt);

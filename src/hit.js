@@ -1,14 +1,16 @@
   // =====================================================================
   //  HIT CLASH: Song-Ausschnitt hören, den Interpreten erkennen (Hauptpunkte), Bonus für das Erscheinungsjahr
-  //  Nur Songs mit gesichertem Jahr. Der Ausschnitt kommt wie beim Musik-Quiz über die iTunes-Suche.
+  //  Nur Songs mit gesichertem Jahr; bei Türkü & Sanat (muzik_halk) auch ohne, dann entfällt die Jahresfrage. Der Ausschnitt kommt wie beim Musik-Quiz über die iTunes-Suche.
   //  (wird von build.js an der Stelle /* @include hit.js */ in game.js eingefügt)
   // =====================================================================
-  const HITCATS = { all: { e: '🎲' }, muzik_int: { e: '🌍' }, muzik_tr: { e: '🇹🇷' } };
+  const HITCATS = { all: { e: '🎲' }, muzik_int: { e: '🌍' }, muzik_tr: { e: '🇹🇷' }, muzik_halk: { e: '🪕' } };
   const HIT_ARTIST = 1000, HIT_YEAR = 300;   // richtiger Interpret: 1000 bis 500 je nach Tempo; richtiges Jahr (1 aus 4): 300 Bonus
   const hitArtistPts = (ms, total) => Math.round(HIT_ARTIST - (HIT_ARTIST / 2) * clamp(ms / total, 0, 1));
-  const hitPool = cats => QUIZ.filter(x => x.kind === 'music' && x.year > 0 && cats.includes(x.cat));
+  const hitOk = x => x.kind === 'music' && (x.year > 0 || x.cat === 'muzik_halk');
+  const hitPool = cats => QUIZ.filter(x => hitOk(x) && cats.includes(x.cat));
   // Vier Jahre zur Auswahl, das richtige an zufälliger Stelle. Abstand 2 bis 7 Jahre, bei ganz neuen Songs enger, nie in der Zukunft
   function hitYears(y) {
+    if (!y) return [];
     const max = new Date().getFullYear(), rnd = (lo, hi) => lo + Math.floor(Math.random() * (hi - lo + 1));
     const a = [y], after = rnd(0, clamp(max - y, 0, 3));
     for (let k = after; k > 0; k--) { const hi = Math.min(7, max - a[a.length - 1] - (k - 1)); a.push(a[a.length - 1] + rnd(Math.min(2, hi), hi)); }
@@ -55,7 +57,7 @@
       g.y = y; g.yLocked = true;
     } else return;
     // Fertig ist, wer beides festgelegt hat
-    g.locked = g.aLocked && g.yLocked;
+    g.locked = g.aLocked && (g.yLocked || !q.years.length);
     publish(); checkAllLocked();
   }
   // Nach Neuverbindung: eigene, schon festgelegte Antworten wieder anzeigen
@@ -100,6 +102,7 @@
   function mountHit(q, keep) {
     if (!keep || G.hitPick == null) Object.assign(G, { hitY: null, hitPick: -1, aLocked: false, yLocked: false });
     if (S.locked.includes(me.pid)) Object.assign(G, { aLocked: true, yLocked: true });
+    if (!q.years.length) G.yLocked = true;
     app().innerHTML = `
       <section class="screen hitq">
         <div class="gamebar">
@@ -116,7 +119,7 @@
           <div class="mopts" id="hitOpts">${q.opts.map((o, i) => `<button class="mopt ${G.hitPick === i ? 'picked' : ''}" data-i="${i}"><kbd>${i + 1}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
           <small class="hitnote" id="hitANote">${T('hitArtistNote')}</small>
         </div>
-        <div class="card hitbonus hityear">
+        <div class="card hitbonus hityear" ${q.years.length ? '' : 'hidden'}>
           <div class="slabel">📅 ${T('hitQ')} <em class="smuted">+${HIT_YEAR}</em></div>
           <div class="hityears" id="hitYears">${q.years.map((y, i) => `<button class="mopt" data-y="${y}"><kbd>${i + 5}</kbd><span>${y}</span></button>`).join('')}</div>
           <small class="hitnote" id="hitYNote"></small>
@@ -186,9 +189,9 @@
         <div class="gamebar"><div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div><div class="pill hitbrand">🎵 HIT CLASH</div>${timerHtml()}</div>
         <div class="card hitsong">
           ${R.art ? `<img class="hitcover" src="${esc(R.art)}" alt="" referrerpolicy="no-referrer" onerror="this.outerHTML='<div class=&quot;hitcover ph&quot;>🎵</div>'">` : '<div class="hitcover ph">🎵</div>'}
-          <div class="hitmeta"><small>${T('hitWas')}</small><b class="hitbig">${esc(R.artist)}</b><span class="hitname">${esc(R.title)} · <b class="hityr" id="hitBig">${R.year}</b></span></div>
+          <div class="hitmeta"><small>${T('hitWas')}</small><b class="hitbig">${esc(R.artist)}</b><span class="hitname">${esc(R.title)}${R.year ? ` · <b class="hityr" id="hitBig">${R.year}</b>` : ''}</span></div>
         </div>
-        <div class="card hityears rev">${years}</div>
+        ${years ? `<div class="card hityears rev">${years}</div>` : ''}
         ${teamStrip()}
         <div class="card results">
           <div class="rrow head"><div class="rk">#</div><div class="ra"></div><div class="rn">${T('thPlayer')}</div><div class="rg">${T('hitTip')}</div><div class="rp">${T('thPoints')}</div><div class="rt">${T('thTotal')}</div></div>
@@ -199,7 +202,7 @@
     // Jahreszahl hochzählen
     const el = $('#hitBig'), t0 = performance.now(), from = R.year - 20;
     const step = t => { const k = Math.min(1, (t - t0) / 900), e = 1 - Math.pow(1 - k, 3); if (el) el.textContent = Math.round(from + (R.year - from) * e); if (k < 1) requestAnimationFrame(step); };
-    requestAnimationFrame(step);
+    if (el) requestAnimationFrame(step);
     if (R.res.some(r => r.pid === me.pid && r.artistOk)) { confetti(); Sound.win(); }
     renderRevealFooter();
   }
