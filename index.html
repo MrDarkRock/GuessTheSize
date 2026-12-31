@@ -2145,6 +2145,37 @@ body.bomb-app .bg i:nth-child(1) { background: #c2301a; } body.bomb-app .bg i:nt
 .bresm { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; width: min(100%, 720px); } .bresm div { display: flex; align-items: center; gap: 8px; padding: 9px 12px; border-radius: 12px; background: rgba(255, 90, 90, .12); min-width: 0; } .bresm div.ok { background: rgba(94, 240, 160, .12); } .bresm small { margin-left: auto; }
 .bpts { font-family: var(--head); font-weight: 800; font-size: 34px; color: var(--acc2); } .bpts small { font-size: 15px; color: var(--muted); } .bombrev.boom { animation: shake .5s; }
 .bstars { display: flex; justify-content: center; gap: 12px; font-size: 56px; } .bstars span { filter: grayscale(1) brightness(.45); } .bstars .on { filter: none; } .bsum { text-align: center; font-weight: 700; font-size: 18px; }
+/* ---------- Werwolf ---------- */
+body.wolf-app { --acc1: #8b7bff; --acc2: #ffc46b; --grad: linear-gradient(100deg, #8b7bff, #ff8f6b); }
+body.wolf-app .bg i:nth-child(1) { background: #2c2470; } body.wolf-app .bg i:nth-child(2) { background: #5a2440; }
+.wolfbrand { font-weight: 800; letter-spacing: .08em; }
+.wolfq { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 980px; margin-left: auto; margin-right: auto; width: 100%; } .wolfq .gamebar { margin: 0; }
+.wfscene { position: relative; overflow: hidden; padding: 0; min-height: 172px; display: grid; align-items: start; transition: border-color .6s; }
+.wfsky { position: absolute; inset: 0; background: linear-gradient(#0c1033, #2a2360 62%, #4a2f6e); transition: opacity .8s; } .day .wfsky { background: linear-gradient(#2f6fb0, #7fb4d6 60%, #f3c98b); } .blood .wfsky { background: linear-gradient(#3a0f22, #8a2a35 60%, #e08a5a); }
+.wforb { position: absolute; right: 7%; top: 14px; width: 46px; height: 46px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, #fffbe6, #f4e3a4 60%, #d9c27a); box-shadow: 0 0 34px 8px rgba(255, 240, 180, .35); }
+.day .wforb { background: #ffdf6b; box-shadow: 0 0 44px 14px rgba(255, 223, 107, .55); }
+.wfvil { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 62px; fill: #0a0a1e; } .day .wfvil { fill: #22304a; } .wfwin { fill: #ffcf5c; } .day .wfwin { fill: #41557a; }
+.wftxt { position: relative; padding: 16px 18px 70px; padding-right: calc(7% + 58px); display: grid; gap: 6px; text-shadow: 0 1px 6px rgba(0, 0, 0, .65); } .wftxt > b { font-family: var(--head); font-size: clamp(20px, 5vw, 28px); line-height: 1.2; } .wftxt p { margin: 0; font-size: 15px; line-height: 1.4; display: grid; gap: 4px; justify-items: start; } .wftxt .wfin { font-weight: 700; } .wfwarn { color: #ffd166; }
+.day .wftxt { text-shadow: 0 1px 7px rgba(5, 15, 40, .9); }
+.wfwas { font-weight: 700; padding: 4px 12px; border-radius: 99px; background: rgba(10, 10, 30, .6); }
+.wfbtns { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 10px; } .wfbtns:empty { display: none; } .wfbtns small { color: var(--muted); } .btn.wfbad { background: #a3263f; color: #fff; }
+.wftiles { display: grid; grid-template-columns: repeat(var(--n, 5), minmax(0, 1fr)); gap: 10px; }
+.wftile { position: relative; display: grid; justify-items: center; align-content: start; gap: 3px; padding: 12px 6px 10px; border-radius: 16px; border: 2px solid var(--card-b); background: color-mix(in srgb, var(--pc) 10%, var(--card)); color: var(--text); font: inherit; min-width: 0; min-height: 112px; transition: transform .15s, border-color .15s, opacity .3s; }
+.wftile b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 15px; } .wftile small { font-size: 12px; font-weight: 600; color: var(--muted); text-align: center; line-height: 1.25; }
+.wfav { position: relative; font-size: 34px; line-height: 1.15; } .wfav i { position: absolute; right: -14px; top: -4px; width: 20px; height: 20px; border-radius: 50%; background: var(--good); color: #06210f; font: 800 13px/20px var(--body); }
+.wftile.can { cursor: pointer; border-color: color-mix(in srgb, var(--acc2) 65%, transparent); } .wftile.can:hover { transform: translateY(-2px); }
+.wftile.sel { border-color: var(--acc2); background: color-mix(in srgb, var(--acc2) 26%, transparent); } .wftiles.active .wftile:not(.can):not(.sel) { opacity: .5; }
+.wftile.dead { opacity: .55; } .wftile.dead .wfav { filter: grayscale(1); } .wftile.dead b { text-decoration: line-through; } .wftile.off .wfav { opacity: .4; } .wftile.now { opacity: 1; border-color: var(--bad); animation: shake .5s; }
+.wfby { font-size: 17px; line-height: 1.2; padding: 2px 6px; border-radius: 10px; background: rgba(0, 0, 0, .35); max-width: 100%; } .wfby i, .wfskips i { font-style: normal; display: inline-grid; place-items: center; width: 26px; height: 26px; margin: 1px; border-radius: 50%; font-size: 15px; background: color-mix(in srgb, var(--pc) 55%, #10122c); border: 2px solid var(--pc); } .wfskips { grid-column: 1 / -1; text-align: center; color: var(--muted); }
+.wfrole { display: flex; align-items: center; gap: 14px; text-align: left; padding: 12px 16px; color: var(--text); font: inherit; cursor: pointer; width: 100%; } .wfre { font-size: 40px; line-height: 1; } .wfrt { display: grid; gap: 2px; min-width: 0; } .wfrt b { font-family: var(--head); font-size: 20px; } .wfrt small { color: var(--muted); font-size: 14px; line-height: 1.35; } .wfrt em { font-style: normal; font-weight: 700; font-size: 14px; color: var(--acc2); }
+.wfrole.open { border-color: var(--acc1); } .wfrole.bad { border-color: #e0455f; background: rgba(160, 30, 60, .25); }
+.st-roles .wfrole { order: -1; } .st-roles .gamebar, .st-roles .wfscene { order: -2; } .st-roles .wfre { font-size: 60px; }
+.wfend { text-align: center; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; margin: 12px 0; } .wfendE { font-size: 64px; line-height: 1; animation: popin .5s; } .wfend h2 { margin: 0; font-family: var(--head); font-size: clamp(26px, 6vw, 40px); } .wfend.wolves { border-color: #e0455f; background: rgba(160, 30, 60, .22); } .wfend.village { border-color: var(--good); }
+.wfcast { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 8px; } .wfcast div { display: grid; justify-items: center; gap: 2px; padding: 10px 4px; border-radius: 14px; background: rgba(0, 0, 0, .22); border: 1px solid var(--card-b); min-width: 0; } .wfcast span { font-size: 30px; } .wfcast b { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .wfcast small { font-size: 12px; color: var(--muted); } .wfcast .wolf { border-color: #e0455f; } .wfcast .wolf small { color: #ff9db0; } .wfcast .dead span { filter: grayscale(1); opacity: .6; }
+.wflog { margin-top: 12px; } .wflog h3 { margin: 0 0 8px; } .wflog p { margin: 0; padding: 8px 0; border-top: 1px solid var(--card-b); line-height: 1.5; font-size: 15px; }
+.cmsg em { font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: rgba(255, 255, 255, .14); margin-right: 4px; } .cmsg.ch-wolf em { background: #a3263f; }
+@media (max-width: 700px) { .wftiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .wftile { min-height: 96px; padding: 9px 4px 8px; } .wfav { font-size: 30px; } .wfscene { min-height: 150px; } .wftxt { padding: 13px 14px 62px; padding-right: 74px; } .wfvil { height: 54px; } }
+@media (max-width: 560px) { .gamebar .wolfbrand { display: none; } .wolfq { gap: 10px; } }
 .seg button small { opacity: .75; font-weight: 600; }
 @media (max-width: 560px) { .hidetools .hidetabs button { padding-top: 8px; padding-bottom: 8px; } .bombrole { padding: 11px 14px; } .bombrole > b { font-size: 18px; } .bombrole small { font-size: 13px; } }
 @media (max-height: 620px) { body:has(.hideq.st-hide) .reactbar { display: none; } .hideq .hidetip { display: none; } }
@@ -2381,6 +2412,35 @@ window.I18N = (() => {
       hideFind: 'Finde {n} versteckte Figuren', hideAll: 'Alle gefunden! Warte auf die anderen …', hideSeekTip: 'Schau genau hin und tippe drauf. Deine eigene ist gestrichelt.', hideZoomOn: 'Vergrößern', hideZoomOff: 'Ganzes Bild',
       hideFound: 'Gefunden', hideBy: 'von {n}/{t} entdeckt', hideNobody: 'von keinem entdeckt!',
       hideSafeA: 'Unsichtbar', hideSafeX: 'wurde {n}× nicht gefunden.', hideEyeA: 'Adlerauge', hideEyeX: 'fand {n} Figuren.', hideFastA: 'Schnellster Blick', hideFastX: 'fand eine Figur nach {s} s.', hideMissA: 'Blindes Huhn', hideMissX: 'tippte {n}× daneben.',
+      wolfTagline: 'Nachts schlagen die Werwölfe zu, tagsüber sucht das Dorf nach ihnen. Redet, verdächtigt, stimmt ab.<br><b>1 bis 3 Werwölfe, 4 bis 10 Spieler, am besten mit Sprachchat.</b>',
+      wolfRules: [
+        '🐺 <b>1 bis 3 Werwölfe</b> sind heimlich unter euch. Sie kennen einander und gewinnen, sobald sie so viele sind wie der Rest. Das Dorf gewinnt, wenn alle Werwölfe raus sind.',
+        '🌙 <b>Nachts</b> wählen die Wölfe ein Opfer. Alle anderen tippen gleichzeitig einen Verdacht an, so verrät niemand seine Rolle. Ist die erste Nacht friedlich, stirbt noch keiner.',
+        '🔮 <b>Seherin</b>: prüft jede Nacht einen Spieler. 🧪 <b>Hexe</b>: hat einen Heiltrank und ein Gift, jedes nur einmal. 🏹 <b>Jäger</b>: nimmt jemanden mit, wenn er ausscheidet.',
+        '☀️ <b>Tagsüber</b> diskutiert ihr und stimmt ab. Wer die meisten Stimmen hat, muss gehen und deckt seine Rolle auf. Bei Gleichstand bleibt jeder.',
+        '💬 Chat: nachts schreiben nur die Wölfe, und nur untereinander. Ausgeschiedene sehen alle Rollen und schreiben nur mit anderen Ausgeschiedenen.',
+        '🏆 Sieg als Wolf +1000, als Dorf +600 · überlebt +150 · Wolf gewählt +100 · richtiger Verdacht nachts +50 · Wolf vergiftet oder erschossen +200.',
+      ],
+      wolfRoles: { wolf: 'Werwolf', seer: 'Seherin', witch: 'Hexe', hunter: 'Jäger', villager: 'Dorfbewohner' },
+      wolfShortDesc: { seer: 'prüft nachts einen Spieler', witch: '1× heilen, 1× vergiften', hunter: 'nimmt jemanden mit' },
+      wolfDesc: { wolf: 'Such dir nachts ein Opfer aus und tu tagsüber ganz unschuldig.', seer: 'Du erfährst jede Nacht, ob ein Spieler ein Werwolf ist. Sag es nicht zu früh!', witch: 'Du kannst einmal ein Opfer retten und einmal jemanden vergiften.', hunter: 'Wenn du ausscheidest, darfst du noch einen Spieler mitnehmen.', villager: 'Du hast keine besondere Fähigkeit. Hör gut zu und finde die Werwölfe.' },
+      wolfMin: 'Werwolf braucht mindestens {n} Spieler. Lade noch Freunde ein!', wolfNum: 'Anzahl Werwölfe', wolfNumHint: '2 ab 6, 3 ab 8 Spielern', wolfCap: 'Bei {p} Spielern nur {n}. 2 ab 6, 3 ab 8 Spielern',
+      wolfSpecial: 'Sonderrollen', wolfTimeL: 'Diskussion pro Tag (Minuten)', wolfN1: 'Erste Nacht', wolfN1a: 'friedlich', wolfN1b: 'mit Opfer', wolfRounds: 'Partien', wolfMatch: 'Partie',
+      wolfIntro: 'Wer ist der Werwolf?', wolfIntroN: 'Wer sind die {n} Werwölfe?', wolfRolesT: 'Rollen', wolfNightN: 'Nacht {n}', wolfDayN: 'Tag {n}', wolfInGame: 'Im Spiel:', wolfMate: 'Mitwolf', wolfClean: 'kein Werwolf', wolfRoleT: 'Rolle',
+      wolfRolesQ: 'Das ist deine Rolle', wolfRolesSub: 'Merk sie dir und verrate sie niemandem.', wolfMyRole: 'Deine Rolle', wolfTapOpen: 'Antippen zum Ansehen', wolfWatch: 'Du schaust diese Partie zu, bei der nächsten bist du dabei.',
+      wolfGhost: 'Du bist raus und siehst jetzt alle Rollen. Dein Chat geht nur an andere Ausgeschiedene. Bitte nichts verraten!', wolfSleeps: 'Das Dorf schläft …', wolfChatNo: 'Nachts schläft das Dorf. Am Tag könnt ihr wieder schreiben.', wolfChWolf: 'nur Wölfe', wolfChGhost: 'Jenseits',
+      wolfWaitN: '{n}/{m} sind fertig …', wolfKillQ: 'Wen holt ihr euch heute Nacht?', wolfKillSub: 'Tippe dein Opfer an.', wolfKillSubN: 'Einigt euch auf ein Opfer. Euer Chat ist jetzt geheim.', wolfSplit: 'Ihr seid euch nicht einig! Sonst entscheidet das Los.',
+      wolfPeaceQ: 'Heute Nacht gibt es noch kein Opfer', wolfPeaceSub: 'Du bist der einzige Werwolf. Lass dir nichts anmerken.', wolfPeaceSubN: 'Dein Rudel: {who}. Euer Chat ist jetzt geheim.', wolfOk: 'Verstanden',
+      wolfSeerQ: 'Wen willst du prüfen?', wolfSeerSub: 'Du erfährst sofort, ob es ein Werwolf ist.', wolfSeenYes: '{who} ist ein Werwolf!', wolfSeenNo: '{who} ist kein Werwolf.', wolfHunchQ: 'Wer ist ein Werwolf?', wolfHunchSub: 'Tippe deinen Verdacht an. Er bleibt geheim, richtig getippt gibt es Punkte.',
+      wolfWitchWait: 'Die Nacht geht zu Ende …', wolfWitchQ: 'Willst du dein Gift einsetzen?', wolfWitchSub: 'Jeder Trank wirkt nur einmal im Spiel.', wolfVictim: 'Die Wölfe haben {who} angegriffen!', wolfVictimYou: 'Die Wölfe haben dich angegriffen!', wolfVictimNo: 'Heute Nacht wurde niemand angegriffen.',
+      wolfHeal: 'Retten', wolfPoison: 'Vergiften', wolfPass: 'Nichts tun', wolfPoisonQ: 'Wen willst du vergiften?', wolfHealP: 'Heiltrank', wolfPoisonP: 'Gift',
+      wolfPeaceMorning: 'Eine ruhige Nacht. Aber die Wölfe sind unter euch.', wolfNobody: 'Alle haben die Nacht überlebt!', wolfDied: '{who} hat die Nacht nicht überlebt.', wolfDied2: 'Nicht überlebt haben: {who}.', wolfLeft: 'Hat das Dorf verlassen: {who}',
+      wolfHunterQ: 'Dein letzter Schuss! Wen nimmst du mit?', wolfHunterSub: 'Tippe einen Spieler an.', wolfHunterWait: '{who} war der Jäger und zielt noch einmal …', wolfNoShot: 'Nicht schießen', wolfShotX: '{a} hat {b} mitgenommen!', wolfShotNo: '{a} schießt nicht.',
+      wolfDayQ: 'Wer verhält sich verdächtig?', wolfDaySub: 'Diskutiert per Sprachchat oder im Chat.', wolfToVote: 'Zur Abstimmung', wolfReadyN: '{n}/{m} wollen abstimmen', wolfVoteQ: 'Wer muss gehen?', wolfVoteSub: 'Eine Stimme pro Person, sie wird danach allen gezeigt.', wolfSkip: 'Enthalten',
+      wolfOut: 'Das Dorf hat {who} verbannt.', wolfTie: 'Gleichstand, niemand muss gehen.', wolfNoOut: 'Heute muss niemand gehen.',
+      wolfWinW: 'Die Werwölfe gewinnen!', wolfWinV: 'Das Dorf gewinnt!', wolfStop: 'Abgebrochen: Es sind zu wenige übrig.', wolfWon: 'gewonnen', wolfRightN: '{n}× Wolf gewählt', wolfLogT: 'Was wirklich geschah',
+      wolfLogOut: 'Verbannt: {who}', wolfLogNoOut: 'Niemand verbannt', wolfLogPeace: 'Friedliche Nacht', wolfLogNone: 'kein Opfer gewählt', wolfLogHeal: 'rettet {who}', wolfLogPoison: 'vergiftet {who}', wolfLogNoDead: 'alle überleben',
+      wolfAwW: 'Leitwolf', wolfAwWX: 'gewann {n}× als Werwolf.', wolfAwR: 'Spürnase', wolfAwRX: 'stimmte {n}× gegen einen Werwolf.', wolfAwA: 'Überlebenskünstler', wolfAwAX: 'war {n}× am Ende noch da.', wolfAwF: 'Pechvogel', wolfAwFX: 'schied {n}× als Erstes aus.',
       bombTagline: 'Alle gegen die Bombe: Einer sieht sie und darf drücken, die anderen haben die Anleitung. Redet miteinander, bevor die Zeit abläuft.<br><b>Es gewinnen alle oder keiner. 2 bis 10 Spieler, am besten mit Sprachchat.</b>',
       bombRules: [
         '✂️ Reihum <b>entschärft</b> einer. Nur er sieht die Bombe.',
@@ -2567,7 +2627,7 @@ window.I18N = (() => {
       youBanned: '{who} hat dich gebannt!', youBannedSub: 'Diese Runde setzt du aus. Rache ist süß …',
       streakT: 'Heißer Lauf', streakX: 'hatte {n} starke Runden in Folge.', victimT: 'Prügelknabe', victimX: 'wurde {n}× gebannt.',
       setBans: 'Bann (pro 5 Runden 1×)', setBonus: 'Bonusrunden & Serien', on: 'an', off: 'aus',
-      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret und Jahr erkennen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen', price: 'Was kostet das? Echte Preise schätzen', mimic: 'Refrain singen, die anderen geben Sterne', deep: 'Seltene Antworten sinken tiefer', sense: 'Wie genau sind eure Sinne? Farbe, Ton, Zeit, Augenmaß', hide: 'Figur anmalen, im Bild verstecken, andere finden', bomb: 'Zusammen: einer sieht die Bombe, die anderen die Anleitung' }, isNew: 'NEU',
+      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret und Jahr erkennen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen', price: 'Was kostet das? Echte Preise schätzen', mimic: 'Refrain singen, die anderen geben Sterne', deep: 'Seltene Antworten sinken tiefer', sense: 'Wie genau sind eure Sinne? Farbe, Ton, Zeit, Augenmaß', hide: 'Figur anmalen, im Bild verstecken, andere finden', bomb: 'Zusammen: einer sieht die Bombe, die anderen die Anleitung', wolf: 'Nachts Opfer, tagsüber Verdacht: Findet die Werwölfe' }, isNew: 'NEU',
       geoTagline: 'Du landest irgendwo auf der Welt. Schau dich um, lauf die Straße entlang und tipp auf der Karte, wo du bist.<br><b>Wer am nächsten dran ist, gewinnt. 2 bis 10 Spieler.</b>',
       chooseGame: 'Spiel', geoRegion: 'Region',
       geoRegions: { world: 'Ganze Welt', eu: 'Europa', am: 'Amerika', as: 'Asien', afoc: 'Afrika & Ozeanien', detr: 'Deutschland & Türkei' },
@@ -2731,6 +2791,35 @@ window.I18N = (() => {
       hideFind: 'Saklanan {n} figürü bul', hideAll: 'Hepsini buldun! Diğerleri bekleniyor …', hideSeekTip: 'İyi bak, bulunca dokun. Kesik çizgili olan senin.', hideZoomOn: 'Yakınlaştır', hideZoomOff: 'Resmin tamamı',
       hideFound: 'Buldu', hideBy: '{n}/{t} kişi buldu', hideNobody: 'kimse bulamadı!',
       hideSafeA: 'Görünmez', hideSafeX: '{n} kez bulunamadı.', hideEyeA: 'Kartal göz', hideEyeX: '{n} figür buldu.', hideFastA: 'En hızlı bakış', hideFastX: 'bir figürü {s} saniyede buldu.', hideMissA: 'Karavana', hideMissX: '{n} kez boşa dokundu.',
+      wolfTagline: 'Gece kurt adamlar saldırır, gündüz köy onları arar. Konuşun, şüphelenin, oy verin. Vampir Köylü bilen hemen oynar.<br><b>1 ila 3 kurt adam, 4 ila 10 oyuncu, en iyisi sesli sohbetle.</b>',
+      wolfRules: [
+        '🐺 Aranızda gizlice <b>1 ila 3 kurt adam</b> var. Birbirlerini tanırlar, sayıları diğerlerine eşitlenince kazanırlar. Bütün kurt adamlar elenirse köy kazanır.',
+        '🌙 <b>Gece</b> kurt adamlar bir kurban seçer. Diğer herkes aynı anda şüphelendiği kişiye dokunur, böylece kimse rolünü belli etmez. İlk gece sakin ayarlıysa kimse ölmez.',
+        '🔮 <b>Kâhin</b>: her gece bir oyuncuya bakar. 🧪 <b>Cadı</b>: bir şifa iksiri ve bir zehri vardır, her biri tek kullanımlık. 🏹 <b>Avcı</b>: elenirken birini de yanında götürür.',
+        '☀️ <b>Gündüz</b> tartışır ve oy verirsiniz. En çok oyu alan gider ve rolü açılır. Beraberlikte kimse gitmez.',
+        '💬 Sohbet: gece sadece kurt adamlar, o da kendi aralarında yazar. Elenenler bütün rolleri görür ve sadece diğer elenenlerle yazışır.',
+        '🏆 Kurt olarak kazanmak +1000, köy olarak +600 · hayatta kalmak +150 · kurda oy vermek +100 · gece doğru şüphe +50 · kurdu zehirlemek ya da vurmak +200.',
+      ],
+      wolfRoles: { wolf: 'Kurt adam', seer: 'Kâhin', witch: 'Cadı', hunter: 'Avcı', villager: 'Köylü' },
+      wolfShortDesc: { seer: 'her gece birine bakar', witch: '1 şifa, 1 zehir', hunter: 'giderken birini götürür' },
+      wolfDesc: { wolf: 'Gece kurbanını seç, gündüz masum numarası yap.', seer: 'Her gece bir oyuncunun kurt adam olup olmadığını öğrenirsin. Hemen söyleme!', witch: 'Bir kez kurbanı kurtarabilir, bir kez de birini zehirleyebilirsin.', hunter: 'Elenirsen bir oyuncuyu da yanında götürebilirsin.', villager: 'Özel bir gücün yok. İyi dinle ve kurt adamları bul.' },
+      wolfMin: 'Werwolf için en az {n} oyuncu gerekiyor. Arkadaşlarını davet et!', wolfNum: 'Kurt adam sayısı', wolfNumHint: '2 için en az 6, 3 için en az 8 oyuncu', wolfCap: '{p} oyuncuyla sadece {n} olur. 2 için 6, 3 için 8 oyuncu gerekir',
+      wolfSpecial: 'Özel roller', wolfTimeL: 'Günlük tartışma süresi (dakika)', wolfN1: 'İlk gece', wolfN1a: 'sakin', wolfN1b: 'kurbanlı', wolfRounds: 'Oyun sayısı', wolfMatch: 'Oyun',
+      wolfIntro: 'Kurt adam kim?', wolfIntroN: '{n} kurt adam kim?', wolfRolesT: 'Roller', wolfNightN: '{n}. gece', wolfDayN: '{n}. gün', wolfInGame: 'Oyunda:', wolfMate: 'senin sürün', wolfClean: 'kurt değil', wolfRoleT: 'Rol',
+      wolfRolesQ: 'Rolün bu', wolfRolesSub: 'Aklında tut ve kimseye söyleme.', wolfMyRole: 'Rolün', wolfTapOpen: 'Görmek için dokun', wolfWatch: 'Bu oyunu izliyorsun, bir sonrakinde sen de varsın.',
+      wolfGhost: 'Elendin, artık bütün rolleri görüyorsun. Yazdıkların sadece diğer elenenlere gider. Lütfen kimseye bir şey söyleme!', wolfSleeps: 'Köy uyuyor …', wolfChatNo: 'Gece köy uyuyor. Gündüz yine yazabilirsin.', wolfChWolf: 'sadece kurtlar', wolfChGhost: 'öbür dünya',
+      wolfWaitN: '{n}/{m} kişi hazır …', wolfKillQ: 'Bu gece kurban kim?', wolfKillSub: 'Kurbanına dokun.', wolfKillSubN: 'Bir kurbanda anlaşın. Sohbetiniz şu an gizli.', wolfSplit: 'Anlaşamadınız! Böyle kalırsa kura çekilir.',
+      wolfPeaceQ: 'Bu gece henüz kurban yok', wolfPeaceSub: 'Tek kurt adam sensin. Belli etme.', wolfPeaceSubN: 'Sürün: {who}. Sohbetiniz şu an gizli.', wolfOk: 'Anladım',
+      wolfSeerQ: 'Kime bakmak istiyorsun?', wolfSeerSub: 'Kurt adam olup olmadığını hemen öğrenirsin.', wolfSeenYes: '{who} bir kurt adam!', wolfSeenNo: '{who} kurt adam değil.', wolfHunchQ: 'Sence kurt adam kim?', wolfHunchSub: 'Şüphelendiğin kişiye dokun. Gizli kalır, doğruysa puan alırsın.',
+      wolfWitchWait: 'Gece bitmek üzere …', wolfWitchQ: 'Zehrini kullanmak ister misin?', wolfWitchSub: 'Her iksir oyunda bir kez işe yarar.', wolfVictim: 'Kurtların hedefi: {who}', wolfVictimYou: 'Kurtlar sana saldırdı!', wolfVictimNo: 'Bu gece kimseye saldırılmadı.',
+      wolfHeal: 'Kurtar', wolfPoison: 'Zehirle', wolfPass: 'Hiçbir şey yapma', wolfPoisonQ: 'Kimi zehirlemek istiyorsun?', wolfHealP: 'şifa', wolfPoisonP: 'zehir',
+      wolfPeaceMorning: 'Sakin bir geceydi. Ama kurtlar aranızda.', wolfNobody: 'Bu gece herkes hayatta kaldı!', wolfDied: '{who} geceyi atlatamadı.', wolfDied2: 'Geceyi atlatamayanlar: {who}.', wolfLeft: 'Köyden ayrıldı: {who}',
+      wolfHunterQ: 'Son atışın! Kimi götürüyorsun?', wolfHunterSub: 'Bir oyuncuya dokun.', wolfHunterWait: '{who} avcıydı, son kez nişan alıyor …', wolfNoShot: 'Ateş etme', wolfShotX: 'Avcı {a} giderken vurdu: {b}', wolfShotNo: '{a} ateş etmedi.',
+      wolfDayQ: 'Kim şüpheli davranıyor?', wolfDaySub: 'Sesli ya da yazılı sohbette tartışın.', wolfToVote: 'Oylamaya geç', wolfReadyN: '{n}/{m} kişi oylama istiyor', wolfVoteQ: 'Kim gitsin?', wolfVoteSub: 'Herkesin bir oyu var, sonunda oylar herkese gösterilir.', wolfSkip: 'Çekimser',
+      wolfOut: 'Köyden kovuldu: {who}', wolfTie: 'Beraberlik, kimse gitmiyor.', wolfNoOut: 'Bugün kimse gitmiyor.',
+      wolfWinW: 'Kurt adamlar kazandı!', wolfWinV: 'Köy kazandı!', wolfStop: 'Yarıda kaldı: Çok az kişi kaldı.', wolfWon: 'kazandı', wolfRightN: '{n} kez kurda oy', wolfLogT: 'Aslında neler oldu',
+      wolfLogOut: 'Kovulan: {who}', wolfLogNoOut: 'Kimse kovulmadı', wolfLogPeace: 'Sakin gece', wolfLogNone: 'kurban seçilmedi', wolfLogHeal: 'kurtardı: {who}', wolfLogPoison: 'zehirledi: {who}', wolfLogNoDead: 'herkes hayatta',
+      wolfAwW: 'Sürünün lideri', wolfAwWX: 'kurt adam olarak {n} kez kazandı.', wolfAwR: 'Keskin burun', wolfAwRX: 'kurt adamlara {n} kez oy verdi.', wolfAwA: 'Hayatta kalma ustası', wolfAwAX: '{n} kez sona kadar kaldı.', wolfAwF: 'Şanssız', wolfAwFX: '{n} kez ilk elenen oldu.',
       bombTagline: 'Hep birlikte bombaya karşı: Biri bombayı görür ve düğmelere basar, talimatlar diğerlerindedir. Süre bitmeden konuşarak çözün.<br><b>Ya herkes kazanır ya hiç kimse. 2 ila 10 oyuncu, en iyisi sesli sohbetle.</b>',
       bombRules: [
         '✂️ Sırayla biri bombayı <b>çözer</b>. Bombayı sadece o görür.',
@@ -2917,7 +3006,7 @@ window.I18N = (() => {
       youBanned: '{who} seni banladı!', youBannedSub: 'Bu turu pas geçiyorsun. İntikam tatlıdır …',
       streakT: 'Ateşli seri', streakX: 'üst üste {n} güçlü tur yaptı.', victimT: 'Günah keçisi', victimX: '{n} kez banlandı.',
       setBans: 'Ban (her 5 turda 1)', setBonus: 'Bonus turlar ve seriler', on: 'açık', off: 'kapalı',
-      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı ve yılı bil', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al', price: 'Bu kaç para? Gerçek fiyatları tahmin et', mimic: 'Nakaratı söyle, diğerleri yıldız versin', deep: 'Nadir cevaplar daha derine batar', sense: 'Duyuların ne kadar keskin? Renk, ses, zaman, göz kararı', hide: 'Figürünü boya, resme sakla, diğerlerini bul', bomb: 'Hep birlikte: biri bombayı görür, diğerleri talimatı' }, isNew: 'YENİ',
+      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı ve yılı bil', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al', price: 'Bu kaç para? Gerçek fiyatları tahmin et', mimic: 'Nakaratı söyle, diğerleri yıldız versin', deep: 'Nadir cevaplar daha derine batar', sense: 'Duyuların ne kadar keskin? Renk, ses, zaman, göz kararı', hide: 'Figürünü boya, resme sakla, diğerlerini bul', bomb: 'Hep birlikte: biri bombayı görür, diğerleri talimatı', wolf: 'Gece kurban, gündüz şüphe: Kurt adamları bulun' }, isNew: 'YENİ',
       geoTagline: 'Dünyanın herhangi bir yerine düşüyorsun. Etrafına bak, sokakta yürü ve haritada nerede olduğunu işaretle.<br><b>En yakın tahmin kazanır. 2 ila 10 oyuncu.</b>',
       chooseGame: 'Oyun', geoRegion: 'Bölge',
       geoRegions: { world: 'Tüm dünya', eu: 'Avrupa', am: 'Amerika', as: 'Asya', afoc: 'Afrika ve Okyanusya', detr: 'Almanya ve Türkiye' },
@@ -19177,7 +19266,7 @@ window.__launchGate = (() => {
   const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch { /* privater Modus */ } return ''; };
   const MAX_PLAYERS = 10;
   const INTRO_MS = 1800;
-  const BUILD = '5d06525ca9';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
+  const BUILD = 'ff56cd1fac';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
   const REVEAL_MS = 22000;
   const HIT = Math.log10(1.05);       // Volltreffer: max. 5 % daneben
   const JOKER_MIN = 700;              // Joker gewinnt ab 700 Grundpunkten (≈ Faktor 2)
@@ -19537,12 +19626,12 @@ window.__launchGate = (() => {
   // Zwei Spiele auf einer Seite: Size Clash (Quiz) und Geo Clash (Street View)
   const APP_DEF = { size: { app: 'size', rounds: 10, time: 25 }, geo: { app: 'geo', rounds: 5, time: 120 }, reflex: { app: 'reflex', rounds: 7, time: 30 }, spy: { app: 'spy', rounds: 5, time: 30, teams: 0 },
     hit: { app: 'hit', rounds: 10, time: 25 }, price: { app: 'price', rounds: 10, time: 25 }, mimic: { app: 'mimic', time: 60, teams: 0, mimicpass: 1 }, deep: { app: 'deep', rounds: 7, time: 25 }, draw: { app: 'draw', time: 80, teams: 0, drawpass: 1 }, word: { app: 'word', rounds: 14, time: 45 }, sense: { app: 'sense', rounds: 10, time: 25 },
-    hide: { app: 'hide', rounds: 4, time: 75 }, bomb: { app: 'bomb', rounds: 4, time: 240, teams: 0 } };
-  const APPS = ['bomb', 'hide', 'sense', 'deep', 'mimic', 'size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word', 'price'];   // Reihenfolge auf Startseite und in der Lobby: neue Spiele zuerst
-  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'], price: ['🏷️', 'PRICE'], mimic: ['🎤', 'MIMIC'], deep: ['🦐', 'TIEFGANG', 'TIEFGANG'], sense: ['👁️', 'SENSE'], hide: ['🙈', 'HIDE'], bomb: ['💣', 'BOMB'] };
+    hide: { app: 'hide', rounds: 4, time: 75 }, bomb: { app: 'bomb', rounds: 4, time: 240, teams: 0 }, wolf: { app: 'wolf', rounds: 2, time: 120, teams: 0 } };
+  const APPS = ['wolf', 'bomb', 'hide', 'sense', 'deep', 'mimic', 'size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word', 'price'];   // Reihenfolge auf Startseite und in der Lobby: neue Spiele zuerst
+  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'], price: ['🏷️', 'PRICE'], mimic: ['🎤', 'MIMIC'], deep: ['🦐', 'TIEFGANG', 'TIEFGANG'], sense: ['👁️', 'SENSE'], hide: ['🙈', 'HIDE'], bomb: ['💣', 'BOMB'], wolf: ['🐺', 'WERWOLF', 'WERWOLF'] };
   // Anzeigename: meist „X CLASH“, eigene Spiele behalten ihren Namen
   const appName = a => APP_UI[a][2] || `${APP_UI[a][1]} CLASH`;
-  const NEW_APPS = ['bomb', 'hide', 'sense'];
+  const NEW_APPS = ['wolf', 'bomb', 'hide'];
   me.app = APPS.includes(store.get('app', 'size')) ? store.get('app', 'size') : 'size';
   const curApp = () => (S ? S.settings.app : me.app) || 'size';
   const isGeoApp = () => (S ? S.settings.app === 'geo' : me.app === 'geo');
@@ -19556,7 +19645,7 @@ window.__launchGate = (() => {
     peer.on('open', () => {
       roomCode = code;
       H = {
-        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], sng: [], spycat: [], spypass: 2, spies: 1, hitcat: [], drawcat: [], drawpass: 1, pcat: [], mimiccat: [], mimicpass: 1, mimicmode: 0, memecat: [], deepcat: [], deeplang: window.I18N.lang === 'de' ? 'de' : 'tr', deepscore: 0, hidelvl: 1, bomblvl: 1, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
+        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], sng: [], spycat: [], spypass: 2, spies: 1, hitcat: [], drawcat: [], drawpass: 1, pcat: [], mimiccat: [], mimicpass: 1, mimicmode: 0, memecat: [], deepcat: [], deeplang: window.I18N.lang === 'de' ? 'de' : 'tr', deepscore: 0, hidelvl: 1, bomblvl: 1, wolves: 1, wolfroles: ['seer', 'witch', 'hunter'], wolfn1: 0, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
         order: [], used: new Set(), q: null, range: null, guesses: {}, reveal: null, final: null,
         deadlineAt: 0, timer: null, best: null, worst: null, fast: null, qStart: 0,
       };
@@ -19633,6 +19722,7 @@ window.__launchGate = (() => {
       if (H.phase === 'question' && H.q?.type === 'word') wordSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'deep') deepSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'bomb') bombSecrets(pid);
+      if (H.phase === 'question' && H.q?.type === 'wolf') wolfSecrets([pid]);
       if ((H.phase === 'question' || H.phase === 'reveal') && H.q?.type === 'hide') hideSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'hit') hitSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'mimic') mimicSecrets(pid);
@@ -19697,6 +19787,10 @@ window.__launchGate = (() => {
     // Draw Clash: das Wort darf niemand in den Chat schreiben (Raten geht über das Ratefeld)
     if (H.phase === 'question' && H.q?.type === 'draw' && H.q.cat && spyLeak(txt, drawForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     if (H.phase === 'question' && H.q?.type === 'deep' && txt.split(/[\s,;.!?]+/).some(w => w.length > 2 && deepFinde(H.q.lang, H.q.qid, w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
+    // Werwolf: nachts schreiben nur die Wölfe untereinander, Ausgeschiedene nur mit Ausgeschiedenen (nicht ins allgemeine Protokoll)
+    const wc = H.phase === 'question' && H.q?.type === 'wolf' ? wolfChat(pid) : null;
+    if (wc?.no) return reply({ t: 'chatNo', code: 'wolfChatNo' });
+    if (wc) return wc.to.forEach(x => sendTo(x, { t: 'chat', pid, text: txt, ch: wc.ch }));
     const msg = { t: 'chat', pid, text: txt };
     (H.chat = H.chat || []).push({ pid, text: txt, n: p.name, a: p.avatar }); if (H.chat.length > 40) H.chat.shift();
     broadcast(msg); onClientMsg(msg);
@@ -19749,7 +19843,7 @@ window.__launchGate = (() => {
 
   // ---------- Entfernen: durch den Host (Lobby und laufendes Spiel) oder automatisch nach 1 Minute Inaktivität ----------
   const AFK_MS = 60000, AFK_MIMIC_MS = 180000, AFK_BOMB_MS = 600000;   // Mimic Clash: Singen und Zuschauen geht ohne Tippen
-  const afkMs = () => ((H || S)?.settings.app === 'mimic' ? AFK_MIMIC_MS : (H || S)?.settings.app === 'bomb' ? AFK_BOMB_MS : AFK_MS);   // Bombe: Helfer lesen nur vor
+  const afkMs = () => ((H || S)?.settings.app === 'mimic' ? AFK_MIMIC_MS : (H || S)?.settings.app === 'bomb' || (H || S)?.settings.app === 'wolf' ? AFK_BOMB_MS : AFK_MS);   // Bombe: Helfer lesen nur vor; Werwolf: lange Diskussionen, Ausgeschiedene schauen zu
   function kickPlayer(pid, why) {
     const p = findP(pid);
     if (!H || !p || p.host) return;
@@ -19823,6 +19917,7 @@ window.__launchGate = (() => {
     if (H.q.type === 'mimic') return mimicIn(pid, d); // Bewertung bleibt bis zum Ende änderbar
     if (H.q.type === 'hide') return hideIn(pid, d);
     if (H.q.type === 'bomb') return bombIn(pid, d);
+    if (H.q.type === 'wolf') return wolfIn(pid, d);
     const g = H.guesses[pid]; if (g && g.locked) return;
     if (H.q.type === 'geo') return geoGuessIn(pid, d);
     if (H.q.type === 'rx') return rxGuessIn(pid, d);
@@ -19910,6 +20005,7 @@ window.__launchGate = (() => {
     if (H.q?.type === 'deep') return deepCheck();
     if (H.q?.type === 'hide') return hideCheck();
     if (H.q?.type === 'bomb') return bombCheck();
+    if (H.q?.type === 'wolf') return wolfCheck();
     const on = H.players.filter(p => p.online);
     if (on.length && on.every(p => H.guesses[p.pid]?.locked || H.banned?.[p.pid])) {
       clearTimeout(H.timer);
@@ -20204,8 +20300,9 @@ window.__launchGate = (() => {
     if (H.settings.app === 'mimic' && H.players.filter(p => p.online).length < MIMIC_MIN) { overlay(T('error'), T('drawMin').replace('Draw Clash', 'Mimic Clash'), [{ t: 'OK', primary: true }]); return; }
     if (H.settings.app === 'draw' && H.players.filter(p => p.online).length < DRAW_MIN) { overlay(T('error'), T('drawMin'), [{ t: 'OK', primary: true }]); return; }
     if (['hide', 'bomb'].includes(H.settings.app) && H.players.filter(p => p.online).length < 2) { overlay(T('error'), T(H.settings.app === 'hide' ? 'hideMin' : 'bombMin'), [{ t: 'OK', primary: true }]); return; }
+    if (H.settings.app === 'wolf' && H.players.filter(p => p.online).length < WOLF_MIN) { overlay(T('error'), T('wolfMin', { n: WOLF_MIN }), [{ t: 'OK', primary: true }]); return; }
     const app = H.settings.app;
-    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : app === 'word' ? buildWordRounds() : app === 'price' ? buildPriceRounds() : app === 'mimic' ? buildMimicRounds() : app === 'deep' ? buildDeepRounds() : app === 'sense' ? buildSnRounds() : app === 'hide' ? buildHideRounds() : app === 'bomb' ? buildBombRounds() : buildRounds();
+    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : app === 'word' ? buildWordRounds() : app === 'price' ? buildPriceRounds() : app === 'mimic' ? buildMimicRounds() : app === 'deep' ? buildDeepRounds() : app === 'sense' ? buildSnRounds() : app === 'hide' ? buildHideRounds() : app === 'bomb' ? buildBombRounds() : app === 'wolf' ? buildWolfRounds() : buildRounds();
     if (!H.order.length) { overlay(T('error'), T(H.settings.app === 'geo' ? 'geoNoSpots' : 'noRounds'), [{ t: 'OK', primary: true }]); return; }
     if (H.order.some(r => QZBYID[r.id]?.kind === 'music')) {
       starting = true; busy(T('musicLoading'));
@@ -20217,7 +20314,7 @@ window.__launchGate = (() => {
       try { await prepareScenes(); } finally { starting = false; unbusy(); }
     }
     H.gid = (H.gid || 0) + 1;
-    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.snBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {}; H.wordStats = {}; H.mimicStats = {}; H.deepStats = {}; H.hideStats = {}; H.bombLog = [];
+    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.snBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {}; H.wordStats = {}; H.mimicStats = {}; H.deepStats = {}; H.hideStats = {}; H.bombLog = []; H.wolfStats = {}; H.wolfBag = [];
     H.players = H.players.filter(p => p.online);
     H.players.forEach(p => Object.assign(p, { score: 0, joker: true, wins: 0, hits: 0, lastAct: Date.now() }));
     resetExtras();
@@ -20238,6 +20335,7 @@ window.__launchGate = (() => {
     if (spec.type === 'deep') return startDeepRound(spec);
     if (spec.type === 'hide') return startHideRound(spec);
     if (spec.type === 'bomb') return startBombRound(spec);
+    if (spec.type === 'wolf') return startWolfRound();
     let rxDur = 0;
     if (spec.type === 'geo') nextGeoRound(spec);
     else if (spec.type === 'hit') startHitRound(spec);
@@ -20357,6 +20455,7 @@ window.__launchGate = (() => {
     if (H.q.type === 'deep') return endDeepRound();
     if (H.q.type === 'hide') return H.q.step === 'hide' ? hideSeek() : endHideRound();
     if (H.q.type === 'bomb') return endBombRound('stop');
+    if (H.q.type === 'wolf') return wolfTimeout();
     const a = H.q.v;
     const before = rankOf(H.players);
     const res = [];
@@ -20414,7 +20513,7 @@ window.__launchGate = (() => {
     clearTimeout(H.timer);
     H.phase = 'final'; H.deadlineAt = 0;
     const victim = H.players.slice().sort((a, b) => (b.bannedN || 0) - (a.bannedN || 0))[0];
-    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, snBest: H.snBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, word: H.wordStats, mimic: H.mimicStats, deep: H.deepStats, hide: H.hideStats, bomb: H.bombLog, streak: H.maxStreak,
+    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, snBest: H.snBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, word: H.wordStats, mimic: H.mimicStats, deep: H.deepStats, hide: H.hideStats, bomb: H.bombLog, wolf: H.wolfStats, streak: H.maxStreak,
       victim: victim && victim.bannedN ? { pid: victim.pid, n: victim.bannedN } : null };
     publish();
   }
@@ -20434,8 +20533,8 @@ window.__launchGate = (() => {
       players: H.players.map(({ pid, name, avatar, color, score, online, host, joker, wins, hits, bans, streak, team }) => ({ pid, name, avatar, color, score, online, host, joker, wins, hits, bans: bans || 0, streak: streak || 0, team: H.settings.teams && team != null ? team : null })),
       banned: H.phase === 'question' || H.phase === 'reveal' ? H.banned || {} : {},
       dbl: !!(H.q && H.q.double && H.phase !== 'lobby'),
-      ttot: H.phase === 'question' && (H.q?.type === 'spy' || H.q?.type === 'draw' || H.q?.type === 'mimic' || H.q?.type === 'hide' || H.q?.type === 'bomb') ? H.ttot || 0 : 0,
-      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'word' ? wordPublic(H.q) : H.q.type === 'mimic' ? mimicPublic(H.q) : H.q.type === 'deep' ? deepPublic(H.q) : H.q.type === 'hide' ? hidePublic(H.q) : H.q.type === 'bomb' ? bombPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' || H.q.type === 'sn' ? { type: H.q.type, id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
+      ttot: H.phase === 'question' && (H.q?.type === 'spy' || H.q?.type === 'draw' || H.q?.type === 'mimic' || H.q?.type === 'hide' || H.q?.type === 'bomb' || H.q?.type === 'wolf') ? H.ttot || 0 : 0,
+      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'word' ? wordPublic(H.q) : H.q.type === 'mimic' ? mimicPublic(H.q) : H.q.type === 'deep' ? deepPublic(H.q) : H.q.type === 'hide' ? hidePublic(H.q) : H.q.type === 'bomb' ? bombPublic(H.q) : H.q.type === 'wolf' ? wolfPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' || H.q.type === 'sn' ? { type: H.q.type, id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
         ? { type: 'num', id: H.q.id, e: H.q.e, n: H.q.n, p: H.q.p, cat: H.q.cat, u: H.q.u, lo: H.range.lo, hi: H.range.hi }
         : H.q.type === 'quiz'
         ? { type: 'quiz', id: H.q.id, cat: H.q.cat, kind: H.q.kind, opts: H.q.opts, audio: H.q.audio, mc: !!H.q.mc, img: H.q.img || '' }
@@ -20528,7 +20627,7 @@ window.__launchGate = (() => {
         break;
       case 'state': applyState(d.s); break;
       case 'react': showReaction(d.pid, d.e); break;
-      case 'chat': addChat(d.pid, d.text); break;
+      case 'chat': addChat(d.pid, d.text, d.ch); break;
       case 'chatLog': chatLogIn(d.log); break;
       case 'chatNo': chatNotice(T(d.code)); break;
       case 'banned': onBanned(d.by, d.target); break;
@@ -20545,6 +20644,7 @@ window.__launchGate = (() => {
       case 'deepMine': case 'deepOk': case 'deepNo': deepMsgIn(d); break;
       case 'hideMine': case 'hideFigs': case 'hideHit': case 'hideMiss': hideMsgIn(d); break;
       case 'bombsec': bombSecIn(d); break;
+      case 'wolfsec': wolfSecIn(d); break;
       case 'drawClose': toast('🤏 ' + T('drawCloseYou')); Sound.beep(520, 0.12, 'triangle', 0.08); break;
       case 'reject':
         // Andere Spielversion: einmal frisch laden (am Cache vorbei) und automatisch wieder beitreten; hilft es nicht, ist der Host veraltet
@@ -20687,7 +20787,7 @@ window.__launchGate = (() => {
         </div>
         <div class="card apppick">
           <div class="apppick-h"><span>${APP_UI[me.app][0]}</span><b>${appName(me.app)}</b></div>
-          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline', word: 'wordTagline', price: 'priceTagline', mimic: 'mimicTagline', deep: 'deepTagline', sense: 'snTagline', hide: 'hideTagline', bomb: 'bombTagline' }[me.app])}</p>
+          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline', word: 'wordTagline', price: 'priceTagline', mimic: 'mimicTagline', deep: 'deepTagline', sense: 'snTagline', hide: 'hideTagline', bomb: 'bombTagline', wolf: 'wolfTagline' }[me.app])}</p>
         </div>
         <div class="card home-card">
           <div class="field">
@@ -20837,6 +20937,16 @@ window.__launchGate = (() => {
             ${seg('time', [[45, '45 s'], [75, '75 s'], [120, '120 s']], T('hideTime'))}
             ${seg('hidelvl', [[0, T('lvlEasy')], [1, T('lvlNormal')], [2, T('lvlHard')]], T('hideLvl'))}
             ${teamSeg}`;
+    const wolfNow = wolfCount(st.wolves, S.players.length), wolfShort = S.players.length >= WOLF_MIN && (st.wolves || 1) > wolfNow;
+    const wolfSettings = `
+            ${seg('wolves', [[1, '1 🐺'], [2, '2 🐺'], [3, '3 🐺']], `${T('wolfNum')} <em class="smuted ${wolfShort ? 'spywarn' : ''}">${wolfShort ? T('wolfCap', { p: S.players.length, n: wolfNow }) : T('wolfNumHint')}</em>`)}
+            <div class="setting">
+              <div class="slabel">${T('wolfSpecial')} <em class="smuted">${T('multiHint')}</em></div>
+              <div class="cats">${WF_SPECIAL.map(r => `<button class="${(st.wolfroles || []).includes(r) ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="wolfroles" data-val="${r}"><span>${WF_E[r]}</span>${wfRole(r)}<small>${T('wolfShortDesc')[r]}</small></button>`).join('')}</div>
+            </div>
+            ${seg('time', [[60, '1'], [120, '2'], [180, '3'], [300, '5']], T('wolfTimeL'))}
+            ${seg('wolfn1', [[0, T('wolfN1a')], [1, T('wolfN1b')]], T('wolfN1'))}
+            ${seg('rounds', [[1, '1'], [2, '2'], [3, '3'], [5, '5']], T('wolfRounds'))}`;
     const bombSettings = `
             ${seg('rounds', [[2, '2'], [4, '4'], [6, '6'], [10, '10']], T('bombRounds'))}
             ${seg('bomblvl', BOMB_MODS.map((n, i) => [i, `${T(['lvlEasy', 'lvlNormal', 'lvlHard'][i])} <small>${T('bombN', { n })}</small>`]), T('bombLvl'))}
@@ -20917,7 +21027,7 @@ window.__launchGate = (() => {
           <div class="card settings">
             <div class="card-head"><h3>${T('settings')}</h3>${host ? '' : `<span class="count">${T('hostOnly')}</span>`}</div>
             ${appSwitch}
-            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : st.app === 'word' ? wordSettings : st.app === 'price' ? priceSettings : st.app === 'mimic' ? mimicSettings : st.app === 'deep' ? deepSettings : st.app === 'sense' ? senseSettings : st.app === 'hide' ? hideSettings : st.app === 'bomb' ? bombSettings : geo ? geoSettings : `<div class="setting">
+            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : st.app === 'word' ? wordSettings : st.app === 'price' ? priceSettings : st.app === 'mimic' ? mimicSettings : st.app === 'deep' ? deepSettings : st.app === 'sense' ? senseSettings : st.app === 'hide' ? hideSettings : st.app === 'bomb' ? bombSettings : st.app === 'wolf' ? wolfSettings : geo ? geoSettings : `<div class="setting">
               <div class="slabel">${T('mode')}</div>
               <div class="cats modes">${Object.entries(MODES).map(([k, m]) => `<button class="${st.mode === k ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="mode" data-val="${k}"><span>${m.e}</span>${T('modes')[k][0]}<small>${T('modes')[k][1]}</small></button>`).join('')}</div>
             </div>
@@ -20940,12 +21050,12 @@ window.__launchGate = (() => {
           </div>
           <div class="card rules">
             <h3>${T('rulesTitle')}</h3>
-            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules', word: 'wordRules', price: 'priceRules', mimic: 'mimicRules', deep: 'deepRules', sense: 'snRules', hide: 'hideRules', bomb: 'bombRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
+            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules', word: 'wordRules', price: 'priceRules', mimic: 'mimicRules', deep: 'deepRules', sense: 'snRules', hide: 'hideRules', bomb: 'bombRules', wolf: 'wolfRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
           </div>
         </div>
         <div class="lobby-cta">
           ${host
-            ? `<button class="btn primary huge" id="startBtn">${T('start')}</button><div class="hint">${st.app === 'spy' && S.players.length < SPY_MIN ? T('spyMin', { n: SPY_MIN }) : (st.app === 'draw' || st.app === 'mimic') && S.players.length < DRAW_MIN ? T('drawMin').replace('Draw Clash', st.app === 'mimic' ? 'Mimic Clash' : 'Draw Clash') : S.players.length < 2 ? T('alone') : T('allThere')}</div>`
+            ? `<button class="btn primary huge" id="startBtn">${T('start')}</button><div class="hint">${st.app === 'wolf' && S.players.length < WOLF_MIN ? T('wolfMin', { n: WOLF_MIN }) : st.app === 'spy' && S.players.length < SPY_MIN ? T('spyMin', { n: SPY_MIN }) : (st.app === 'draw' || st.app === 'mimic') && S.players.length < DRAW_MIN ? T('drawMin').replace('Draw Clash', st.app === 'mimic' ? 'Mimic Clash' : 'Draw Clash') : S.players.length < 2 ? T('alone') : T('allThere')}</div>`
             : `<div class="waiting"><span class="dots"><i></i><i></i><i></i></span> ${T('waitHost')}</div>`}
         </div>
       </section>`;
@@ -20966,6 +21076,7 @@ window.__launchGate = (() => {
           else sel = sel.includes(val) ? sel.filter(x => x !== val) : [...sel, val];
           if (sel.length >= allKeys(DEF).length) sel = [];
           H.settings[k] = sel;
+        } else if (k === 'wolfroles') { const v = b.dataset.val, cur = H.settings.wolfroles || []; H.settings.wolfroles = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v];
         } else if (k === 'app') Object.assign(H.settings, APP_DEF[b.dataset.val]);
         else H.settings[k] = k === 'mode' || k === 'region' || k === 'wordlang' || k === 'deeplang' ? b.dataset.val : +b.dataset.val;
         if (k === 'teams') { if (H.settings.teams && !H.players.some(p => p.team != null && p.team < H.settings.teams)) teamShuffle(); else teamFill(); }
@@ -21329,7 +21440,7 @@ window.__launchGate = (() => {
     if (fresh) {
       const keep = G.round === S.round && G.gid === S.gid; // z. B. nach Sprachwechsel: Eingabe behalten
       if (!keep) G = { gid: S.gid, round: S.round, cur: 1, touched: false, locked: S.locked.includes(me.pid), known: false, joker: false, sendT: null };
-      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'word') mountWord(q, keep); else if (q.type === 'mimic') mountMimic(q, keep); else if (q.type === 'deep') mountDeep(q, keep); else if (q.type === 'hide') mountHide(q, keep); else if (q.type === 'bomb') mountBomb(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'sn') mountSn(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
+      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'word') mountWord(q, keep); else if (q.type === 'mimic') mountMimic(q, keep); else if (q.type === 'deep') mountDeep(q, keep); else if (q.type === 'hide') mountHide(q, keep); else if (q.type === 'bomb') mountBomb(q, keep); else if (q.type === 'wolf') mountWolf(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'sn') mountSn(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
     }
     if (S.locked.includes(me.pid)) G.locked = true;
     if (q.type === 'geo') { updateGeoUi(); updateLockstrip(); return; }
@@ -21342,6 +21453,7 @@ window.__launchGate = (() => {
     if (q.type === 'deep') { deepUi(); updateLockstrip(); return; }
     if (q.type === 'hide') { if (!fresh) hideRender(); return; }
     if (q.type === 'bomb') { if (!fresh) bombRender(); return; }
+    if (q.type === 'wolf') { if (!fresh) wolfRender(); return; }
     applyBan();
     updateGuessUi();
     updateLockstrip();
@@ -21379,7 +21491,7 @@ window.__launchGate = (() => {
 
   function lockIn() {
     if (S && S.q?.type === 'geo') return geoLock();
-    if (S && (S.q?.type === 'rx' || S.q?.type === 'sn' || S.q?.type === 'spy' || S.q?.type === 'hide' || S.q?.type === 'bomb')) return;
+    if (S && (S.q?.type === 'rx' || S.q?.type === 'sn' || S.q?.type === 'spy' || S.q?.type === 'hide' || S.q?.type === 'bomb' || S.q?.type === 'wolf')) return;
     if (G.locked || !S || S.phase !== 'question' || S.q.type === 'quiz') return;
     clearTimeout(G.sendT);
     G.locked = true; G.known = true;
@@ -21569,6 +21681,7 @@ window.__launchGate = (() => {
     if (S.q.type === 'deep') return renderDeepReveal();
     if (S.q.type === 'hide') return renderHideReveal();
     if (S.q.type === 'bomb') return renderBombReveal();
+    if (S.q.type === 'wolf') return renderWolfReveal();
     const q = S.q; const R = S.reveal;
     const isCmp = q.type === 'cmp';
     const tx = qtext(isCmp ? q.tgt.id : q.id);
@@ -21682,7 +21795,7 @@ window.__launchGate = (() => {
     const ranked = S.players.slice().sort((a, b) => b.score - a.score);
     const rank = p => ranked.findIndex(x => x.score === p.score) + 1;
     const pod = [ranked[1], ranked[0], ranked[2]], tops = ranked.filter(p => p.score === ranked[0].score);
-    const noHits = ['mimic', 'deep', 'hide'].includes(S.settings.app);   // dort gibt es keine Volltreffer
+    const noHits = ['mimic', 'deep', 'hide', 'wolf'].includes(S.settings.app);   // dort gibt es keine Volltreffer
     const podium = pod.map((p, i) => p ? `
       <div class="pod p${[2, 1, 3][i]}" style="--pc:${p.color}">
         <div class="pav">${p.avatar}</div>
@@ -21693,7 +21806,7 @@ window.__launchGate = (() => {
     const F = S.final || {};
     const award = (icon, title, info, text) => info && pById(info.pid) ? `<div class="award"><div class="aicon">${icon}</div><div><div class="atitle">${title}</div><div><b>${esc(pById(info.pid).name)}</b> ${text}</div></div></div>` : '';
     const mostWins = S.players.slice().sort((a, b) => b.wins - a.wins)[0];
-    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : S.settings.app === 'word' ? wordAwards(F, award, mostWins) : S.settings.app === 'mimic' ? mimicAwards(F, award, mostWins) : S.settings.app === 'deep' ? deepAwards(F, award, mostWins) : S.settings.app === 'sense' ? snAwards(F, award, mostWins) : S.settings.app === 'hide' ? hideAwards(F, award, mostWins) : [
+    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'wolf' ? wolfAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : S.settings.app === 'word' ? wordAwards(F, award, mostWins) : S.settings.app === 'mimic' ? mimicAwards(F, award, mostWins) : S.settings.app === 'deep' ? deepAwards(F, award, mostWins) : S.settings.app === 'sense' ? snAwards(F, award, mostWins) : S.settings.app === 'hide' ? hideAwards(F, award, mostWins) : [
       award('🎯', T('sharp'), F.best, F.best ? (Math.abs(F.best.v / F.best.a - 1) < 0.005 ? T('sharpExact', { q: esc(qLabel(F.best)) }) : T('sharpOff', { q: esc(qLabel(F.best)), off: offText(F.best.v, F.best.a) })) : ''),
       award('🤡', T('worst'), F.worst, F.worst ? T('worstText', { q: esc(qLabel(F.worst)), g: fmtVal(F.worst, F.worst.v), a: fmtVal(F.worst, F.worst.a, 4) }) : ''),
       F.fast ? award('⚡', T('fast'), F.fast, T('fastText', { q: esc(qLabel(F.fast)), s: num(F.fast.ms / 1000, 2) })) : '',
@@ -22568,16 +22681,20 @@ window.__launchGate = (() => {
       return { type: 'spy', cat, i };
     });
   }
+  // Reihum gerecht ziehen: Beutel mit allen Spielern, erst wenn er leer ist neu mischen
+  function pickFair(bag, on, count) {
+    const out = []; H[bag] = (H[bag] || []).filter(pid => on.includes(pid));
+    while (out.length < count) {
+      if (!H[bag].length) H[bag] = [...shuffle(on.filter(pid => !out.includes(pid))), ...out];
+      out.push(H[bag].shift());
+    }
+    return out;
+  }
   const spyOnline = () => H.q.order.filter(pid => findP(pid)?.online);
   function startSpyRound(spec) {
     const on = H.players.filter(p => p.online).map(p => p.pid);
     // Jeder ist mal Spion: Beutel mit allen Spielern, erst wenn leer neu mischen
-    H.spyBag = (H.spyBag || []).filter(pid => on.includes(pid));
-    const spies = [], count = spyCount(H.settings.spies, on.length);
-    while (spies.length < count) {
-      if (!H.spyBag.length) H.spyBag = [...shuffle(on.filter(pid => !spies.includes(pid))), ...spies];
-      spies.push(H.spyBag.shift());
-    }
+    const spies = pickFair('spyBag', on, spyCount(H.settings.spies, on.length));
     const order = shuffle(on.slice());
     // Ein Spion fängt nie an: mit einem zufälligen Agenten tauschen
     if (spies.includes(order[0])) { const ag = order.map((pid, k) => k).filter(k => !spies.includes(order[k])); if (ag.length) { const k = ag[Math.floor(Math.random() * ag.length)]; [order[0], order[k]] = [order[k], order[0]]; } }
@@ -25628,6 +25745,414 @@ window.__launchGate = (() => {
     if (isHost()) $('#againBtn').onclick = toLobby; if (ok) confetti();
   }
 
+  // =====================================================================
+  //  WERWOLF: das alte Gesellschaftsspiel. 1 bis 3 Werwölfe gegen das Dorf, eine „Runde“ ist eine ganze Partie.
+  //  Ablauf: Rollen → Nacht (alle tippen gleichzeitig) → Hexe → Morgen → Diskussion → Abstimmung → Ergebnis → Nacht …
+  //  Rollen und nächtliche Aktionen gehen einzeln an die Spieler (wolfsec), der öffentliche Zustand kennt nur aufgedeckte Rollen.
+  //  Chat: nachts nur unter Werwölfen, Ausgeschiedene schreiben nur untereinander (wolfChat).
+  //  (wird von build.js an der Stelle /* @include wolf.js */ in game.js eingefügt)
+  // =====================================================================
+  const WOLF_MIN = 4;
+  const WF_MS = { roles: 20000, night: 40000, witch: 25000, news: 7500, hunter: 25000, vote: 45000 };
+  const WF_PTS = { wolves: 1000, village: 600, alive: 150, vote: 100, hunch: 50, kill: 200 };
+  const WF_E = { wolf: '🐺', seer: '🔮', witch: '🧪', hunter: '🏹', villager: '🧑‍🌾' };
+  const WF_SPECIAL = ['seer', 'witch', 'hunter'];
+  const WF_LEFT_MS = 60000;   // so lange offline = hat das Dorf verlassen
+  // Das Dorf muss nach der ersten Opfernacht noch in der Mehrheit sein: 2 Wölfe ab 6, 3 ab 8 Spielern
+  const wolfCount = (want, players) => clamp(Math.min(want || 1, Math.floor((players - 2) / 2)), 1, 3);
+
+  // ---------- Host ----------
+  const buildWolfRounds = () => Array.from({ length: H.settings.rounds }, () => ({ type: 'wolf' }));
+  const wfDead = pid => H.q.dead.some(d => d.pid === pid);
+  const wfAlive = () => H.q.order.filter(pid => !wfDead(pid));
+  const wfHere = () => wfAlive().filter(pid => !isGone(pid));
+  const wfIs = (pid, role) => H.q.roles[pid] === role;
+  const wfBonus = (pid, n) => { H.q.bonus[pid] = (H.q.bonus[pid] || 0) + n; };
+  function startWolfRound() {
+    const on = H.players.filter(p => p.online).map(p => p.pid);
+    if (on.length < 3) return finish();
+    const wolves = pickFair('wolfBag', on, wolfCount(H.settings.wolves, on.length));
+    const rest = shuffle(on.filter(pid => !wolves.includes(pid))), roles = {};
+    wolves.forEach(pid => { roles[pid] = 'wolf'; });
+    // Mindestens ein einfacher Dorfbewohner bleibt übrig
+    const special = WF_SPECIAL.filter(r => (H.settings.wolfroles || []).includes(r)).slice(0, Math.max(0, rest.length - 1));
+    rest.forEach((pid, i) => { roles[pid] = special[i] || 'villager'; });
+    H.q = { type: 'wolf', id: `wolf-${H.gid || 0}-${H.round}`, order: shuffle(on.slice()), roles, special, wolves: wolves.length, n: 0, step: 'roles', dead: [], ready: [], picks: {}, votes: {},
+      seen: {}, heal: true, poison: true, victim: null, act: null, news: null, next: 'night', hunter: null, bonus: {}, right: {}, log: [], peace: false, fake: false };
+    H.range = null; H.banned = {}; H.guesses = {}; H.reveal = null; H.phase = 'question';
+    wolfStep('roles', WF_MS.roles + INTRO_MS);
+  }
+  function wolfStep(step, ms) {
+    clearTimeout(H.timer);
+    H.q.step = step; H.q.closing = false; H.ttot = ms; H.deadlineAt = Date.now() + ms;
+    H.timer = setTimeout(wolfTimeout, ms + 300);
+    publish(); wolfSecrets();
+  }
+  function wolfSecrets(only) {
+    const q = H.q;
+    for (const p of H.players) {
+      if (only && !only.includes(p.pid)) continue;
+      const pid = p.pid, role = q.roles[pid], base = { t: 'wolfsec', gid: H.gid || 0, r: H.round, n: q.n, step: q.step };
+      if (!role) { sendTo(pid, { ...base, watch: true }); continue; }
+      const m = { ...base, role, pick: (q.step === 'vote' ? q.votes : q.step === 'night' ? q.picks : {})[pid] || null };
+      if (role === 'wolf') { m.mates = q.order.filter(x => x !== pid && wfIs(x, 'wolf')); m.picks = q.step === 'night' ? Object.fromEntries(Object.entries(q.picks).filter(([x]) => wfIs(x, 'wolf'))) : {}; }
+      if (role === 'seer') m.seen = q.seen;
+      if (role === 'witch') { m.heal = q.heal; m.poison = q.poison; m.act = q.act; if (q.step === 'witch' && q.heal) m.victim = q.victim; }
+      if (wfDead(pid) && pid !== q.hunter) m.all = q.roles;   // wer ausgeschieden ist, darf alles sehen (der Jäger erst nach seinem Schuss)
+      sendTo(pid, m);
+    }
+  }
+  const wolfPublic = q => ({ type: 'wolf', id: q.id, step: q.step, n: q.n, order: q.order, wolves: q.wolves, special: q.special, peace: q.peace, news: q.news, ready: q.ready,
+    dead: q.dead.map(d => ({ pid: d.pid, role: d.role, left: d.why === 'left' })), voted: q.step === 'vote' ? Object.keys(q.votes) : [],
+    done: q.step === 'night' ? wfAlive().filter(pid => q.picks[pid]).length : 0, hunter: q.step === 'hunter' ? q.hunter : null });
+
+  // Wer darf gerade mit wem schreiben? null = ganz normal mit allen
+  function wolfChat(pid) {
+    const q = H.q;
+    if (!q.roles[pid]) return q.step === 'night' || q.step === 'witch' ? { no: 1 } : null;
+    if (pid === q.hunter) return null;   // letzte Worte, bis der Schuss gefallen ist
+    if (wfDead(pid)) return { ch: 'ghost', to: q.dead.map(d => d.pid).filter(x => x !== q.hunter) };
+    if (q.step !== 'night' && q.step !== 'witch') return null;
+    const pack = wfAlive().filter(x => wfIs(x, 'wolf'));
+    return wfIs(pid, 'wolf') && pack.length > 1 ? { ch: 'wolf', to: pack } : { no: 1 };
+  }
+
+  function wolfNight() {
+    const q = H.q;
+    Object.assign(q, { n: q.n + 1, picks: {}, victim: null, act: null, news: null, ready: [], votes: {} });
+    q.peace = q.n === 1 && !H.settings.wolfn1;
+    wolfStep('night', WF_MS.night);
+  }
+  const wfTop = list => { const c = {}; list.forEach(x => { c[x] = (c[x] || 0) + 1; }); const m = Math.max(0, ...Object.values(c)); return { max: m, top: Object.keys(c).filter(k => c[k] === m), c }; };
+  function wolfNightEnd() {
+    const q = H.q, wolfPicks = wfAlive().filter(pid => wfIs(pid, 'wolf') && q.picks[pid] && q.picks[pid] !== 'ok').map(pid => q.picks[pid]);
+    if (!q.peace && wolfPicks.length) { const { top } = wfTop(wolfPicks); q.victim = top[Math.floor(Math.random() * top.length)]; }
+    const seer = wfAlive().find(pid => wfIs(pid, 'seer'));
+    q.log.push({ k: 'night', n: q.n, peace: q.peace, victim: q.victim, seer: seer && q.picks[seer] ? q.picks[seer] : null, act: null, dead: [] });
+    // Richtiger Verdacht (oder richtig geprüft) bringt ein paar Punkte
+    for (const pid of wfAlive()) if (!wfIs(pid, 'wolf') && wfIs(q.picks[pid], 'wolf')) wfBonus(pid, WF_PTS.hunch);
+    const witch = wfAlive().find(pid => wfIs(pid, 'witch'));
+    if (!witch || q.peace) return wolfDawn();
+    // Hat die Hexe nichts mehr oder ist sie weg, läuft der Schritt zum Schein, sonst wüsste das Dorf Bescheid
+    q.fake = isGone(witch) || (!q.heal && !q.poison);
+    wolfStep('witch', q.fake ? 6000 + Math.random() * 5000 : WF_MS.witch);
+  }
+  function wolfDie(pid, why) {
+    const q = H.q; if (!pid || wfDead(pid)) return false;
+    q.dead.push({ pid, role: q.roles[pid], why, n: q.n });
+    if (wfIs(pid, 'hunter') && why !== 'left') q.hunter = pid;
+    return true;
+  }
+  function wolfSweep() {
+    return wfAlive().filter(pid => { const p = findP(pid); return !p || p.gone || (!p.online && Date.now() - (p.offAt || 0) > WF_LEFT_MS); }).filter(pid => wolfDie(pid, 'left'));
+  }
+  function wolfDawn() {
+    const q = H.q, L = q.log[q.log.length - 1], act = q.act, out = [];
+    if (act?.a === 'heal') q.heal = false;
+    if (act?.a === 'poison') q.poison = false;
+    if (q.victim && act?.a !== 'heal' && wolfDie(q.victim, 'wolf')) out.push(q.victim);
+    if (act?.a === 'poison' && wolfDie(act.target, 'poison')) out.push(act.target);
+    L.act = act; L.dead = out.slice();
+    q.news = { k: 'dawn', out: shuffle(out), left: wolfSweep() }; q.next = 'day';
+    wolfStep('news', WF_MS.news + out.length * 1500);
+  }
+  function wolfVoteEnd() {
+    const q = H.q, { max, top, c } = wfTop(Object.values(q.votes)), names = top.filter(t => t !== 'skip');
+    const out = max && names.length === 1 && (c.skip || 0) < max ? names[0] : null;
+    for (const [pid, t] of Object.entries(q.votes)) if (!wfIs(pid, 'wolf') && wfIs(t, 'wolf')) { wfBonus(pid, WF_PTS.vote); q.right[pid] = (q.right[pid] || 0) + 1; }
+    if (out) wolfDie(out, 'vote');
+    q.log.push({ k: 'day', n: q.n, out, votes: { ...q.votes } });
+    q.news = { k: 'vote', out: out ? [out] : [], votes: q.votes, tie: !out && names.length > 1, left: wolfSweep() }; q.next = 'night';
+    wolfStep('news', WF_MS.news + 2500);
+  }
+  function wolfShot(target) {
+    const q = H.q, by = q.hunter; q.hunter = null;
+    const hit = target && wolfDie(target, 'shot');
+    if (hit && wfIs(target, 'wolf')) wfBonus(by, WF_PTS.kill);
+    q.log.push({ k: 'shot', n: q.n, by, out: hit ? target : null });
+    q.news = { k: 'shot', by, out: hit ? [target] : [], left: [] };
+    wolfStep('news', hit ? WF_MS.news : 4500);
+  }
+  function wolfAfterNews() {
+    const q = H.q;
+    if (q.hunter) { if (!isGone(q.hunter)) return wolfStep('hunter', WF_MS.hunter); q.hunter = null; }
+    const al = wfAlive(), w = al.filter(pid => wfIs(pid, 'wolf')).length;
+    if (!w) return endWolfRound('village');
+    if (w >= al.length - w) return endWolfRound('wolves');
+    if (q.next === 'night') return wolfNight();
+    q.ready = []; q.news = null; wolfStep('day', H.settings.time * 1000);
+  }
+  function wolfTimeout() {
+    const q = H.q; if (H.phase !== 'question' || q?.type !== 'wolf') return;
+    if (q.step === 'roles') return wolfNight();
+    if (q.step === 'night') return wolfNightEnd();
+    if (q.step === 'witch') return wolfDawn();
+    if (q.step === 'news') return wolfAfterNews();
+    if (q.step === 'hunter') return wolfShot(null);
+    if (q.step === 'day') { q.votes = {}; return wolfStep('vote', WF_MS.vote); }
+    if (q.step === 'vote') return wolfVoteEnd();
+  }
+  // Weiter, sobald alle fertig sind; auf Spieler, die weg sind, wartet keiner
+  function wolfCheck() {
+    const q = H.q; if (H.phase !== 'question' || q?.type !== 'wolf') return;
+    if (q.order.filter(pid => !isGone(pid)).length < 2) return endWolfRound('stop');
+    const here = wfHere(), wolves = here.filter(pid => wfIs(pid, 'wolf'));
+    if (q.step === 'roles' && here.every(pid => q.ready.includes(pid))) return wolfTimeout();
+    if (q.step === 'night' && here.every(pid => q.picks[pid]) && (q.peace || new Set(wolves.map(pid => q.picks[pid])).size < 2)) {
+      // Kurz stehen lassen, damit die Seherin ihr Ergebnis lesen kann, auch wenn sie als Letzte tippt (immer gleich lang, verrät also nichts)
+      if (q.closing) return;
+      q.closing = true; clearTimeout(H.timer); H.timer = setTimeout(wolfTimeout, 2600); return;
+    }
+    if (q.step === 'hunter' && isGone(q.hunter)) return wolfTimeout();
+    if (q.step === 'day' && here.length && here.filter(pid => q.ready.includes(pid)).length >= Math.ceil(here.length * 2 / 3)) return wolfTimeout();
+    if (q.step === 'vote' && here.every(pid => q.votes[pid])) return wolfTimeout();
+  }
+  function wolfIn(pid, d) {
+    const q = H.q, t = String(d.target || ''), role = q.roles[pid], ok = t !== pid && q.order.includes(t) && !wfDead(t);
+    if (!role) return;
+    if (q.step === 'hunter') { if (pid === q.hunter && (d.a === 'pass' || (d.a === 'pick' && ok))) wolfShot(d.a === 'pick' ? t : null); return; }
+    if (wfDead(pid)) return;
+    if (d.a === 'ready' && (q.step === 'roles' || q.step === 'day')) { if (!q.ready.includes(pid)) q.ready.push(pid); publish(); return wolfCheck(); }
+    if (q.step === 'night') {
+      if (q.closing) return;
+      if (role === 'wolf' && q.peace) { if (d.a !== 'ok') return; q.picks[pid] = 'ok'; }
+      else {
+        if (d.a !== 'pick' || !ok || (role === 'wolf' && wfIs(t, 'wolf')) || (role === 'seer' && q.picks[pid])) return;
+        q.picks[pid] = t;
+        if (role === 'seer') q.seen[t] = wfIs(t, 'wolf');
+      }
+      publish(); wolfSecrets(role === 'wolf' ? wfAlive().filter(x => wfIs(x, 'wolf')) : [pid]);
+      return wolfCheck();
+    }
+    if (q.step === 'witch' && role === 'witch' && !q.fake && !q.act) {
+      if (d.a === 'heal' && q.heal && q.victim) q.act = { a: 'heal', target: q.victim };
+      else if (d.a === 'poison' && q.poison && ok) { q.act = { a: 'poison', target: t }; if (wfIs(t, 'wolf')) wfBonus(pid, WF_PTS.kill); }
+      else if (d.a !== 'pass') return;
+      return wolfDawn();
+    }
+    if (q.step === 'vote' && d.a === 'vote' && !q.votes[pid] && (ok || t === 'skip')) { q.votes[pid] = t; publish(); wolfSecrets([pid]); return wolfCheck(); }
+  }
+  function endWolfRound(win) {
+    clearTimeout(H.timer);
+    const q = H.q, before = rankOf(H.players), res = [];
+    const st = pid => (H.wolfStats[pid] = H.wolfStats[pid] || { wolf: 0, right: 0, alive: 0, first: 0 });
+    const firstDead = q.dead.find(d => d.why !== 'left');
+    for (const pid of q.order) {
+      const p = findP(pid); if (!p) continue;
+      const wolf = wfIs(pid, 'wolf'), alive = !wfDead(pid), left = q.dead.some(d => d.pid === pid && d.why === 'left'), won = win !== 'stop' && !left && wolf === (win === 'wolves');
+      let pts = 0;
+      if (win !== 'stop' && !left) {
+        pts = (won ? (wolf ? WF_PTS.wolves : WF_PTS.village) : 0) + (alive ? WF_PTS.alive : 0) + (q.bonus[pid] || 0);
+        if (won) p.wins++;
+        if (won && wolf) st(pid).wolf++;
+        if (alive) st(pid).alive++;
+        if (firstDead?.pid === pid) st(pid).first++;
+        st(pid).right += q.right[pid] || 0;
+      }
+      p.score += pts;
+      res.push({ pid, role: q.roles[pid], alive, left, won, pts, right: q.right[pid] || 0 });
+    }
+    const after = rankOf(H.players);
+    for (const r of res) { r.total = findP(r.pid).score; r.move = before[r.pid] - after[r.pid]; }
+    res.sort((a, b) => b.pts - a.pts || b.total - a.total);
+    H.reveal = { win, order: q.order, roles: q.roles, dead: q.dead, log: q.log, res };
+    H.phase = 'reveal'; H.ttot = 0;
+    H.deadlineAt = Date.now() + REVEAL_MS;
+    H.timer = setTimeout(advance, REVEAL_MS);
+    publish();
+  }
+
+  // ---------- Client ----------
+  let wolfSec = null;
+  const myWolf = () => (wolfSec && S && wolfSec.gid === (S.gid || 0) && wolfSec.r === S.round ? wolfSec : null);
+  function wolfSecIn(d) { wolfSec = d; if (S && S.phase === 'question' && S.q?.type === 'wolf') wolfRender(); }
+  const wfRole = r => T('wolfRoles')[r];
+  const wfName = pid => esc(pById(pid)?.name || '?');
+  const wfDot = pid => `<i style="--pc:${pById(pid)?.color || '#888'}" title="${wfName(pid)}">${pById(pid)?.avatar || ''}</i>`;   // Farbe dazu, weil Avatare doppelt sein können
+  const wfNames = pids => pids.map(wfName).join(', ');
+  // Dorf-Silhouette mit Fenstern (eigene Zeichnung)
+  // dreimal nebeneinander, damit es auch am PC die ganze Breite füllt
+  const WF_VILLAGE = `<svg class="wfvil" viewBox="0 0 1200 70" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${[0, 399, 798].map(x => `<g transform="translate(${x})"><path d="M0 70V52q40-14 80-4t80-2 90 2 80-6 70 10V70Z"/><path d="M30 60V38l14-12 14 12v22ZM66 60V44l11-9 11 9v16ZM118 60V34l16-15 16 15v26ZM128 24v-9h5v5ZM182 60V20l9-17 9 17v40ZM214 60V42l12-10 12 10v18ZM262 60V36l15-13 15 13v24ZM306 60V45l10-8 10 8v15ZM344 60V40l13-11 13 11v20Z"/><g class="wfwin"><path d="M40 44h8v8h-8ZM74 48h6v6h-6ZM129 40h10v9h-10ZM188 26h6v9h-6ZM222 46h8v7h-8ZM272 42h10v9h-10ZM313 48h6v6h-6ZM353 45h8v8h-8Z"/></g></g>`).join('')}</svg>`;
+  function mountWolf(q, keep) {
+    if (!keep) Object.assign(G, { peek: true, wfPoison: false });
+    app().innerHTML = `
+      <section class="screen wolfq">
+        <div class="gamebar">
+          <div class="pill">${T('wolfMatch')} <b>${S.round}</b> / ${S.total}</div>
+          <div class="pill wolfbrand">🐺 WERWOLF</div>
+          <div class="pill" id="wfDay"></div>
+          ${timerHtml()}
+        </div>
+        <div class="card wfscene" id="wfScene"><div class="wfsky"><i class="wforb"></i>${WF_VILLAGE}</div><div class="wftxt" id="wfTxt"></div></div>
+        <div class="wfbtns" id="wfBtns"></div>
+        <div class="wftiles" id="wfTiles"></div>
+        <button class="card wfrole" id="wfRole"></button>
+        ${keep ? '' : `<div class="intro" id="intro"><div><small>${T('wolfMatch')} ${S.round} / ${S.total}</small><b>🐺</b><em>${T(q.wolves > 1 ? 'wolfIntroN' : 'wolfIntro', { n: q.wolves })}</em></div></div>`}
+      </section>`;
+    setTimeout(() => { const el = $('#intro'); if (el) el.remove(); }, keep ? 0 : INTRO_MS);
+    $('#wfRole').onclick = () => { G.peek = !G.peek; Sound.pop(); wolfRender(); };
+    G.wfSig = {};
+    wolfRender();
+  }
+  // Was darf ich gerade tun? pick = Ziele, die ich antippen kann, a = Aktion dazu
+  function wolfTask(q, sec) {
+    const dead = new Set(q.dead.map(d => d.pid)), others = q.order.filter(pid => pid !== me.pid && !dead.has(pid)), cur = sec && sec.step === q.step && sec.n === q.n ? sec : null;
+    const mineDead = dead.has(me.pid), out = { cur, mineDead, pick: [], a: 'pick', sel: cur?.pick || (q.step === 'witch' && cur?.victim) || null };
+    if (!cur || cur.watch) return out;
+    if (q.step === 'hunter' && q.hunter === me.pid) { out.pick = others; return out; }
+    if (mineDead) return out;
+    if (q.step === 'night') {
+      if (sec.role === 'wolf') out.pick = q.peace ? [] : others.filter(pid => !sec.mates.includes(pid));
+      else if (sec.role !== 'seer' || !cur.pick) out.pick = others;
+    } else if (q.step === 'witch' && sec.role === 'witch' && G.wfPoison && sec.poison) { out.pick = others; out.a = 'poison'; }
+    else if (q.step === 'vote' && !cur.pick) { out.pick = others; out.a = 'vote'; }
+    return out;
+  }
+  function wolfText(q, sec, task) {
+    const n = q.news, role = sec?.role, vict = sec?.victim;
+    if (q.step === 'news' && n) {
+      const left = n.left?.length ? `<small>🚪 ${T('wolfLeft', { who: wfNames(n.left) })}</small>` : '';
+      const was = n.out.map(pid => { const r = q.dead.find(d => d.pid === pid)?.role; return `<span class="wfwas">${pById(pid)?.avatar || ''} ${wfName(pid)}: ${WF_E[r]} ${wfRole(r)}</span>`; }).join('');
+      if (n.k === 'dawn') return [n.out.length ? T(n.out.length > 1 ? 'wolfDied2' : 'wolfDied', { who: wfNames(n.out) }) : T(q.peace ? 'wolfPeaceMorning' : 'wolfNobody'), was + left];
+      if (n.k === 'shot') return [n.out.length ? T('wolfShotX', { a: wfName(n.by), b: wfNames(n.out) }) : T('wolfShotNo', { a: wfName(n.by) }), was];
+      return [n.out.length ? T('wolfOut', { who: wfNames(n.out) }) : T(n.tie ? 'wolfTie' : 'wolfNoOut'), was + left];
+    }
+    if (!sec) return [T('spyWaitRole'), ''];
+    if (sec.watch) return [T(q.step === 'night' || q.step === 'witch' ? 'wolfSleeps' : q.step === 'vote' ? 'wolfVoteQ' : 'wolfDayQ'), T('wolfWatch')];
+    if (q.step === 'roles') return [T('wolfRolesQ'), T('wolfRolesSub')];
+    if (q.step === 'hunter') return q.hunter === me.pid ? [T('wolfHunterQ'), T('wolfHunterSub')] : [T('wolfHunterWait', { who: wfName(q.hunter) }), ''];
+    if (task.mineDead) return [T(q.step === 'night' || q.step === 'witch' ? 'wolfSleeps' : q.step === 'vote' ? 'wolfVoteQ' : 'wolfDayQ'), T('wolfGhost')];
+    if (q.step === 'night') {
+      const wait = T('wolfWaitN', { n: q.done, m: q.order.length - q.dead.length });
+      if (role === 'wolf') {
+        if (q.peace) return [T('wolfPeaceQ'), sec.mates.length ? T('wolfPeaceSubN', { who: wfNames(sec.mates) }) : T('wolfPeaceSub')];
+        const alive = sec.mates.filter(pid => !q.dead.some(d => d.pid === pid)), split = alive.length && new Set(Object.values(task.cur?.picks || {})).size > 1;
+        return [T('wolfKillQ'), split ? `<b class="wfwarn">${T('wolfSplit')}</b>` : alive.length ? T('wolfKillSubN') : task.sel ? wait : T('wolfKillSub')];
+      }
+      if (role === 'seer') return task.sel ? [T(sec.seen[task.sel] ? 'wolfSeenYes' : 'wolfSeenNo', { who: wfName(task.sel) }), wait] : [T('wolfSeerQ'), T('wolfSeerSub')];
+      return [T('wolfHunchQ'), task.sel ? wait : T('wolfHunchSub')];
+    }
+    if (q.step === 'witch') {
+      if (role !== 'witch' || !(sec.heal || sec.poison)) return [T('wolfWitchWait'), ''];
+      return [G.wfPoison ? T('wolfPoisonQ') : vict ? T(vict === me.pid ? 'wolfVictimYou' : 'wolfVictim', { who: wfName(vict) }) : T(sec.heal ? 'wolfVictimNo' : 'wolfWitchQ'), G.wfPoison ? '' : T('wolfWitchSub')];
+    }
+    if (q.step === 'day') return [T('wolfDayQ'), T('wolfDaySub')];
+    if (q.step === 'vote') return [T('wolfVoteQ'), task.cur?.pick ? T('spyVotedWait', { n: q.voted.length, m: q.order.length - q.dead.length }) : T('wolfVoteSub')];
+    return ['', ''];
+  }
+  function wolfBtns(q, sec, task) {
+    if (!sec || sec.watch) return '';
+    const b = (id, t, cls = 'primary', off = false) => `<button class="btn ${cls}" data-wf="${id}" ${off ? 'disabled' : ''}>${t}</button>`;
+    if (q.step === 'hunter' && q.hunter === me.pid) return b('pass', T('wolfNoShot'), 'ghost');
+    if (task.mineDead) return '';
+    if (q.step === 'roles') { const r = q.ready.includes(me.pid); return b('ready', r ? '✓' : T('spyReady'), 'primary', r) + `<small>${T('spyReadyN', { n: q.ready.length, m: q.order.length })}</small>`; }
+    if (q.step === 'night' && sec.role === 'wolf' && q.peace) return b('ok', task.sel ? '✓' : T('wolfOk'), 'primary', !!task.sel);
+    if (q.step === 'witch' && sec.role === 'witch' && task.cur) {
+      if (G.wfPoison) return b('back', T('spyCancel'), 'ghost');
+      return (sec.heal && sec.victim ? b('heal', `💚 ${T('wolfHeal')}`) : '') + (sec.poison ? b('poison', `☠️ ${T('wolfPoison')}`, 'wfbad') : '') + (sec.heal || sec.poison ? b('pass', T('wolfPass'), 'ghost') : '');
+    }
+    if (q.step === 'day') { const r = q.ready.includes(me.pid), al = q.order.length - q.dead.length; return b('ready', r ? '✓' : `🗳️ ${T('wolfToVote')}`, 'primary', r) + `<small>${T('wolfReadyN', { n: q.ready.length, m: Math.ceil(al * 2 / 3) })}</small>`; }
+    if (q.step === 'vote' && !task.cur?.pick) return b('skip', T('wolfSkip'), 'ghost', !task.cur);
+    return '';
+  }
+  function wolfTiles(q, sec, task) {
+    const votes = q.step === 'news' && q.news?.k === 'vote' ? q.news.votes : null;
+    return q.order.map(pid => {
+      const p = pById(pid); if (!p) return '';
+      const d = q.dead.find(x => x.pid === pid), can = task.pick.includes(pid), mate = !d && sec?.mates?.includes(pid), seen = sec?.seen && pid in sec.seen ? sec.seen[pid] : null, known = d ? d.role : sec?.all?.[pid];
+      const now = q.step === 'news' && q.news?.out.includes(pid), packs = q.step === 'night' && task.cur?.picks ? Object.entries(task.cur.picks).filter(([, t]) => t === pid).map(([x]) => wfDot(x)) : [];
+      const by = votes ? Object.entries(votes).filter(([, t]) => t === pid).map(([x]) => wfDot(x)) : packs;
+      const mark = q.step === 'roles' || q.step === 'day' ? q.ready.includes(pid) : q.step === 'vote' ? q.voted.includes(pid) : false;
+      return `<button class="wftile ${d ? 'dead' : ''} ${can ? 'can' : ''} ${task.sel === pid ? 'sel' : ''} ${now ? 'now' : ''} ${p.online ? '' : 'off'}" style="--pc:${p.color}" ${can ? '' : 'disabled'} data-wt="${esc(pid)}">
+        <span class="wfav">${p.avatar}${mark && !d ? '<i>✓</i>' : ''}</span><b>${esc(p.name)}</b>
+        <small>${pid === me.pid ? T('you') : ''}${known ? ` ${WF_E[known]} ${wfRole(known)}` : mate ? ` 🐺 ${T('wolfMate')}` : seen != null ? (seen ? ` 🐺 ${wfRole('wolf')}` : ` 😇 ${T('wolfClean')}`) : ''}</small>
+        ${by.length ? `<span class="wfby">${by.join('')}</span>` : ''}</button>`;
+    }).join('') + (votes && Object.values(votes).includes('skip') ? `<div class="wfskips">${T('wolfSkip')}: ${Object.entries(votes).filter(([, t]) => t === 'skip').map(([x]) => wfDot(x)).join('')}</div>` : '');
+  }
+  function wolfRoleHtml(q, sec) {
+    if (!sec?.role) return `<span class="wfre">📁</span><span class="wfrt"><b>${T(sec?.watch ? 'wolfWatch' : 'spyWaitRole')}</b></span>`;
+    if (!G.peek) return `<span class="wfre">🂠</span><span class="wfrt"><b>${T('wolfMyRole')}</b><small>${T('wolfTapOpen')}</small></span>`;
+    const pot = sec.role === 'witch' ? `<em>${sec.heal ? '💚' : '✖️'} ${T('wolfHealP')} · ${sec.poison ? '☠️' : '✖️'} ${T('wolfPoisonP')}</em>` : sec.mates?.length ? `<em>${T('spyMates')} ${sec.mates.map(pid => `${pById(pid)?.avatar || ''} ${wfName(pid)}`).join(', ')}</em>` : '';
+    return `<span class="wfre">${WF_E[sec.role]}</span><span class="wfrt"><b>${wfRole(sec.role)}</b><small>${T('wolfDesc')[sec.role]}</small>${pot}</span>`;
+  }
+  // Nur neu zeichnen, was sich geändert hat, sonst flackern die Kacheln bei jeder Kleinigkeit
+  function wolfRender() {
+    const q = S.q; if (!q || q.type !== 'wolf' || !$('#wfTiles')) return;
+    const sec = myWolf(), sig = G.wfSig || (G.wfSig = {}), key = `${S.round}|${q.n}|${q.step}|${q.news?.k || ''}`, was = G.wfKey;
+    if (was !== key) {
+      G.wfKey = key; G.wfPoison = false;
+      if (q.step !== 'roles' && q.n === 1 && q.step === 'night') G.peek = false;   // nach dem Ansehen zudecken
+      if (was) wolfSound(q);
+    }
+    const task = wolfTask(q, sec), night = ['roles', 'night', 'witch'].includes(q.step), [title, sub] = wolfText(q, sec, task);
+    const put = (id, html) => { if (sig[id] === html) return false; sig[id] = html; $('#' + id).innerHTML = html; return true; };
+    $('.wolfq').className = `screen wolfq st-${q.step} ${night ? 'night' : 'day'} ${q.step === 'news' && q.news?.out.length ? 'blood' : ''}`;
+    put('wfDay', q.n ? `${night ? '🌙' : '☀️'} ${T(night ? 'wolfNightN' : 'wolfDayN', { n: q.n })}` : `🗂️ ${T('wolfRolesT')}`);
+    put('wfTxt', `<b>${title}</b>${sub ? `<p>${sub}</p>` : ''}${q.step === 'roles' ? `<p class="wfin">${T('wolfInGame')} ${q.wolves}× 🐺 ${q.special.map(r => WF_E[r] + ' ' + wfRole(r)).join(' ')}</p>` : ''}`);
+    if (put('wfBtns', wolfBtns(q, sec, task))) $$('[data-wf]').forEach(b => b.onclick = () => {
+      const a = b.dataset.wf; Sound.pop();
+      if (a === 'poison' || a === 'back') { G.wfPoison = a === 'poison'; return wolfRender(); }
+      $$('[data-wf]').forEach(x => { x.disabled = true; });
+      send({ t: 'guess', a: a === 'skip' ? 'vote' : a, target: a === 'skip' ? 'skip' : '' });
+    });
+    if (put('wfTiles', wolfTiles(q, sec, task))) $$('[data-wt]').forEach(b => b.onclick = () => { send({ t: 'guess', a: wolfTask(S.q, myWolf()).a, target: b.dataset.wt }); Sound.lock(); });
+    const cnt = q.order.length; $('#wfTiles').style.setProperty('--n', cnt < 6 ? cnt : cnt === 6 ? 3 : cnt < 9 ? 4 : 5);
+    $('#wfTiles').classList.toggle('active', !!task.pick.length);
+    put('wfRole', wolfRoleHtml(q, sec));
+    $('#wfRole').classList.toggle('open', !!(G.peek && sec?.role)); $('#wfRole').classList.toggle('bad', !!(G.peek && sec?.role === 'wolf'));
+  }
+  function wolfSound(q) {
+    if (q.step === 'night') { Sound.sweep(230, 520, 0.6, 'sine', 0.09, 0, 5); Sound.sweep(520, 250, 1.1, 'sine', 0.09, 0.6, 5); }
+    else if (q.step === 'news' && q.news?.out.length) { Sound.sweep(300, 70, 0.8, 'sawtooth', 0.06); }
+    else if (q.step === 'news') { [523, 659, 784].forEach((f, i) => Sound.beep(f, 0.18, 'triangle', 0.09, i * 0.12)); }
+    else if (q.step === 'vote' || (q.step === 'hunter' && q.hunter === me.pid)) { Sound.beep(660, 0.1, 'triangle', 0.1); Sound.beep(880, 0.14, 'triangle', 0.1, 0.12); }
+    else Sound.pop();
+  }
+
+  function renderWolfReveal() {
+    const R = S.reveal, who = pid => `${pById(pid)?.avatar || ''} ${wfName(pid)}`, whoR = pid => `${who(pid)} ${WF_E[R.roles[pid]]}`;
+    const line = L => {
+      if (L.k === 'shot') return `🏹 ${L.out ? T('wolfShotX', { a: who(L.by), b: whoR(L.out) }) : T('wolfShotNo', { a: who(L.by) })}`;
+      if (L.k === 'day') return `<b>☀️ ${T('wolfDayN', { n: L.n })}</b> ${L.out ? T('wolfLogOut', { who: whoR(L.out) }) : T('wolfLogNoOut')}`;
+      const a = [];
+      if (L.peace) a.push(T('wolfLogPeace')); else a.push(L.victim ? `🐺 → ${who(L.victim)}` : `🐺 ${T('wolfLogNone')}`);
+      if (L.seer) a.push(`🔮 → ${whoR(L.seer)}`);
+      if (L.act) a.push(`🧪 ${T(L.act.a === 'heal' ? 'wolfLogHeal' : 'wolfLogPoison', { who: whoR(L.act.target) })}`);
+      if (!L.peace) a.push(L.dead.length ? `☠️ ${L.dead.map(whoR).join(', ')}` : T('wolfLogNoDead'));
+      return `<b>🌙 ${T('wolfNightN', { n: L.n })}</b> ${a.join(' · ')}`;
+    };
+    const rows = R.res.map((r, i) => {
+      const p = pById(r.pid); if (!p) return '';
+      const mv = r.move > 0 ? `<i class="up">▲${r.move}</i>` : r.move < 0 ? `<i class="down">▼${-r.move}</i>` : '';
+      return `<div class="rrow ${p.pid === me.pid ? 'me' : ''}" style="--pc:${p.color};animation-delay:${0.5 + i * 0.08}s">
+        <div class="rk">${i + 1}</div><div class="ra">${p.avatar}</div>
+        <div class="rn"><b>${esc(p.name)}</b><div class="tags">${r.won ? `<span class="tag hit">🏆 ${T('wolfWon')}</span>` : ''}${r.right ? `<span class="tag">🔎 ${T('wolfRightN', { n: r.right })}</span>` : ''}</div></div>
+        <div class="rg">${WF_E[r.role]}${r.left ? ' 🚪' : r.alive ? '' : ' 👻'}</div>
+        <div class="rp">+${r.pts}</div><div class="rt">${r.total}${mv}</div></div>`;
+    }).join('');
+    app().innerHTML = `
+      <section class="screen reveal wolfrev">
+        <div class="gamebar"><div class="pill">${T('wolfMatch')} <b>${S.round}</b> / ${S.total}</div><div class="pill wolfbrand">🐺 WERWOLF</div>${timerHtml()}</div>
+        <div class="card wfend ${R.win}"><div class="wfendE">${R.win === 'wolves' ? '🐺' : R.win === 'village' ? '🏡' : '🏁'}</div><h2>${T(R.win === 'wolves' ? 'wolfWinW' : R.win === 'village' ? 'wolfWinV' : 'wolfStop')}</h2>
+          <div class="wfcast">${R.order.map(pid => { const p = pById(pid), d = R.dead.some(x => x.pid === pid); return p ? `<div class="${R.roles[pid] === 'wolf' ? 'wolf' : ''} ${d ? 'dead' : ''}" style="--pc:${p.color}"><span>${p.avatar}</span><b>${esc(p.name)}</b><small>${WF_E[R.roles[pid]]} ${wfRole(R.roles[pid])}</small></div>` : ''; }).join('')}</div></div>
+        <div class="card results">
+          <div class="rrow head"><div class="rk">#</div><div class="ra"></div><div class="rn">${T('thPlayer')}</div><div class="rg">${T('wolfRoleT')}</div><div class="rp">${T('thPoints')}</div><div class="rt">${T('thTotal')}</div></div>
+          ${rows}
+        </div>
+        ${R.log.length ? `<div class="card wflog"><h3>📜 ${T('wolfLogT')}</h3>${R.log.map(L => `<p>${line(L)}</p>`).join('')}</div>` : ''}
+        <div class="reveal-foot" id="revealFoot"></div>
+      </section>`;
+    const mine = R.res.find(r => r.pid === me.pid);
+    if (mine?.won) confetti();
+    if (R.win === 'wolves') { Sound.sweep(230, 520, 0.6, 'sine', 0.09, 0, 5); Sound.sweep(520, 250, 1.1, 'sine', 0.09, 0.6, 5); }
+    renderRevealFooter();
+  }
+  function wolfAwards(F, award, mostWins) {
+    const W = F.wolf || {}, top = k => { const e = Object.entries(W).sort((a, b) => b[1][k] - a[1][k])[0]; return e && e[1][k] > 0 ? { pid: e[0], n: e[1][k] } : null; };
+    return [['wolf', '🐺', 'wolfAwW'], ['right', '🔎', 'wolfAwR'], ['alive', '🛡️', 'wolfAwA'], ['first', '🪦', 'wolfAwF']].map(([k, e, t]) => { const x = top(k); return x ? award(e, T(t), x, T(t + 'X', { n: x.n })) : ''; }).join('') +
+      (mostWins && mostWins.wins ? award('👑', T('king'), { pid: mostWins.pid }, T('kingText', { n: mostWins.wins })) : '');
+  }
+
 
   // ---------- Reaktionen ----------
   function showReaction(pid, e) {
@@ -25645,23 +26170,24 @@ window.__launchGate = (() => {
   // ---------- Chat ----------
   const chat = { log: [], open: false, unread: 0, peekT: 0 };
   const chatTyping = () => document.activeElement?.id === 'chatIn';   // dann darf kein Antwortfeld den Cursor klauen
+  const CHAT_CH = { wolf: '🐺', ghost: '👻' };   // geheime Kanäle im Werwolf-Spiel
   function chatHtml(m) {
-    const p = pById(m.pid);
-    return `<div class="cmsg ${m.pid === me.pid ? 'me' : ''}"><b style="color:${p?.color || '#aaa'}">${esc(p?.avatar || m.a || '')} ${esc(p?.name || m.n || '?')}</b> ${esc(m.text)}</div>`;
+    const p = pById(m.pid), ch = CHAT_CH[m.ch] ? m.ch : '';
+    return `<div class="cmsg ${m.pid === me.pid ? 'me' : ''} ${ch ? 'ch-' + ch : ''}">${ch ? `<em>${CHAT_CH[ch]} ${T(ch === 'wolf' ? 'wolfChWolf' : 'wolfChGhost')}</em>` : ''}<b style="color:${p?.color || '#aaa'}">${esc(p?.avatar || m.a || '')} ${esc(p?.name || m.n || '?')}</b> ${esc(m.text)}</div>`;
   }
-  function addChat(pid, text) {
+  function addChat(pid, text, ch) {
     if (!S) return;
-    const w = pById(pid); chat.log.push({ pid, text, n: w?.name, a: w?.avatar });   // Name merken, falls jemand später geht
+    const w = pById(pid); chat.log.push({ pid, text, ch, n: w?.name, a: w?.avatar });   // Name merken, falls jemand später geht
     if (chat.log.length > 60) chat.log.shift();
     const list = $('#chatList');
-    if (list) { list.insertAdjacentHTML('beforeend', chatHtml({ pid, text })); while (list.children.length > 60) list.firstChild.remove(); list.scrollTop = list.scrollHeight; }
+    if (list) { list.insertAdjacentHTML('beforeend', chatHtml({ pid, text, ch })); while (list.children.length > 60) list.firstChild.remove(); list.scrollTop = list.scrollHeight; }
     if (pid !== me.pid) Sound.beep(880, 0.06, 'sine', 0.05);
     if (!chat.open) {
       if (pid !== me.pid) chat.unread++;
       updateChatBadge();
       // Kurz über der Leiste einblenden, auch wenn der Chat zu ist
       const pk = $('#chatPeek');
-      pk.innerHTML = chatHtml({ pid, text }); pk.hidden = false; pk.classList.remove('show'); void pk.offsetWidth; pk.classList.add('show');
+      pk.innerHTML = chatHtml({ pid, text, ch }); pk.hidden = false; pk.classList.remove('show'); void pk.offsetWidth; pk.classList.add('show');
       clearTimeout(chat.peekT); chat.peekT = setTimeout(() => { pk.hidden = true; }, 4500);
     }
   }

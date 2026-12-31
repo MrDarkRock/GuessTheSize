@@ -379,12 +379,12 @@
   // Zwei Spiele auf einer Seite: Size Clash (Quiz) und Geo Clash (Street View)
   const APP_DEF = { size: { app: 'size', rounds: 10, time: 25 }, geo: { app: 'geo', rounds: 5, time: 120 }, reflex: { app: 'reflex', rounds: 7, time: 30 }, spy: { app: 'spy', rounds: 5, time: 30, teams: 0 },
     hit: { app: 'hit', rounds: 10, time: 25 }, price: { app: 'price', rounds: 10, time: 25 }, mimic: { app: 'mimic', time: 60, teams: 0, mimicpass: 1 }, deep: { app: 'deep', rounds: 7, time: 25 }, draw: { app: 'draw', time: 80, teams: 0, drawpass: 1 }, word: { app: 'word', rounds: 14, time: 45 }, sense: { app: 'sense', rounds: 10, time: 25 },
-    hide: { app: 'hide', rounds: 4, time: 75 }, bomb: { app: 'bomb', rounds: 4, time: 240, teams: 0 } };
-  const APPS = ['bomb', 'hide', 'sense', 'deep', 'mimic', 'size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word', 'price'];   // Reihenfolge auf Startseite und in der Lobby: neue Spiele zuerst
-  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'], price: ['🏷️', 'PRICE'], mimic: ['🎤', 'MIMIC'], deep: ['🦐', 'TIEFGANG', 'TIEFGANG'], sense: ['👁️', 'SENSE'], hide: ['🙈', 'HIDE'], bomb: ['💣', 'BOMB'] };
+    hide: { app: 'hide', rounds: 4, time: 75 }, bomb: { app: 'bomb', rounds: 4, time: 240, teams: 0 }, wolf: { app: 'wolf', rounds: 2, time: 120, teams: 0 } };
+  const APPS = ['wolf', 'bomb', 'hide', 'sense', 'deep', 'mimic', 'size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word', 'price'];   // Reihenfolge auf Startseite und in der Lobby: neue Spiele zuerst
+  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'], price: ['🏷️', 'PRICE'], mimic: ['🎤', 'MIMIC'], deep: ['🦐', 'TIEFGANG', 'TIEFGANG'], sense: ['👁️', 'SENSE'], hide: ['🙈', 'HIDE'], bomb: ['💣', 'BOMB'], wolf: ['🐺', 'WERWOLF', 'WERWOLF'] };
   // Anzeigename: meist „X CLASH“, eigene Spiele behalten ihren Namen
   const appName = a => APP_UI[a][2] || `${APP_UI[a][1]} CLASH`;
-  const NEW_APPS = ['bomb', 'hide', 'sense'];
+  const NEW_APPS = ['wolf', 'bomb', 'hide'];
   me.app = APPS.includes(store.get('app', 'size')) ? store.get('app', 'size') : 'size';
   const curApp = () => (S ? S.settings.app : me.app) || 'size';
   const isGeoApp = () => (S ? S.settings.app === 'geo' : me.app === 'geo');
@@ -398,7 +398,7 @@
     peer.on('open', () => {
       roomCode = code;
       H = {
-        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], sng: [], spycat: [], spypass: 2, spies: 1, hitcat: [], drawcat: [], drawpass: 1, pcat: [], mimiccat: [], mimicpass: 1, mimicmode: 0, memecat: [], deepcat: [], deeplang: window.I18N.lang === 'de' ? 'de' : 'tr', deepscore: 0, hidelvl: 1, bomblvl: 1, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
+        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], sng: [], spycat: [], spypass: 2, spies: 1, hitcat: [], drawcat: [], drawpass: 1, pcat: [], mimiccat: [], mimicpass: 1, mimicmode: 0, memecat: [], deepcat: [], deeplang: window.I18N.lang === 'de' ? 'de' : 'tr', deepscore: 0, hidelvl: 1, bomblvl: 1, wolves: 1, wolfroles: ['seer', 'witch', 'hunter'], wolfn1: 0, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
         order: [], used: new Set(), q: null, range: null, guesses: {}, reveal: null, final: null,
         deadlineAt: 0, timer: null, best: null, worst: null, fast: null, qStart: 0,
       };
@@ -475,6 +475,7 @@
       if (H.phase === 'question' && H.q?.type === 'word') wordSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'deep') deepSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'bomb') bombSecrets(pid);
+      if (H.phase === 'question' && H.q?.type === 'wolf') wolfSecrets([pid]);
       if ((H.phase === 'question' || H.phase === 'reveal') && H.q?.type === 'hide') hideSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'hit') hitSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'mimic') mimicSecrets(pid);
@@ -539,6 +540,10 @@
     // Draw Clash: das Wort darf niemand in den Chat schreiben (Raten geht über das Ratefeld)
     if (H.phase === 'question' && H.q?.type === 'draw' && H.q.cat && spyLeak(txt, drawForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     if (H.phase === 'question' && H.q?.type === 'deep' && txt.split(/[\s,;.!?]+/).some(w => w.length > 2 && deepFinde(H.q.lang, H.q.qid, w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
+    // Werwolf: nachts schreiben nur die Wölfe untereinander, Ausgeschiedene nur mit Ausgeschiedenen (nicht ins allgemeine Protokoll)
+    const wc = H.phase === 'question' && H.q?.type === 'wolf' ? wolfChat(pid) : null;
+    if (wc?.no) return reply({ t: 'chatNo', code: 'wolfChatNo' });
+    if (wc) return wc.to.forEach(x => sendTo(x, { t: 'chat', pid, text: txt, ch: wc.ch }));
     const msg = { t: 'chat', pid, text: txt };
     (H.chat = H.chat || []).push({ pid, text: txt, n: p.name, a: p.avatar }); if (H.chat.length > 40) H.chat.shift();
     broadcast(msg); onClientMsg(msg);
@@ -591,7 +596,7 @@
 
   // ---------- Entfernen: durch den Host (Lobby und laufendes Spiel) oder automatisch nach 1 Minute Inaktivität ----------
   const AFK_MS = 60000, AFK_MIMIC_MS = 180000, AFK_BOMB_MS = 600000;   // Mimic Clash: Singen und Zuschauen geht ohne Tippen
-  const afkMs = () => ((H || S)?.settings.app === 'mimic' ? AFK_MIMIC_MS : (H || S)?.settings.app === 'bomb' ? AFK_BOMB_MS : AFK_MS);   // Bombe: Helfer lesen nur vor
+  const afkMs = () => ((H || S)?.settings.app === 'mimic' ? AFK_MIMIC_MS : (H || S)?.settings.app === 'bomb' || (H || S)?.settings.app === 'wolf' ? AFK_BOMB_MS : AFK_MS);   // Bombe: Helfer lesen nur vor; Werwolf: lange Diskussionen, Ausgeschiedene schauen zu
   function kickPlayer(pid, why) {
     const p = findP(pid);
     if (!H || !p || p.host) return;
@@ -665,6 +670,7 @@
     if (H.q.type === 'mimic') return mimicIn(pid, d); // Bewertung bleibt bis zum Ende änderbar
     if (H.q.type === 'hide') return hideIn(pid, d);
     if (H.q.type === 'bomb') return bombIn(pid, d);
+    if (H.q.type === 'wolf') return wolfIn(pid, d);
     const g = H.guesses[pid]; if (g && g.locked) return;
     if (H.q.type === 'geo') return geoGuessIn(pid, d);
     if (H.q.type === 'rx') return rxGuessIn(pid, d);
@@ -752,6 +758,7 @@
     if (H.q?.type === 'deep') return deepCheck();
     if (H.q?.type === 'hide') return hideCheck();
     if (H.q?.type === 'bomb') return bombCheck();
+    if (H.q?.type === 'wolf') return wolfCheck();
     const on = H.players.filter(p => p.online);
     if (on.length && on.every(p => H.guesses[p.pid]?.locked || H.banned?.[p.pid])) {
       clearTimeout(H.timer);
@@ -1046,8 +1053,9 @@
     if (H.settings.app === 'mimic' && H.players.filter(p => p.online).length < MIMIC_MIN) { overlay(T('error'), T('drawMin').replace('Draw Clash', 'Mimic Clash'), [{ t: 'OK', primary: true }]); return; }
     if (H.settings.app === 'draw' && H.players.filter(p => p.online).length < DRAW_MIN) { overlay(T('error'), T('drawMin'), [{ t: 'OK', primary: true }]); return; }
     if (['hide', 'bomb'].includes(H.settings.app) && H.players.filter(p => p.online).length < 2) { overlay(T('error'), T(H.settings.app === 'hide' ? 'hideMin' : 'bombMin'), [{ t: 'OK', primary: true }]); return; }
+    if (H.settings.app === 'wolf' && H.players.filter(p => p.online).length < WOLF_MIN) { overlay(T('error'), T('wolfMin', { n: WOLF_MIN }), [{ t: 'OK', primary: true }]); return; }
     const app = H.settings.app;
-    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : app === 'word' ? buildWordRounds() : app === 'price' ? buildPriceRounds() : app === 'mimic' ? buildMimicRounds() : app === 'deep' ? buildDeepRounds() : app === 'sense' ? buildSnRounds() : app === 'hide' ? buildHideRounds() : app === 'bomb' ? buildBombRounds() : buildRounds();
+    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : app === 'word' ? buildWordRounds() : app === 'price' ? buildPriceRounds() : app === 'mimic' ? buildMimicRounds() : app === 'deep' ? buildDeepRounds() : app === 'sense' ? buildSnRounds() : app === 'hide' ? buildHideRounds() : app === 'bomb' ? buildBombRounds() : app === 'wolf' ? buildWolfRounds() : buildRounds();
     if (!H.order.length) { overlay(T('error'), T(H.settings.app === 'geo' ? 'geoNoSpots' : 'noRounds'), [{ t: 'OK', primary: true }]); return; }
     if (H.order.some(r => QZBYID[r.id]?.kind === 'music')) {
       starting = true; busy(T('musicLoading'));
@@ -1059,7 +1067,7 @@
       try { await prepareScenes(); } finally { starting = false; unbusy(); }
     }
     H.gid = (H.gid || 0) + 1;
-    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.snBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {}; H.wordStats = {}; H.mimicStats = {}; H.deepStats = {}; H.hideStats = {}; H.bombLog = [];
+    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.snBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {}; H.wordStats = {}; H.mimicStats = {}; H.deepStats = {}; H.hideStats = {}; H.bombLog = []; H.wolfStats = {}; H.wolfBag = [];
     H.players = H.players.filter(p => p.online);
     H.players.forEach(p => Object.assign(p, { score: 0, joker: true, wins: 0, hits: 0, lastAct: Date.now() }));
     resetExtras();
@@ -1080,6 +1088,7 @@
     if (spec.type === 'deep') return startDeepRound(spec);
     if (spec.type === 'hide') return startHideRound(spec);
     if (spec.type === 'bomb') return startBombRound(spec);
+    if (spec.type === 'wolf') return startWolfRound();
     let rxDur = 0;
     if (spec.type === 'geo') nextGeoRound(spec);
     else if (spec.type === 'hit') startHitRound(spec);
@@ -1199,6 +1208,7 @@
     if (H.q.type === 'deep') return endDeepRound();
     if (H.q.type === 'hide') return H.q.step === 'hide' ? hideSeek() : endHideRound();
     if (H.q.type === 'bomb') return endBombRound('stop');
+    if (H.q.type === 'wolf') return wolfTimeout();
     const a = H.q.v;
     const before = rankOf(H.players);
     const res = [];
@@ -1256,7 +1266,7 @@
     clearTimeout(H.timer);
     H.phase = 'final'; H.deadlineAt = 0;
     const victim = H.players.slice().sort((a, b) => (b.bannedN || 0) - (a.bannedN || 0))[0];
-    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, snBest: H.snBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, word: H.wordStats, mimic: H.mimicStats, deep: H.deepStats, hide: H.hideStats, bomb: H.bombLog, streak: H.maxStreak,
+    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, snBest: H.snBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, word: H.wordStats, mimic: H.mimicStats, deep: H.deepStats, hide: H.hideStats, bomb: H.bombLog, wolf: H.wolfStats, streak: H.maxStreak,
       victim: victim && victim.bannedN ? { pid: victim.pid, n: victim.bannedN } : null };
     publish();
   }
@@ -1276,8 +1286,8 @@
       players: H.players.map(({ pid, name, avatar, color, score, online, host, joker, wins, hits, bans, streak, team }) => ({ pid, name, avatar, color, score, online, host, joker, wins, hits, bans: bans || 0, streak: streak || 0, team: H.settings.teams && team != null ? team : null })),
       banned: H.phase === 'question' || H.phase === 'reveal' ? H.banned || {} : {},
       dbl: !!(H.q && H.q.double && H.phase !== 'lobby'),
-      ttot: H.phase === 'question' && (H.q?.type === 'spy' || H.q?.type === 'draw' || H.q?.type === 'mimic' || H.q?.type === 'hide' || H.q?.type === 'bomb') ? H.ttot || 0 : 0,
-      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'word' ? wordPublic(H.q) : H.q.type === 'mimic' ? mimicPublic(H.q) : H.q.type === 'deep' ? deepPublic(H.q) : H.q.type === 'hide' ? hidePublic(H.q) : H.q.type === 'bomb' ? bombPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' || H.q.type === 'sn' ? { type: H.q.type, id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
+      ttot: H.phase === 'question' && (H.q?.type === 'spy' || H.q?.type === 'draw' || H.q?.type === 'mimic' || H.q?.type === 'hide' || H.q?.type === 'bomb' || H.q?.type === 'wolf') ? H.ttot || 0 : 0,
+      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'word' ? wordPublic(H.q) : H.q.type === 'mimic' ? mimicPublic(H.q) : H.q.type === 'deep' ? deepPublic(H.q) : H.q.type === 'hide' ? hidePublic(H.q) : H.q.type === 'bomb' ? bombPublic(H.q) : H.q.type === 'wolf' ? wolfPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' || H.q.type === 'sn' ? { type: H.q.type, id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
         ? { type: 'num', id: H.q.id, e: H.q.e, n: H.q.n, p: H.q.p, cat: H.q.cat, u: H.q.u, lo: H.range.lo, hi: H.range.hi }
         : H.q.type === 'quiz'
         ? { type: 'quiz', id: H.q.id, cat: H.q.cat, kind: H.q.kind, opts: H.q.opts, audio: H.q.audio, mc: !!H.q.mc, img: H.q.img || '' }
@@ -1370,7 +1380,7 @@
         break;
       case 'state': applyState(d.s); break;
       case 'react': showReaction(d.pid, d.e); break;
-      case 'chat': addChat(d.pid, d.text); break;
+      case 'chat': addChat(d.pid, d.text, d.ch); break;
       case 'chatLog': chatLogIn(d.log); break;
       case 'chatNo': chatNotice(T(d.code)); break;
       case 'banned': onBanned(d.by, d.target); break;
@@ -1387,6 +1397,7 @@
       case 'deepMine': case 'deepOk': case 'deepNo': deepMsgIn(d); break;
       case 'hideMine': case 'hideFigs': case 'hideHit': case 'hideMiss': hideMsgIn(d); break;
       case 'bombsec': bombSecIn(d); break;
+      case 'wolfsec': wolfSecIn(d); break;
       case 'drawClose': toast('🤏 ' + T('drawCloseYou')); Sound.beep(520, 0.12, 'triangle', 0.08); break;
       case 'reject':
         // Andere Spielversion: einmal frisch laden (am Cache vorbei) und automatisch wieder beitreten; hilft es nicht, ist der Host veraltet
@@ -1529,7 +1540,7 @@
         </div>
         <div class="card apppick">
           <div class="apppick-h"><span>${APP_UI[me.app][0]}</span><b>${appName(me.app)}</b></div>
-          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline', word: 'wordTagline', price: 'priceTagline', mimic: 'mimicTagline', deep: 'deepTagline', sense: 'snTagline', hide: 'hideTagline', bomb: 'bombTagline' }[me.app])}</p>
+          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline', word: 'wordTagline', price: 'priceTagline', mimic: 'mimicTagline', deep: 'deepTagline', sense: 'snTagline', hide: 'hideTagline', bomb: 'bombTagline', wolf: 'wolfTagline' }[me.app])}</p>
         </div>
         <div class="card home-card">
           <div class="field">
@@ -1679,6 +1690,16 @@
             ${seg('time', [[45, '45 s'], [75, '75 s'], [120, '120 s']], T('hideTime'))}
             ${seg('hidelvl', [[0, T('lvlEasy')], [1, T('lvlNormal')], [2, T('lvlHard')]], T('hideLvl'))}
             ${teamSeg}`;
+    const wolfNow = wolfCount(st.wolves, S.players.length), wolfShort = S.players.length >= WOLF_MIN && (st.wolves || 1) > wolfNow;
+    const wolfSettings = `
+            ${seg('wolves', [[1, '1 🐺'], [2, '2 🐺'], [3, '3 🐺']], `${T('wolfNum')} <em class="smuted ${wolfShort ? 'spywarn' : ''}">${wolfShort ? T('wolfCap', { p: S.players.length, n: wolfNow }) : T('wolfNumHint')}</em>`)}
+            <div class="setting">
+              <div class="slabel">${T('wolfSpecial')} <em class="smuted">${T('multiHint')}</em></div>
+              <div class="cats">${WF_SPECIAL.map(r => `<button class="${(st.wolfroles || []).includes(r) ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="wolfroles" data-val="${r}"><span>${WF_E[r]}</span>${wfRole(r)}<small>${T('wolfShortDesc')[r]}</small></button>`).join('')}</div>
+            </div>
+            ${seg('time', [[60, '1'], [120, '2'], [180, '3'], [300, '5']], T('wolfTimeL'))}
+            ${seg('wolfn1', [[0, T('wolfN1a')], [1, T('wolfN1b')]], T('wolfN1'))}
+            ${seg('rounds', [[1, '1'], [2, '2'], [3, '3'], [5, '5']], T('wolfRounds'))}`;
     const bombSettings = `
             ${seg('rounds', [[2, '2'], [4, '4'], [6, '6'], [10, '10']], T('bombRounds'))}
             ${seg('bomblvl', BOMB_MODS.map((n, i) => [i, `${T(['lvlEasy', 'lvlNormal', 'lvlHard'][i])} <small>${T('bombN', { n })}</small>`]), T('bombLvl'))}
@@ -1759,7 +1780,7 @@
           <div class="card settings">
             <div class="card-head"><h3>${T('settings')}</h3>${host ? '' : `<span class="count">${T('hostOnly')}</span>`}</div>
             ${appSwitch}
-            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : st.app === 'word' ? wordSettings : st.app === 'price' ? priceSettings : st.app === 'mimic' ? mimicSettings : st.app === 'deep' ? deepSettings : st.app === 'sense' ? senseSettings : st.app === 'hide' ? hideSettings : st.app === 'bomb' ? bombSettings : geo ? geoSettings : `<div class="setting">
+            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : st.app === 'word' ? wordSettings : st.app === 'price' ? priceSettings : st.app === 'mimic' ? mimicSettings : st.app === 'deep' ? deepSettings : st.app === 'sense' ? senseSettings : st.app === 'hide' ? hideSettings : st.app === 'bomb' ? bombSettings : st.app === 'wolf' ? wolfSettings : geo ? geoSettings : `<div class="setting">
               <div class="slabel">${T('mode')}</div>
               <div class="cats modes">${Object.entries(MODES).map(([k, m]) => `<button class="${st.mode === k ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="mode" data-val="${k}"><span>${m.e}</span>${T('modes')[k][0]}<small>${T('modes')[k][1]}</small></button>`).join('')}</div>
             </div>
@@ -1782,12 +1803,12 @@
           </div>
           <div class="card rules">
             <h3>${T('rulesTitle')}</h3>
-            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules', word: 'wordRules', price: 'priceRules', mimic: 'mimicRules', deep: 'deepRules', sense: 'snRules', hide: 'hideRules', bomb: 'bombRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
+            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules', word: 'wordRules', price: 'priceRules', mimic: 'mimicRules', deep: 'deepRules', sense: 'snRules', hide: 'hideRules', bomb: 'bombRules', wolf: 'wolfRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
           </div>
         </div>
         <div class="lobby-cta">
           ${host
-            ? `<button class="btn primary huge" id="startBtn">${T('start')}</button><div class="hint">${st.app === 'spy' && S.players.length < SPY_MIN ? T('spyMin', { n: SPY_MIN }) : (st.app === 'draw' || st.app === 'mimic') && S.players.length < DRAW_MIN ? T('drawMin').replace('Draw Clash', st.app === 'mimic' ? 'Mimic Clash' : 'Draw Clash') : S.players.length < 2 ? T('alone') : T('allThere')}</div>`
+            ? `<button class="btn primary huge" id="startBtn">${T('start')}</button><div class="hint">${st.app === 'wolf' && S.players.length < WOLF_MIN ? T('wolfMin', { n: WOLF_MIN }) : st.app === 'spy' && S.players.length < SPY_MIN ? T('spyMin', { n: SPY_MIN }) : (st.app === 'draw' || st.app === 'mimic') && S.players.length < DRAW_MIN ? T('drawMin').replace('Draw Clash', st.app === 'mimic' ? 'Mimic Clash' : 'Draw Clash') : S.players.length < 2 ? T('alone') : T('allThere')}</div>`
             : `<div class="waiting"><span class="dots"><i></i><i></i><i></i></span> ${T('waitHost')}</div>`}
         </div>
       </section>`;
@@ -1808,6 +1829,7 @@
           else sel = sel.includes(val) ? sel.filter(x => x !== val) : [...sel, val];
           if (sel.length >= allKeys(DEF).length) sel = [];
           H.settings[k] = sel;
+        } else if (k === 'wolfroles') { const v = b.dataset.val, cur = H.settings.wolfroles || []; H.settings.wolfroles = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v];
         } else if (k === 'app') Object.assign(H.settings, APP_DEF[b.dataset.val]);
         else H.settings[k] = k === 'mode' || k === 'region' || k === 'wordlang' || k === 'deeplang' ? b.dataset.val : +b.dataset.val;
         if (k === 'teams') { if (H.settings.teams && !H.players.some(p => p.team != null && p.team < H.settings.teams)) teamShuffle(); else teamFill(); }
@@ -2171,7 +2193,7 @@
     if (fresh) {
       const keep = G.round === S.round && G.gid === S.gid; // z. B. nach Sprachwechsel: Eingabe behalten
       if (!keep) G = { gid: S.gid, round: S.round, cur: 1, touched: false, locked: S.locked.includes(me.pid), known: false, joker: false, sendT: null };
-      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'word') mountWord(q, keep); else if (q.type === 'mimic') mountMimic(q, keep); else if (q.type === 'deep') mountDeep(q, keep); else if (q.type === 'hide') mountHide(q, keep); else if (q.type === 'bomb') mountBomb(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'sn') mountSn(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
+      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'word') mountWord(q, keep); else if (q.type === 'mimic') mountMimic(q, keep); else if (q.type === 'deep') mountDeep(q, keep); else if (q.type === 'hide') mountHide(q, keep); else if (q.type === 'bomb') mountBomb(q, keep); else if (q.type === 'wolf') mountWolf(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'sn') mountSn(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
     }
     if (S.locked.includes(me.pid)) G.locked = true;
     if (q.type === 'geo') { updateGeoUi(); updateLockstrip(); return; }
@@ -2184,6 +2206,7 @@
     if (q.type === 'deep') { deepUi(); updateLockstrip(); return; }
     if (q.type === 'hide') { if (!fresh) hideRender(); return; }
     if (q.type === 'bomb') { if (!fresh) bombRender(); return; }
+    if (q.type === 'wolf') { if (!fresh) wolfRender(); return; }
     applyBan();
     updateGuessUi();
     updateLockstrip();
@@ -2221,7 +2244,7 @@
 
   function lockIn() {
     if (S && S.q?.type === 'geo') return geoLock();
-    if (S && (S.q?.type === 'rx' || S.q?.type === 'sn' || S.q?.type === 'spy' || S.q?.type === 'hide' || S.q?.type === 'bomb')) return;
+    if (S && (S.q?.type === 'rx' || S.q?.type === 'sn' || S.q?.type === 'spy' || S.q?.type === 'hide' || S.q?.type === 'bomb' || S.q?.type === 'wolf')) return;
     if (G.locked || !S || S.phase !== 'question' || S.q.type === 'quiz') return;
     clearTimeout(G.sendT);
     G.locked = true; G.known = true;
@@ -2411,6 +2434,7 @@
     if (S.q.type === 'deep') return renderDeepReveal();
     if (S.q.type === 'hide') return renderHideReveal();
     if (S.q.type === 'bomb') return renderBombReveal();
+    if (S.q.type === 'wolf') return renderWolfReveal();
     const q = S.q; const R = S.reveal;
     const isCmp = q.type === 'cmp';
     const tx = qtext(isCmp ? q.tgt.id : q.id);
@@ -2524,7 +2548,7 @@
     const ranked = S.players.slice().sort((a, b) => b.score - a.score);
     const rank = p => ranked.findIndex(x => x.score === p.score) + 1;
     const pod = [ranked[1], ranked[0], ranked[2]], tops = ranked.filter(p => p.score === ranked[0].score);
-    const noHits = ['mimic', 'deep', 'hide'].includes(S.settings.app);   // dort gibt es keine Volltreffer
+    const noHits = ['mimic', 'deep', 'hide', 'wolf'].includes(S.settings.app);   // dort gibt es keine Volltreffer
     const podium = pod.map((p, i) => p ? `
       <div class="pod p${[2, 1, 3][i]}" style="--pc:${p.color}">
         <div class="pav">${p.avatar}</div>
@@ -2535,7 +2559,7 @@
     const F = S.final || {};
     const award = (icon, title, info, text) => info && pById(info.pid) ? `<div class="award"><div class="aicon">${icon}</div><div><div class="atitle">${title}</div><div><b>${esc(pById(info.pid).name)}</b> ${text}</div></div></div>` : '';
     const mostWins = S.players.slice().sort((a, b) => b.wins - a.wins)[0];
-    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : S.settings.app === 'word' ? wordAwards(F, award, mostWins) : S.settings.app === 'mimic' ? mimicAwards(F, award, mostWins) : S.settings.app === 'deep' ? deepAwards(F, award, mostWins) : S.settings.app === 'sense' ? snAwards(F, award, mostWins) : S.settings.app === 'hide' ? hideAwards(F, award, mostWins) : [
+    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'wolf' ? wolfAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : S.settings.app === 'word' ? wordAwards(F, award, mostWins) : S.settings.app === 'mimic' ? mimicAwards(F, award, mostWins) : S.settings.app === 'deep' ? deepAwards(F, award, mostWins) : S.settings.app === 'sense' ? snAwards(F, award, mostWins) : S.settings.app === 'hide' ? hideAwards(F, award, mostWins) : [
       award('🎯', T('sharp'), F.best, F.best ? (Math.abs(F.best.v / F.best.a - 1) < 0.005 ? T('sharpExact', { q: esc(qLabel(F.best)) }) : T('sharpOff', { q: esc(qLabel(F.best)), off: offText(F.best.v, F.best.a) })) : ''),
       award('🤡', T('worst'), F.worst, F.worst ? T('worstText', { q: esc(qLabel(F.worst)), g: fmtVal(F.worst, F.worst.v), a: fmtVal(F.worst, F.worst.a, 4) }) : ''),
       F.fast ? award('⚡', T('fast'), F.fast, T('fastText', { q: esc(qLabel(F.fast)), s: num(F.fast.ms / 1000, 2) })) : '',
@@ -2580,6 +2604,7 @@
 /* @include sense.js */
 /* @include hide.js */
 /* @include bomb.js */
+/* @include wolf.js */
 
   // ---------- Reaktionen ----------
   function showReaction(pid, e) {
@@ -2597,23 +2622,24 @@
   // ---------- Chat ----------
   const chat = { log: [], open: false, unread: 0, peekT: 0 };
   const chatTyping = () => document.activeElement?.id === 'chatIn';   // dann darf kein Antwortfeld den Cursor klauen
+  const CHAT_CH = { wolf: '🐺', ghost: '👻' };   // geheime Kanäle im Werwolf-Spiel
   function chatHtml(m) {
-    const p = pById(m.pid);
-    return `<div class="cmsg ${m.pid === me.pid ? 'me' : ''}"><b style="color:${p?.color || '#aaa'}">${esc(p?.avatar || m.a || '')} ${esc(p?.name || m.n || '?')}</b> ${esc(m.text)}</div>`;
+    const p = pById(m.pid), ch = CHAT_CH[m.ch] ? m.ch : '';
+    return `<div class="cmsg ${m.pid === me.pid ? 'me' : ''} ${ch ? 'ch-' + ch : ''}">${ch ? `<em>${CHAT_CH[ch]} ${T(ch === 'wolf' ? 'wolfChWolf' : 'wolfChGhost')}</em>` : ''}<b style="color:${p?.color || '#aaa'}">${esc(p?.avatar || m.a || '')} ${esc(p?.name || m.n || '?')}</b> ${esc(m.text)}</div>`;
   }
-  function addChat(pid, text) {
+  function addChat(pid, text, ch) {
     if (!S) return;
-    const w = pById(pid); chat.log.push({ pid, text, n: w?.name, a: w?.avatar });   // Name merken, falls jemand später geht
+    const w = pById(pid); chat.log.push({ pid, text, ch, n: w?.name, a: w?.avatar });   // Name merken, falls jemand später geht
     if (chat.log.length > 60) chat.log.shift();
     const list = $('#chatList');
-    if (list) { list.insertAdjacentHTML('beforeend', chatHtml({ pid, text })); while (list.children.length > 60) list.firstChild.remove(); list.scrollTop = list.scrollHeight; }
+    if (list) { list.insertAdjacentHTML('beforeend', chatHtml({ pid, text, ch })); while (list.children.length > 60) list.firstChild.remove(); list.scrollTop = list.scrollHeight; }
     if (pid !== me.pid) Sound.beep(880, 0.06, 'sine', 0.05);
     if (!chat.open) {
       if (pid !== me.pid) chat.unread++;
       updateChatBadge();
       // Kurz über der Leiste einblenden, auch wenn der Chat zu ist
       const pk = $('#chatPeek');
-      pk.innerHTML = chatHtml({ pid, text }); pk.hidden = false; pk.classList.remove('show'); void pk.offsetWidth; pk.classList.add('show');
+      pk.innerHTML = chatHtml({ pid, text, ch }); pk.hidden = false; pk.classList.remove('show'); void pk.offsetWidth; pk.classList.add('show');
       clearTimeout(chat.peekT); chat.peekT = setTimeout(() => { pk.hidden = true; }, 4500);
     }
   }

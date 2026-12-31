@@ -1,12 +1,12 @@
 # 🎮 Ekip Oyun Odası
 
-Spieleabend im Browser: elf Multiplayer-Spiele auf Deutsch und Türkisch (Size Clash, Geo Clash, Reflex Clash,
-Spy Clash, Hit Clash, Draw Clash, Word Clash, Price Clash, Mimic Clash, Tiefgang, Sense Clash, Hide Clash, Bomb Clash). 2 bis 10 Spieler, ohne Anmeldung.
+Spieleabend im Browser: vierzehn Multiplayer-Spiele auf Deutsch und Türkisch (Size Clash, Geo Clash, Reflex Clash,
+Spy Clash, Hit Clash, Draw Clash, Word Clash, Price Clash, Mimic Clash, Tiefgang, Sense Clash, Hide Clash, Bomb Clash, Werwolf). 2 bis 10 Spieler, ohne Anmeldung.
 
 Kein Server, keine Installation, kein Account. Der Browser des Hosts ist der Spielserver,
 die anderen verbinden sich per Raumcode direkt mit ihm (WebRTC über PeerJS).
 
-## Dreizehn Spiele auf einer Seite
+## Vierzehn Spiele auf einer Seite
 
 - 📏 **Size Clash**: das Party-Quiz mit Schätzen, Vergleichen, Zahlen und Erraten (siehe unten).
 - 🌍 **Geo Clash** (neu): wie GeoGuessr. Alle landen am selben Ort in Google Street View, schauen sich um, laufen die Straße entlang und setzen dann ihren Tipp auf der Weltkarte. Punkte nach Entfernung (bis 5000 pro Runde), Auflösung mit allen Pins auf der Karte. 1494 Orte in 110 Ländern, wählbar nach Region (Welt, Europa, Amerika, Asien, Afrika & Ozeanien, Deutschland & Türkei).
@@ -24,6 +24,7 @@ die anderen verbinden sich per Raumcode direkt mit ihm (WebRTC über PeerJS).
 - 👁️ **Sense Clash** (neu): 16 Sinnestests für alle gleichzeitig: Gelbanteil, Farbgedächtnis, Tonsuche, Lampendauer, Wo lag es?, Balance, Bild gerade hängen, Çay einschenken, Dolmuş im Tunnel, Fadenlänge, Takt halten, Pizza teilen, Schafe schätzen, Melonengröße, Balllandung, Strich hinter der Wand. Alle bekommen dieselbe Aufgabe, in der Auflösung liegen alle Schätzungen nebeneinander. Bis 1000 Punkte pro Runde nach Genauigkeit, Tests einzeln an- und abwählbar.
 - 🙈 **Hide Clash** (neu): Alle verstecken gleichzeitig dieselbe weiße Figur im selben Bild (10 Motive, jedes Mal neu erzeugt): Platz wählen, Farben aus dem Bild aufnehmen, anmalen. Danach suchen alle gleichzeitig. Bis 600 Punkte fürs Finden, bis 500 fürs Nicht-gefunden-Werden. In der Suche gibt es keine Hinweise, eine perfekt bemalte Figur kann also unentdeckt bleiben.
 - 💣 **Bomb Clash** (neu, Koop): Reihum sieht einer die Bombe, die anderen haben verteilte Seiten der Anleitung. 6 Modularten (Tasten, Schalter, Drehknopf, Minenfeld, Bestellung, Gesicht), Bombe und Anleitung werden jedes Mal neu ausgewürfelt. 3 Fehler oder Zeit abgelaufen = Bumm. Punkte zählen fürs ganze Team. Am besten mit Sprachchat. Inaktive Spieler werden hier erst nach 10 Minuten entfernt, weil Helfer nur vorlesen.
+- 🐺 **Werwolf** (neu, 4 bis 10 Spieler): das alte Gesellschaftsspiel mit einstellbar 1 bis 3 Werwölfen (2 ab 6, 3 ab 8 Spielern). Nachts tippen alle gleichzeitig: Wölfe ein Opfer, Seherin eine Prüfung, alle anderen einen Verdacht. Danach Hexe, Morgen, Diskussion, Abstimmung. Seherin, Hexe und Jäger einzeln an- und abwählbar, erste Nacht friedlich oder mit Opfer. Rollen gehen nur einzeln an die Spieler. Der Chat ist nachts nur für die Wölfe offen, Ausgeschiedene schreiben nur untereinander. Wer länger als 1 Minute offline ist, scheidet aus; inaktive Spieler werden hier erst nach 10 Minuten entfernt.
 - 🏁 **Spiel beenden**: Der Host kann jedes laufende Spiel beenden (Knopf oben bzw. im Spieler-Menü 👥). Alle kommen zurück in die Lobby, Raum und Spieler bleiben.
 
 Das Spiel wählt man auf der Startseite; der Host kann es in der Lobby auch umstellen.

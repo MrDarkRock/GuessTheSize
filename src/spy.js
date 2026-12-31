@@ -35,16 +35,20 @@
       return { type: 'spy', cat, i };
     });
   }
+  // Reihum gerecht ziehen: Beutel mit allen Spielern, erst wenn er leer ist neu mischen
+  function pickFair(bag, on, count) {
+    const out = []; H[bag] = (H[bag] || []).filter(pid => on.includes(pid));
+    while (out.length < count) {
+      if (!H[bag].length) H[bag] = [...shuffle(on.filter(pid => !out.includes(pid))), ...out];
+      out.push(H[bag].shift());
+    }
+    return out;
+  }
   const spyOnline = () => H.q.order.filter(pid => findP(pid)?.online);
   function startSpyRound(spec) {
     const on = H.players.filter(p => p.online).map(p => p.pid);
     // Jeder ist mal Spion: Beutel mit allen Spielern, erst wenn leer neu mischen
-    H.spyBag = (H.spyBag || []).filter(pid => on.includes(pid));
-    const spies = [], count = spyCount(H.settings.spies, on.length);
-    while (spies.length < count) {
-      if (!H.spyBag.length) H.spyBag = [...shuffle(on.filter(pid => !spies.includes(pid))), ...spies];
-      spies.push(H.spyBag.shift());
-    }
+    const spies = pickFair('spyBag', on, spyCount(H.settings.spies, on.length));
     const order = shuffle(on.slice());
     // Ein Spion fängt nie an: mit einem zufälligen Agenten tauschen
     if (spies.includes(order[0])) { const ag = order.map((pid, k) => k).filter(k => !spies.includes(order[k])); if (ag.length) { const k = ag[Math.floor(Math.random() * ag.length)]; [order[0], order[k]] = [order[k], order[0]]; } }
