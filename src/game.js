@@ -398,7 +398,7 @@
     peer.on('open', () => {
       roomCode = code;
       H = {
-        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], sng: [], spycat: [], spypass: 2, hitcat: [], drawcat: [], drawpass: 1, pcat: [], mimiccat: [], mimicpass: 1, mimicmode: 0, memecat: [], deepcat: [], deeplang: window.I18N.lang === 'de' ? 'de' : 'tr', deepscore: 0, hidelvl: 1, bomblvl: 1, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
+        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], sng: [], spycat: [], spypass: 2, spies: 1, hitcat: [], drawcat: [], drawpass: 1, pcat: [], mimiccat: [], mimicpass: 1, mimicmode: 0, memecat: [], deepcat: [], deeplang: window.I18N.lang === 'de' ? 'de' : 'tr', deepscore: 0, hidelvl: 1, bomblvl: 1, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
         order: [], used: new Set(), q: null, range: null, guesses: {}, reveal: null, final: null,
         deadlineAt: 0, timer: null, best: null, worst: null, fast: null, qStart: 0,
       };
@@ -535,7 +535,7 @@
       if (spoil) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     }
     // Spy Clash: Agenten dürfen das Wort auch im Chat nicht verraten
-    if (H.phase === 'question' && H.q?.type === 'spy' && pid !== H.q.spy && H.q.order.includes(pid) && spyLeak(txt, spyForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
+    if (H.phase === 'question' && H.q?.type === 'spy' && !H.q.spies.includes(pid) && H.q.order.includes(pid) && spyLeak(txt, spyForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     // Draw Clash: das Wort darf niemand in den Chat schreiben (Raten geht über das Ratefeld)
     if (H.phase === 'question' && H.q?.type === 'draw' && H.q.cat && spyLeak(txt, drawForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     if (H.phase === 'question' && H.q?.type === 'deep' && txt.split(/[\s,;.!?]+/).some(w => w.length > 2 && deepFinde(H.q.lang, H.q.qid, w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
@@ -1647,10 +1647,12 @@
               <div class="cats">${catBtns('sng', SNDEF, st.sng || [], k => (k === 'all' ? T('rxAll') : snName(k)), () => 1).replace(/<small>[^<]*<\/small>/g, '')}</div>
             </div>`;
     const spyTotal = Object.values(SPYW).reduce((a, c) => a + c.w.length, 0);
+    const spyNow = spyCount(st.spies, S.players.length), spyShort = S.players.length >= SPY_MIN && (st.spies || 1) > spyNow;
     const spySettings = `
             ${seg('rounds', [[3, '3'], [5, '5'], [8, '8'], [10, '10']], T('rounds'))}
             ${seg('time', [[20, '20 s'], [30, '30 s'], [45, '45 s']], T('spyClueTime'))}
             ${seg('spypass', [[1, '1×'], [2, '2×']], T('spyPasses'))}
+            ${seg('spies', [[1, '1'], [2, '2'], [3, '3']], `${T('spyNum')} <em class="smuted ${spyShort ? 'spywarn' : ''}">${spyShort ? T('spyCap', { p: S.players.length, n: spyNow }) : T('spyNumHint')}</em>`)}
             <div class="setting">
               <div class="slabel">${T('spyWords')} <em class="smuted">${T('multiHint')}</em></div>
               <div class="cats">${Object.entries(SPYCATS).map(([k, c]) => `<button class="${isOn(st.spycat || [], k) ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="spycat" data-val="${k}"><span>${c.e}</span>${k === 'all' ? T('spyAllCats') : esc(spyCatName(k))}<small>${T('spyNWords', { n: k === 'all' ? spyTotal : SPYW[k].w.length })}</small></button>`).join('')}</div>

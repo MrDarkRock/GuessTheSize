@@ -1,5 +1,5 @@
   // =====================================================================
-  //  SPY CLASH: Alle kennen das geheime Wort, nur der Spion nicht.
+  //  SPY CLASH: Alle kennen das geheime Wort, nur der Spion nicht (einstellbar 1 bis 3 Spione, sie kennen einander und gewinnen gemeinsam).
   //  Ablauf pro Runde: Rollen ansehen → reihum Hinweise → Abstimmung → evtl. letzte Chance des Spions → Auflösung.
   //  Das Wort bekommt jeder Spieler einzeln vom Host (nicht im öffentlichen Zustand), der Spion bekommt nur die Kategorie.
   //  (wird von build.js an der Stelle /* @include spy.js */ in game.js eingefügt)
@@ -8,6 +8,9 @@
   const SPYCATS = Object.assign({ all: { e: '🎲' } }, Object.fromEntries(Object.entries(SPYW).map(([k, v]) => [k, { e: v.e }])));
   const SPY_ROLES_MS = 12000, SPY_VOTE_MS = 45000, SPY_LAST_MS = 30000, SPY_MIN = 3;
   const SPY_PTS = { steal: 1200, escape: 1000, tie: 1000, comeback: 700, agents: 500, vote: 250 };
+  // Spione müssen in der Minderheit bleiben: 2 ab 5, 3 ab 7 Spielern
+  const spyCount = (want, players) => clamp(Math.min(want || 1, Math.floor((players - 1) / 2)), 1, 3);
+  const spyNames = pids => { const a = pids.map(pid => esc(pById(pid)?.name || '?')); return a.length > 1 ? `${a.slice(0, -1).join(', ')} ${T('and')} ${a[a.length - 1]}` : a[0] || '?'; };
   const spyCatName = k => (T('spyCats') || {})[k] || k;
   const spyWord = (cat, i) => { const w = SPYW[cat]?.w[i]; return w ? (window.I18N.lang === 'tr' ? w[1] : w[0]) : '?'; };
   const spyForms = (cat, i) => { const w = SPYW[cat].w[i]; return [w[0], w[1], ...(w[2] || [])].map(qnorm).filter(Boolean); };
@@ -37,12 +40,16 @@
     const on = H.players.filter(p => p.online).map(p => p.pid);
     // Jeder ist mal Spion: Beutel mit allen Spielern, erst wenn leer neu mischen
     H.spyBag = (H.spyBag || []).filter(pid => on.includes(pid));
-    if (!H.spyBag.length) H.spyBag = shuffle(on.slice());
-    const spy = H.spyBag.shift();
+    const spies = [], count = spyCount(H.settings.spies, on.length);
+    while (spies.length < count) {
+      if (!H.spyBag.length) H.spyBag = [...shuffle(on.filter(pid => !spies.includes(pid))), ...spies];
+      spies.push(H.spyBag.shift());
+    }
     const order = shuffle(on.slice());
-    if (order[0] === spy && order.length > 1) order.push(order.shift()); // der Spion fängt nie an
-    H.q = { type: 'spy', id: `spy-${H.gid || 0}-${H.round}`, cat: spec.cat, w: spec.i, spy, order, step: 'roles', turn: 0, pass: 1,
-      clues: [], votes: {}, ready: [], accused: null, guess: null, guessOk: false, double: false };
+    // Ein Spion fängt nie an: mit einem zufälligen Agenten tauschen
+    if (spies.includes(order[0])) { const ag = order.map((pid, k) => k).filter(k => !spies.includes(order[k])); if (ag.length) { const k = ag[Math.floor(Math.random() * ag.length)]; [order[0], order[k]] = [order[k], order[0]]; } }
+    H.q = { type: 'spy', id: `spy-${H.gid || 0}-${H.round}`, cat: spec.cat, w: spec.i, spies, order, step: 'roles', turn: 0, pass: 1,
+      clues: [], votes: {}, ready: [], accused: null, guess: null, guesser: null, guessOk: false, double: false };
     H.used.add(`spyw-${spec.cat}-${spec.i}`);
     H.range = null; H.banned = {}; H.guesses = {}; H.reveal = null; H.phase = 'question';
     spyStep('roles', SPY_ROLES_MS + INTRO_MS);
@@ -59,11 +66,11 @@
     const q = H.q;
     for (const p of H.players) {
       if (only && p.pid !== only) continue;
-      const isSpy = p.pid === q.spy, inRound = q.order.includes(p.pid);
+      const isSpy = q.spies.includes(p.pid), inRound = q.order.includes(p.pid);
       // Der Spion bekommt weder Wort noch Kategorie, nur einen einzigen vagen Hinweis
       const hint = SPYW[q.cat].w[q.w][3] || ['?', '?'];
       spyReply(p.pid, isSpy
-        ? { t: 'spyrole', gid: H.gid || 0, r: H.round, spy: true, hint, watch: !inRound }
+        ? { t: 'spyrole', gid: H.gid || 0, r: H.round, spy: true, hint, mates: q.spies.filter(x => x !== p.pid), watch: !inRound }
         : { t: 'spyrole', gid: H.gid || 0, r: H.round, spy: false, cat: q.cat, w: inRound ? q.w : null, watch: !inRound });
     }
   }
@@ -87,12 +94,12 @@
   // Nach Verbindungsabbrüchen: nicht auf Spieler warten, die weg sind
   function spyCheck() {
     const q = H.q; if (H.phase !== 'question' || q?.type !== 'spy') return;
-    const on = spyOnline();
-    if (on.length < 2) return endSpyRound(findP(q.spy)?.online ? 'escape' : 'caught');
+    const on = spyOnline(), spyOn = on.some(pid => q.spies.includes(pid));
+    if (on.length < 2 || on.every(pid => q.spies.includes(pid))) return endSpyRound(spyOn ? 'escape' : 'caught');
     if (q.step === 'roles' && on.every(pid => q.ready.includes(pid))) { q.turn = 0; return spyNextTurn(); }
     if (q.step === 'clue' && !findP(q.order[q.turn])?.online) return spyTimeout();
     if (q.step === 'vote' && on.every(pid => q.votes[pid])) return spyTally();
-    if (q.step === 'last' && !findP(q.spy)?.online) return endSpyRound('caught');
+    if (q.step === 'last' && !findP(q.accused)?.online) return endSpyRound('caught');
   }
   function spyIn(pid, d) {
     const q = H.q;
@@ -106,7 +113,7 @@
       const txt = String(d.txt || '').replace(/\s+/g, ' ').trim().slice(0, 40);
       if (!txt) return;
       // Nur Agenten werden gebremst: eine Sperre beim Spion würde ihm das Wort verraten
-      if (pid !== q.spy && spyLeak(txt, spyForms(q.cat, q.w))) return spyReply(pid, { t: 'spyNo', code: 'spyLeak' });
+      if (!q.spies.includes(pid) && spyLeak(txt, spyForms(q.cat, q.w))) return spyReply(pid, { t: 'spyNo', code: 'spyLeak' });
       q.clues.push({ pid, txt, pass: q.pass }); q.turn++;
       return spyNextTurn();
     }
@@ -117,12 +124,12 @@
       if (spyOnline().every(x => q.votes[x])) return spyTally();
       return publish();
     }
-    if (d.a === 'guess' && pid === q.spy && q.guess == null && ['clue', 'vote', 'last'].includes(q.step)) {
+    if (d.a === 'guess' && q.spies.includes(pid) && q.guess == null && (['clue', 'vote'].includes(q.step) || (q.step === 'last' && pid === q.accused))) {
       // Der Spion tippt das Wort selbst; kleine Tippfehler zählen, andere Wörter nicht
       const txt = String(d.txt || '').replace(/\s+/g, ' ').trim().slice(0, 40);
       if (!txt) return;
       const g = qnorm(txt), ok = spyForms(q.cat, q.w).some(f => f === g || (f.length >= 5 && lev(f, g) <= 1));
-      q.guess = txt; q.guessOk = ok;
+      q.guess = txt; q.guesser = pid; q.guessOk = ok;
       if (q.step === 'last') return endSpyRound(ok ? 'comeback' : 'caught');
       return endSpyRound(ok ? 'steal' : 'blunder');
     }
@@ -131,10 +138,11 @@
     const q = H.q, cnt = {};
     for (const t of Object.values(q.votes)) cnt[t] = (cnt[t] || 0) + 1;
     const max = Math.max(0, ...Object.values(cnt)), top = Object.keys(cnt).filter(k => cnt[k] === max);
-    if (!max || top.length > 1) return endSpyRound('tie');
-    q.accused = top[0];
-    if (q.accused !== q.spy) return endSpyRound('escape');
-    if (!findP(q.spy)?.online) return endSpyRound('caught');
+    // Gleichstand nur unter Spionen zählt trotzdem als erwischt
+    if (!max || (top.length > 1 && !top.every(pid => q.spies.includes(pid)))) return endSpyRound('tie');
+    q.accused = top[Math.floor(Math.random() * top.length)];
+    if (!q.spies.includes(q.accused)) return endSpyRound('escape');
+    if (!findP(q.accused)?.online) return endSpyRound('caught');
     spyStep('last', SPY_LAST_MS);
   }
   function endSpyRound(outcome) {
@@ -145,7 +153,7 @@
     const res = [];
     for (const pid of q.order) {
       const p = findP(pid); if (!p) continue;
-      const isSpy = pid === q.spy, vote = q.votes[pid] || null, right = !isSpy && vote === q.spy;
+      const isSpy = q.spies.includes(pid), vote = q.votes[pid] || null, right = !isSpy && q.spies.includes(vote);
       let pts = 0;
       if (isSpy && spyWins) pts += SPY_PTS[outcome];
       if (!isSpy && !spyWins) pts += SPY_PTS.agents;
@@ -154,19 +162,19 @@
       p.score += pts;
       res.push({ pid, spy: isSpy, vote, right, pts, got: Object.values(q.votes).filter(v => v === pid).length });
     }
-    if (spyWins) st(q.spy).esc++;
+    if (spyWins) for (const r of res) if (r.spy) st(r.pid).esc++;
     for (const r of res) if (!r.spy) st(r.pid).sus += r.got;
     const after = rankOf(H.players);
     for (const r of res) { r.total = findP(r.pid).score; r.move = before[r.pid] - after[r.pid]; }
     res.sort((a, b) => b.pts - a.pts || b.total - a.total);
-    H.reveal = { outcome, spyWins, spy: q.spy, cat: q.cat, w: q.w, guess: q.guess, guessOk: q.guessOk, accused: q.accused, clues: q.clues, order: q.order, res };
+    H.reveal = { outcome, spyWins, spies: q.spies, cat: q.cat, w: q.w, guess: q.guess, guesser: q.guesser, guessOk: q.guessOk, accused: q.accused, clues: q.clues, order: q.order, res };
     H.phase = 'reveal'; H.ttot = 0;
     H.deadlineAt = Date.now() + REVEAL_MS;
     H.timer = setTimeout(advance, REVEAL_MS);
     publish();
   }
   // Öffentlich ohne Wort und ohne Kategorie, damit der Spion auch im Zustand nichts findet
-  const spyPublic = q => ({ type: 'spy', id: q.id, step: q.step, order: q.order, turn: q.turn, pass: q.pass, passes: H.settings.spypass || 1,
+  const spyPublic = q => ({ type: 'spy', id: q.id, step: q.step, order: q.order, turn: q.turn, pass: q.pass, passes: H.settings.spypass || 1, spies: q.spies.length,
     clues: q.clues, voted: Object.keys(q.votes), ready: q.ready, accused: q.step === 'last' ? q.accused : null });
 
   // ---------- Client ----------
@@ -183,7 +191,7 @@
       <section class="screen spy">
         <div class="gamebar">
           <div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div>
-          <div class="pill spybrand">🕵️ SPY CLASH</div>
+          <div class="pill spybrand">🕵️ SPY CLASH${q.spies > 1 ? ` · ${T('spyN', { n: q.spies })}` : ''}</div>
           <div class="pill spystep" id="spyStep"></div>
           ${timerHtml()}
         </div>
@@ -194,7 +202,7 @@
           <div class="card spyroom" id="spyRoom"></div>
         </div>
         <div class="card spyact" id="spyAct"></div>
-        ${keep ? '' : `<div class="intro" id="intro"><div><small>${T('roundOf', { r: S.round, n: S.total })}</small><b>🕵️</b><em>${T('spyIntro')}</em></div></div>`}
+        ${keep ? '' : `<div class="intro" id="intro"><div><small>${T('roundOf', { r: S.round, n: S.total })}</small><b>🕵️</b><em>${T(q.spies > 1 ? 'spyIntroN' : 'spyIntro', { n: q.spies })}</em></div></div>`}
       </section>`;
     setTimeout(() => { const el = $('#intro'); if (el) el.remove(); }, keep ? 0 : INTRO_MS);
     G.sig = {};
@@ -226,8 +234,8 @@
     if (!G.peek) return `<div class="sc-face cover"><div class="sc-stamp">${T('topSecret')}</div><div class="sc-e">🗂️</div><b>${T('spyCover')}</b><small>${T('spyTapOpen')}</small></div>`;
     const cat = role.spy ? '' : `<span class="sc-cat">${SPYW[role.cat]?.e || ''} ${esc(spyCatName(role.cat))}</span>`;
     return role.spy
-      ? `<div class="sc-face open spy"><div class="sc-e">🕵️</div><small class="sc-k">${T('spyRoleK')}</small><b class="sc-w">${T('spyYouAre')}</b><span class="sc-hint">${T('spyHintIs')} <b>„${esc(role.hint[LI()])}“</b></span><p>${T('spySpyTip')}</p><small class="sc-hide">${T('spyTapHide')}</small></div>`
-      : `<div class="sc-face open agent"><div class="sc-e">🔐</div><small class="sc-k">${T('spyYourWord')}</small><b class="sc-w">${esc(spyWord(role.cat, role.w))}</b>${cat}<p>${T('spyAgentTip')}</p><small class="sc-hide">${T('spyTapHide')}</small></div>`;
+      ? `<div class="sc-face open spy"><div class="sc-e">🕵️</div><small class="sc-k">${T('spyRoleK')}</small><b class="sc-w">${T(role.mates?.length ? 'spyYouAreN' : 'spyYouAre')}</b>${role.mates?.length ? `<span class="sc-mates">${T('spyMates')} ${role.mates.map(pid => { const p = pById(pid); return p ? `<b>${p.avatar} ${esc(p.name)}</b>` : ''; }).join(' ')}</span>` : ''}<span class="sc-hint">${T('spyHintIs')} <b>„${esc(role.hint[LI()])}“</b></span><p>${T(role.mates?.length ? 'spySpyTipN' : 'spySpyTip')}</p><small class="sc-hide">${T('spyTapHide')}</small></div>`
+      : `<div class="sc-face open agent"><div class="sc-e">🔐</div><small class="sc-k">${T('spyYourWord')}</small><b class="sc-w">${esc(spyWord(role.cat, role.w))}</b>${cat}<p>${T(S.q?.spies > 1 ? 'spyAgentTipN' : 'spyAgentTip', { n: S.q?.spies })}</p><small class="sc-hide">${T('spyTapHide')}</small></div>`;
   }
   function spyRoomHtml(q) {
     return `<div class="sr-head"><b>🎙️ ${T('spyRoom')}</b><small>${T('spyRoomSub')}</small></div>` + q.order.map((pid, k) => {
@@ -265,9 +273,9 @@
     } else if (q.step === 'vote') {
       const mine = S.q.voted.includes(me.pid);
       h = mine ? `<p class="sa-wait">🗳️ ${T('spyVotedWait', { n: q.voted.length, m: q.order.length })}</p>`
-        : `<b class="sa-q">🗳️ ${T('spyVoteQ')}</b><div class="spyvote">${q.order.filter(pid => pid !== me.pid).map(pid => { const p = pById(pid); return p ? `<button class="spyvbtn" data-vote="${pid}" style="--pc:${p.color}"><span>${p.avatar}</span>${esc(p.name)}</button>` : ''; }).join('')}</div>`;
+        : `<b class="sa-q">🗳️ ${T(q.spies > 1 ? 'spyVoteQN' : 'spyVoteQ')}</b><div class="spyvote">${q.order.filter(pid => pid !== me.pid).map(pid => { const p = pById(pid); return p ? `<button class="spyvbtn" data-vote="${pid}" style="--pc:${p.color}"><span>${p.avatar}</span>${esc(p.name)}${role?.mates?.includes(pid) ? ' 🕵️' : ''}</button>` : ''; }).join('')}</div>`;
     } else if (q.step === 'last') {
-      h = isSpy ? `<b class="sa-q red">🚨 ${T('spyLastSpy')}</b>${spyGuessForm()}` : `<p class="sa-last">🚨 ${T('spyLastOther', { name: name(q.accused) })}</p>`;
+      h = isSpy && q.accused === me.pid ? `<b class="sa-q red">🚨 ${T('spyLastSpy')}</b>${spyGuessForm()}` : `<p class="sa-last">🚨 ${T('spyLastOther', { name: name(q.accused) })}</p>`;
     }
     // Der Spion darf während Hinweisen und Abstimmung jederzeit raten
     if (isSpy && inRound && (q.step === 'clue' || q.step === 'vote')) {
@@ -308,9 +316,10 @@
   }
 
   function renderSpyReveal() {
-    const R = S.reveal, spy = pById(R.spy), name = pid => esc(pById(pid)?.name || '?');
+    const R = S.reveal, multi = R.spies.length > 1, name = pid => esc(pById(pid)?.name || '?');
     const word = esc(spyWord(R.cat, R.w));
-    const title = T('spyOut')[R.outcome].replace('{spy}', name(R.spy)).replace('{acc}', name(R.accused));
+    const who = R.guesser || (R.outcome === 'caught' && R.accused), title = ((multi && T('spyOutN')[R.outcome]) || T('spyOut')[R.outcome])
+      .replace('{spy}', () => (who ? name(who) : spyNames(R.spies))).replace('{acc}', () => name(R.accused));
     const votesFor = pid => R.res.filter(r => r.vote === pid).map(r => pById(r.pid)?.avatar || '').join(' ');
     const rows = R.res.map((r, i) => {
       const p = pById(r.pid); if (!p) return '';
@@ -325,16 +334,16 @@
       <section class="screen reveal spyrev">
         <div class="gamebar"><div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div><div class="pill spybrand">🕵️ SPY CLASH</div>${timerHtml()}</div>
         <div class="card spyout ${R.spyWins ? 'spywin' : 'agentwin'}">
-          <div class="so-badge">${R.spyWins ? `🕵️ ${T('spyWinSpy')}` : `🎉 ${T('spyWinAgents')}`}</div>
+          <div class="so-badge">${R.spyWins ? `🕵️ ${T(multi ? 'spyWinSpyN' : 'spyWinSpy')}` : `🎉 ${T('spyWinAgents')}`}</div>
           <h2>${title}</h2>
           <div class="so-row">
             <div class="so-box"><small>${T('spyWordWas')}</small><b class="so-word">${word}</b><span class="sc-cat">${SPYW[R.cat]?.e || ''} ${esc(spyCatName(R.cat))}</span></div>
-            <div class="so-box spy" style="--pc:${spy?.color || '#fff'}"><small>${T('spyWasSpy')}</small><b>${spy?.avatar || '🕵️'} ${name(R.spy)}</b>${R.guess != null ? `<span class="so-guess ${R.guessOk ? 'ok' : 'no'}">${T('spyGuessWas', { w: esc(R.guess) })} ${R.guessOk ? '✓' : '✗'}</span>` : ''}</div>
+            <div class="so-box spy" style="--pc:${pById(R.spies[0])?.color || '#fff'}"><small>${T(multi ? 'spyWereSpies' : 'spyWasSpy')}</small>${R.spies.map(pid => `<b>${pById(pid)?.avatar || '🕵️'} ${name(pid)}</b>`).join('')}${R.guess != null ? `<span class="so-guess ${R.guessOk ? 'ok' : 'no'}">${multi ? `${name(R.guesser)} · ` : ''}${T('spyGuessWas', { w: esc(R.guess) })} ${R.guessOk ? '✓' : '✗'}</span>` : ''}</div>
           </div>
         </div>
         <div class="spygrid rev">
-          <div class="card spyvotes"><h3>🗳️ ${T('spyVotesT')}</h3>${R.order.map(pid => { const p = pById(pid); return p ? `<div class="sv-row ${pid === R.spy ? 'spy' : ''}" style="--pc:${p.color}"><span>${p.avatar}</span><b>${esc(p.name)}</b><span class="sv-got">${votesFor(pid) || '–'}</span></div>` : ''; }).join('')}</div>
-          <div class="card spyclues"><h3>💬 ${T('spyCluesT')}</h3>${R.order.map(pid => { const p = pById(pid); const cs = R.clues.filter(c => c.pid === pid); return p ? `<div class="sv-row ${pid === R.spy ? 'spy' : ''}"><span>${p.avatar}</span><div class="sr-clues">${cs.map(c => `<span class="sr-clue ${c.txt == null ? 'none' : ''}">${c.txt == null ? T('spyNoClue') : esc(c.txt)}</span>`).join('') || '–'}</div></div>` : ''; }).join('')}</div>
+          <div class="card spyvotes"><h3>🗳️ ${T('spyVotesT')}</h3>${R.order.map(pid => { const p = pById(pid); return p ? `<div class="sv-row ${R.spies.includes(pid) ? 'spy' : ''}" style="--pc:${p.color}"><span>${p.avatar}</span><b>${esc(p.name)}</b><span class="sv-got">${votesFor(pid) || '–'}</span></div>` : ''; }).join('')}</div>
+          <div class="card spyclues"><h3>💬 ${T('spyCluesT')}</h3>${R.order.map(pid => { const p = pById(pid); const cs = R.clues.filter(c => c.pid === pid); return p ? `<div class="sv-row ${R.spies.includes(pid) ? 'spy' : ''}"><span>${p.avatar}</span><div class="sr-clues">${cs.map(c => `<span class="sr-clue ${c.txt == null ? 'none' : ''}">${c.txt == null ? T('spyNoClue') : esc(c.txt)}</span>`).join('') || '–'}</div></div>` : ''; }).join('')}</div>
         </div>
         <div class="card results">
           <div class="rrow head"><div class="rk">#</div><div class="ra"></div><div class="rn">${T('thPlayer')}</div><div class="rg">${T('spyVotedFor')}</div><div class="rp">${T('thPoints')}</div><div class="rt">${T('thTotal')}</div></div>
