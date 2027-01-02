@@ -2179,6 +2179,44 @@ body.wolf-app .bg i:nth-child(1) { background: #2c2470; } body.wolf-app .bg i:nt
 .seg button small { opacity: .75; font-weight: 600; }
 @media (max-width: 560px) { .hidetools .hidetabs button { padding-top: 8px; padding-bottom: 8px; } .bombrole { padding: 11px 14px; } .bombrole > b { font-size: 18px; } .bombrole small { font-size: 13px; } }
 @media (max-height: 620px) { body:has(.hideq.st-hide) .reactbar { display: none; } .hideq .hidetip { display: none; } }
+
+/* ---------- Bluff Clash: Museum der falschen Titel ---------- */
+body.bluff-app { --acc1: #2bb38a; --acc2: #f3c969; --grad: linear-gradient(100deg, #2bb38a, #f3c969); }
+body.bluff-app .bg i:nth-child(1) { background: #0f5c48; } body.bluff-app .bg i:nth-child(2) { background: #6b3a1e; } body.bluff-app .bg i:nth-child(3) { background: #a8842c; opacity: .2; }
+.bluffq #blMain { display: grid; gap: 12px; }
+.bltask { padding: 12px 16px; text-align: center; display: grid; gap: 2px; }
+.bltask small { color: var(--muted); font-weight: 600; } .bltask b { font-family: var(--head); font-size: clamp(20px, 4.6vw, 30px); line-height: 1.15; color: var(--acc2); overflow-wrap: anywhere; }
+.blbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 12px; }
+.blwho { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; }
+.blwho span { position: relative; width: 36px; height: 36px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--pc); background: color-mix(in srgb, var(--pc) 25%, #10122c); font-size: 19px; opacity: .45; }
+.blwho span.ok { opacity: 1; } .blwho i { position: absolute; right: -5px; bottom: -4px; width: 17px; height: 17px; display: grid; place-items: center; border-radius: 50%; background: #2f9e44; color: #fff; font: 800 11px/1 var(--body, sans-serif); }
+.blgrid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; align-items: start; }
+.blwall { padding: 18px; border-radius: 20px; background: radial-gradient(90% 70% at 50% 0, rgba(255, 236, 180, .28), transparent), #17463a; }
+.blside { display: grid; gap: 14px; } .blside > * { min-width: 0; }
+.blframe { margin: 0; text-align: center; } .blframe canvas { display: block; width: 100%; aspect-ratio: 4 / 3; background: #fff; border: 9px solid #b98a35; border-radius: 4px; box-shadow: inset 0 0 0 2px #6f4d14, 0 0 0 2px #6f4d14, 0 14px 26px rgba(0, 0, 0, .5); box-sizing: border-box; }
+.blframe figcaption { display: inline-block; margin-top: 12px; padding: 4px 12px; border-radius: 6px; background: #f3d58a; color: #2c210b; font-weight: 700; font-size: 14px; }
+.blhead { margin: 0; font-size: clamp(21px, 4.6vw, 28px); line-height: 1.15; text-align: center; } .blsub { margin: 4px 0 12px; color: var(--muted); text-align: center; }
+.blplate { margin-top: 10px; padding: 14px; border-radius: 10px; background: #f3d58a; color: #2c210b; font-weight: 800; font-size: 19px; text-align: center; overflow-wrap: anywhere; }
+#blForm input { min-width: 0; text-transform: none; } #blForm .btn { flex: none; }
+.blwait { margin: 0 0 8px; color: var(--muted); text-align: center; }
+.blopts, .blres { display: grid; gap: 8px; margin-top: 12px; }
+.blopt { padding: 13px 14px; border-radius: 10px; border: 2px solid transparent; background: #f3e2b6; color: #2c210b; font-weight: 800; font-size: 16px; line-height: 1.2; text-align: center; overflow-wrap: anywhere; cursor: pointer; }
+.blopt small { display: block; font-weight: 600; opacity: .7; } .blopt:disabled { opacity: .6; cursor: default; } .blopt.sel { opacity: 1; border-color: var(--acc1); background: #c9f2df; }
+.blr { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; align-items: center; padding: 10px 12px; border-radius: 12px; background: var(--card); border: 1px solid var(--card-b); animation: popin .4s both; }
+.blr b { overflow-wrap: anywhere; line-height: 1.2; } .blr small { grid-column: 1; color: var(--muted); } .blr.real { background: color-mix(in srgb, #2f9e44 34%, transparent); border-color: #51cf66; }
+.blv { grid-column: 2; grid-row: 1 / 3; display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 3px; max-width: 124px; } .blv i { font-style: normal; width: 28px; height: 28px; display: grid; place-items: center; border-radius: 50%; border: 2px solid var(--pc); background: color-mix(in srgb, var(--pc) 45%, #10122c); font-size: 15px; }
+.blgain { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-bottom: 12px; color: var(--muted); } .blgain span { padding: 4px 10px; border-radius: 99px; border: 1px solid var(--pc); color: var(--text); font-size: 14px; } .blgain b { color: var(--acc2); }
+#blNext { display: block; margin: 0 auto; }
+.blgal { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+.blpic { display: grid; gap: 6px; align-content: start; padding: 12px; border-radius: 16px; border: 3px solid transparent; background: #17463a; color: #fff; text-align: center; min-width: 0; font: inherit; }
+button.blpic { cursor: pointer; } button.blpic:disabled { cursor: default; } button.blpic:disabled:not(.sel) { opacity: .6; } .blpic.sel { border-color: var(--acc2); }
+.blpic b { overflow-wrap: anywhere; line-height: 1.2; } .blpic small { opacity: .85; } .blsave { justify-self: center; padding: 8px 12px; font-size: 14px; } .bluffrev .blhead { margin: 20px 0 12px; }
+@media (max-width: 760px) { .blgrid { grid-template-columns: minmax(0, 1fr); gap: 12px; } .blwall { padding: 12px; } .blgrid .blframe canvas { width: min(100%, 46dvh); margin: 0 auto; border-width: 7px; } .blgal { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .blpic { padding: 8px; } .blpic .blframe canvas { border-width: 5px; } }
+.bluffq .drawboard, .bluffq .drawtools { width: min(100%, calc((100dvh - 510px) * 4 / 3)); }
+.bluffq #blStep { flex: none; }
+@media (max-width: 900px) { .bluffq .drawboard, .bluffq .drawtools { width: 100%; } }
+@media (max-width: 560px) { .bluffq .bluffbrand { display: none; } .bluffq .dcol { width: 25px; height: 25px; } .bluffq .dsz { width: 36px; height: 36px; } .bluffq .drawtools { gap: 7px; padding: 8px 10px; } }
+@media (max-width: 760px) and (max-height: 640px) { .blgrid .blframe canvas { width: min(100%, 32dvh); } .blgrid .blframe figcaption { margin-top: 6px; } .blwall { padding: 8px; } }
 </style>
 </head>
 <body>
@@ -2412,6 +2450,14 @@ window.I18N = (() => {
       hideFind: 'Finde {n} versteckte Figuren', hideAll: 'Alle gefunden! Warte auf die anderen …', hideSeekTip: 'Schau genau hin und tippe drauf. Deine eigene ist gestrichelt.', hideZoomOn: 'Vergrößern', hideZoomOff: 'Ganzes Bild',
       hideFound: 'Gefunden', hideBy: 'von {n}/{t} entdeckt', hideNobody: 'von keinem entdeckt!',
       hideSafeA: 'Unsichtbar', hideSafeX: 'wurde {n}× nicht gefunden.', hideEyeA: 'Adlerauge', hideEyeX: 'fand {n} Figuren.', hideFastA: 'Schnellster Blick', hideFastX: 'fand eine Figur nach {s} s.', hideMissA: 'Blindes Huhn', hideMissX: 'tippte {n}× daneben.',
+      bluffTagline: 'Im Museum der falschen Titel malt jeder ein schräges Bild. Die anderen erfinden Titel dazu und suchen den echten.<br><b>3 bis 10 Spieler. Zeichnen können ist eher hinderlich.</b>',
+      bluffRules: ['Alle malen gleichzeitig ihren eigenen <b>geheimen Titel</b>.', 'Dann hängt ein Bild nach dem anderen an der Wand. Wer es nicht gemalt hat, <b>erfindet einen Titel</b>, der echt klingt.', 'Alle suchen den <b>echten Titel</b>: richtig 600 Punkte, dazu 200 für den Maler.', 'Fällt jemand auf deinen falschen Titel herein, bekommst du <b>400 Punkte</b>.', 'Zum Schluss wählt jeder sein <b>Lieblingsbild</b>: 100 Punkte pro Stimme, 200 extra für das beliebteste.'],
+      bluffMin: 'Bluff Clash braucht mindestens {n} Spieler. Lade noch Freunde ein!', bluffLang: 'Sprache der Titel', bluffRounds: 'Bilder pro Spieler', bluffIntro: 'Mal deinen geheimen Titel!',
+      bluffSDraw: 'Malen', bluffSFav: 'Lieblingsbild', bluffPic: 'Bild', bluffYour: 'Mal das, ohne Buchstaben:', bluffWatch: 'Die anderen malen gerade. Gleich darfst du mitraten.', bluffDone: 'Fertig', bluffEdit: 'Weitermalen', bluffEmpty: 'Mal zuerst etwas!',
+      bluffYours: 'Dein Bild hängt an der Wand', bluffYoursSub: 'Die anderen erfinden gerade Titel. Verrate nichts!', bluffHung: 'Dein Titel hängt', bluffWriteQ: 'Wie könnte das Bild heißen?', bluffWriteDe: 'Schreib auf Deutsch, alle Titel sehen am Ende gleich aus.', bluffWriteTr: 'Schreib auf Türkisch, alle Titel sehen am Ende gleich aus.', bluffPh: 'Falscher Titel …', bluffHang: 'Aufhängen', bluffShort: 'Der Titel ist zu kurz.', bluffNear: 'Zu nah am echten Titel! Denk dir einen anderen aus.',
+      bluffWroteN: '{n} Titel hängen schon', bluffVoteQ: 'Welcher Titel ist echt?', bluffVoteArt: 'Die anderen suchen deinen Titel', bluffOwn: 'dein Titel', bluffVotedN: '{n} haben gewählt', bluffShowQ: 'Die Auflösung', bluffReal: 'Der echte Titel', bluffHouse: 'vom Museum erfunden', bluffFakeBy: 'erfunden von {who}', bluffNoPts: 'Diesmal keine Punkte', bluffNext: 'Weiter',
+      bluffFavQ: 'Welches Bild gefällt dir am besten?', bluffFavSub: 'Tippe ein Bild an, nur nicht dein eigenes.', bluffBest: 'Lieblingsbild', bluffFooledN: '{n}× reingelegt', bluffRightT: 'Erkannt', bluffGallery: 'Die Galerie', bluffSave: 'Bild speichern', bluffNone: 'Diesmal hat niemand etwas gemalt.',
+      bluffAwF: 'Meisterfälscher', bluffAwFX: 'legte andere {n}× herein.', bluffAwR: 'Kunstkenner', bluffAwRX: 'fand {n}× den echten Titel.', bluffAwA: 'Publikumsliebling', bluffAwAX: 'bekam {n} Stimmen fürs Lieblingsbild.',
       wolfTagline: 'Nachts schlagen die Werwölfe zu, tagsüber sucht das Dorf nach ihnen. Redet, verdächtigt, stimmt ab.<br><b>1 bis 3 Werwölfe, 4 bis 10 Spieler, am besten mit Sprachchat.</b>',
       wolfRules: [
         '🐺 <b>1 bis 3 Werwölfe</b> sind heimlich unter euch. Sie kennen einander und gewinnen, sobald sie so viele sind wie der Rest. Das Dorf gewinnt, wenn alle Werwölfe raus sind.',
@@ -2627,7 +2673,7 @@ window.I18N = (() => {
       youBanned: '{who} hat dich gebannt!', youBannedSub: 'Diese Runde setzt du aus. Rache ist süß …',
       streakT: 'Heißer Lauf', streakX: 'hatte {n} starke Runden in Folge.', victimT: 'Prügelknabe', victimX: 'wurde {n}× gebannt.',
       setBans: 'Bann (pro 5 Runden 1×)', setBonus: 'Bonusrunden & Serien', on: 'an', off: 'aus',
-      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret und Jahr erkennen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen', price: 'Was kostet das? Echte Preise schätzen', mimic: 'Refrain singen, die anderen geben Sterne', deep: 'Seltene Antworten sinken tiefer', sense: 'Wie genau sind eure Sinne? Farbe, Ton, Zeit, Augenmaß', hide: 'Figur anmalen, im Bild verstecken, andere finden', bomb: 'Zusammen: einer sieht die Bombe, die anderen die Anleitung', wolf: 'Nachts Opfer, tagsüber Verdacht: Findet die Werwölfe' }, isNew: 'NEU',
+      apps: { size: 'Party-Quiz: schätzen, vergleichen, erraten', geo: 'Wo auf der Welt bist du? Umsehen, laufen, tippen', reflex: 'Reaktions-Minispiele: Blind-Stopp, Ampel, Zielscheiben …', spy: 'Einer kennt das Wort nicht. Findet den Spion!', hit: 'Song hören, Interpret und Jahr erkennen', draw: 'Einer zeichnet, alle raten: Montagsmaler', word: 'Wie Kelime Oyunu: Definition lösen, Buchstaben kaufen', price: 'Was kostet das? Echte Preise schätzen', mimic: 'Refrain singen, die anderen geben Sterne', deep: 'Seltene Antworten sinken tiefer', sense: 'Wie genau sind eure Sinne? Farbe, Ton, Zeit, Augenmaß', hide: 'Figur anmalen, im Bild verstecken, andere finden', bomb: 'Zusammen: einer sieht die Bombe, die anderen die Anleitung', wolf: 'Nachts Opfer, tagsüber Verdacht: Findet die Werwölfe', bluff: 'Schräges malen, Titel erfinden, den echten finden' }, isNew: 'NEU',
       geoTagline: 'Du landest irgendwo auf der Welt. Schau dich um, lauf die Straße entlang und tipp auf der Karte, wo du bist.<br><b>Wer am nächsten dran ist, gewinnt. 2 bis 10 Spieler.</b>',
       chooseGame: 'Spiel', geoRegion: 'Region',
       geoRegions: { world: 'Ganze Welt', eu: 'Europa', am: 'Amerika', as: 'Asien', afoc: 'Afrika & Ozeanien', detr: 'Deutschland & Türkei' },
@@ -2791,6 +2837,14 @@ window.I18N = (() => {
       hideFind: 'Saklanan {n} figürü bul', hideAll: 'Hepsini buldun! Diğerleri bekleniyor …', hideSeekTip: 'İyi bak, bulunca dokun. Kesik çizgili olan senin.', hideZoomOn: 'Yakınlaştır', hideZoomOff: 'Resmin tamamı',
       hideFound: 'Buldu', hideBy: '{n}/{t} kişi buldu', hideNobody: 'kimse bulamadı!',
       hideSafeA: 'Görünmez', hideSafeX: '{n} kez bulunamadı.', hideEyeA: 'Kartal göz', hideEyeX: '{n} figür buldu.', hideFastA: 'En hızlı bakış', hideFastX: 'bir figürü {s} saniyede buldu.', hideMissA: 'Karavana', hideMissX: '{n} kez boşa dokundu.',
+      bluffTagline: 'Sahte tablolar müzesinde herkes tuhaf bir resim çizer. Diğerleri ona isim uydurur ve gerçek ismi arar.<br><b>3 ila 10 oyuncu. Güzel çizememek avantaj.</b>',
+      bluffRules: ['Herkes aynı anda kendi <b>gizli ismini</b> çizer.', 'Sonra resimler tek tek duvara asılır. Çizen hariç herkes gerçekmiş gibi duran <b>bir isim uydurur</b>.', 'Herkes <b>gerçek ismi</b> arar: doğru bilene 600, çizene de 200 puan.', 'Senin uydurduğun isme inanan her kişi için <b>400 puan</b> alırsın.', 'En sonda herkes <b>en sevdiği resmi</b> seçer: oy başına 100, en sevilene 200 puan daha.'],
+      bluffMin: 'Bluff Clash için en az {n} oyuncu gerekiyor. Arkadaşlarını davet et!', bluffLang: 'İsimlerin dili', bluffRounds: 'Kişi başı resim', bluffIntro: 'Gizli ismini çiz!',
+      bluffSDraw: 'Çizim', bluffSFav: 'En güzel resim', bluffPic: 'Resim', bluffYour: 'Bunu harf kullanmadan çiz:', bluffWatch: 'Diğerleri şu an çiziyor. Birazdan sen de tahmin edeceksin.', bluffDone: 'Bitti', bluffEdit: 'Çizmeye devam et', bluffEmpty: 'Önce bir şey çiz!',
+      bluffYours: 'Senin resmin duvarda', bluffYoursSub: 'Diğerleri isim uyduruyor. Belli etme!', bluffHung: 'İsmin asıldı', bluffWriteQ: 'Bu resmin adı ne olabilir?', bluffWriteDe: 'Almanca yaz, sonunda bütün isimler aynı görünür.', bluffWriteTr: 'Türkçe yaz, sonunda bütün isimler aynı görünür.', bluffPh: 'Sahte isim …', bluffHang: 'As', bluffShort: 'Bu isim çok kısa.', bluffNear: 'Gerçek isme çok yakın! Başka bir şey uydur.',
+      bluffWroteN: '{n} isim hazır', bluffVoteQ: 'Hangi isim gerçek?', bluffVoteArt: 'Diğerleri senin ismini arıyor', bluffOwn: 'senin ismin', bluffVotedN: '{n} kişi seçti', bluffShowQ: 'Cevap', bluffReal: 'Gerçek isim', bluffHouse: 'müze uydurdu', bluffFakeBy: 'uyduran: {who}', bluffNoPts: 'Bu sefer puan yok', bluffNext: 'Devam',
+      bluffFavQ: 'En çok hangi resmi beğendin?', bluffFavSub: 'Bir resme dokun, kendininki olmaz.', bluffBest: 'En sevilen', bluffFooledN: '{n} kez kandırdı', bluffRightT: 'Bildi', bluffGallery: 'Galeri', bluffSave: 'Resmi kaydet', bluffNone: 'Bu sefer kimse bir şey çizmedi.',
+      bluffAwF: 'Usta sahteci', bluffAwFX: 'diğerlerini {n} kez kandırdı.', bluffAwR: 'Sanat uzmanı', bluffAwRX: 'gerçek ismi {n} kez buldu.', bluffAwA: 'Halkın gözdesi', bluffAwAX: 'resmine {n} oy aldı.',
       wolfTagline: 'Gece kurt adamlar saldırır, gündüz köy onları arar. Konuşun, şüphelenin, oy verin. Vampir Köylü bilen hemen oynar.<br><b>1 ila 3 kurt adam, 4 ila 10 oyuncu, en iyisi sesli sohbetle.</b>',
       wolfRules: [
         '🐺 Aranızda gizlice <b>1 ila 3 kurt adam</b> var. Birbirlerini tanırlar, sayıları diğerlerine eşitlenince kazanırlar. Bütün kurt adamlar elenirse köy kazanır.',
@@ -3006,7 +3060,7 @@ window.I18N = (() => {
       youBanned: '{who} seni banladı!', youBannedSub: 'Bu turu pas geçiyorsun. İntikam tatlıdır …',
       streakT: 'Ateşli seri', streakX: 'üst üste {n} güçlü tur yaptı.', victimT: 'Günah keçisi', victimX: '{n} kez banlandı.',
       setBans: 'Ban (her 5 turda 1)', setBonus: 'Bonus turlar ve seriler', on: 'açık', off: 'kapalı',
-      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı ve yılı bil', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al', price: 'Bu kaç para? Gerçek fiyatları tahmin et', mimic: 'Nakaratı söyle, diğerleri yıldız versin', deep: 'Nadir cevaplar daha derine batar', sense: 'Duyuların ne kadar keskin? Renk, ses, zaman, göz kararı', hide: 'Figürünü boya, resme sakla, diğerlerini bul', bomb: 'Hep birlikte: biri bombayı görür, diğerleri talimatı', wolf: 'Gece kurban, gündüz şüphe: Kurt adamları bulun' }, isNew: 'YENİ',
+      apps: { size: 'Parti yarışması: tahmin et, karşılaştır, bil', geo: 'Dünyanın neresindesin? Etrafına bak, yürü, haritada tahmin et', reflex: 'Refleks mini oyunları: kör kronometre, trafik ışığı, hedefler …', spy: 'Biri kelimeyi bilmiyor. Casusu bul!', hit: 'Şarkıyı dinle, şarkıcıyı ve yılı bil', draw: 'Biri çizer, herkes tahmin eder', word: 'Kelime Oyunu gibi: tanımı bil, harf al', price: 'Bu kaç para? Gerçek fiyatları tahmin et', mimic: 'Nakaratı söyle, diğerleri yıldız versin', deep: 'Nadir cevaplar daha derine batar', sense: 'Duyuların ne kadar keskin? Renk, ses, zaman, göz kararı', hide: 'Figürünü boya, resme sakla, diğerlerini bul', bomb: 'Hep birlikte: biri bombayı görür, diğerleri talimatı', wolf: 'Gece kurban, gündüz şüphe: Kurt adamları bulun', bluff: 'Tuhaf resim çiz, isim uydur, gerçeğini bul' }, isNew: 'YENİ',
       geoTagline: 'Dünyanın herhangi bir yerine düşüyorsun. Etrafına bak, sokakta yürü ve haritada nerede olduğunu işaretle.<br><b>En yakın tahmin kazanır. 2 ila 10 oyuncu.</b>',
       chooseGame: 'Oyun', geoRegion: 'Bölge',
       geoRegions: { world: 'Tüm dünya', eu: 'Avrupa', am: 'Amerika', as: 'Asya', afoc: 'Afrika ve Okyanusya', detr: 'Almanya ve Türkiye' },
@@ -16018,6 +16072,177 @@ window.DRAWW = {
 
 </script>
 <script>
+// Bluff Clash: selbst ausgedachte Bildtitel [Deutsch, Türkisch]. Kurz, zeichenbar und etwas absurd.
+window.BLUFFP = [
+  ["Großmutter auf einem Drachen", "ejderhaya binen nine"],
+  ["Ein Kaktus will umarmt werden", "sarılmak isteyen kaktüs"],
+  ["Der Döner läuft weg", "kaçan döner"],
+  ["Eine Kuh beim Friseur", "kuaförde bir inek"],
+  ["Zahnarzt für Krokodile", "timsah dişçisi"],
+  ["Schnecke mit Raketenantrieb", "roketli salyangoz"],
+  ["Der Mond hat Zahnschmerzen", "ayın dişi ağrıyor"],
+  ["Ein Pinguin verkauft Eis", "dondurma satan penguen"],
+  ["Opa gewinnt beim Tanzen", "dansta birinci olan dede"],
+  ["Ein Fisch hat Angst vor Wasser", "sudan korkan balık"],
+  ["Die Waschmaschine frisst Socken", "çorap yiyen çamaşır makinesi"],
+  ["Verliebte Kaffeetasse", "âşık kahve fincanı"],
+  ["Ein Hai im Kinderbecken", "çocuk havuzunda köpekbalığı"],
+  ["Der faulste Superheld", "en tembel süper kahraman"],
+  ["Hochzeit von zwei Kartoffeln", "iki patatesin düğünü"],
+  ["Ein Elefant im Aufzug", "asansörde fil"],
+  ["Yoga mit Nilpferd", "su aygırıyla yoga"],
+  ["Die Wolke weint", "ağlayan bulut"],
+  ["Ein Roboter kocht Suppe", "çorba pişiren robot"],
+  ["Giraffe mit Halsschmerzen", "boğazı ağrıyan zürafa"],
+  ["Kopfkissenschlacht im Büro", "ofiste yastık savaşı"],
+  ["Der letzte Keks", "son kurabiye"],
+  ["Ein Gespenst macht Urlaub", "tatile çıkan hayalet"],
+  ["Huhn auf dem Motorrad", "motosiklete binen tavuk"],
+  ["Der Chef ist ein Baby", "patron bir bebek"],
+  ["Die Zwiebel bringt dich zum Lachen", "güldüren soğan"],
+  ["Ein Vampir beim Blutspenden", "kan bağışlayan vampir"],
+  ["Spinne mit acht Turnschuhen", "sekiz spor ayakkabılı örümcek"],
+  ["Der traurige Clown hat Hunger", "aç kalmış üzgün palyaço"],
+  ["Ein Schaf zählt Menschen", "insan sayan koyun"],
+  ["Telefon ohne Akku in der Wüste", "çölde şarjı biten telefon"],
+  ["Die Katze bezahlt die Miete", "kirayı ödeyen kedi"],
+  ["Ein Baum läuft Marathon", "maraton koşan ağaç"],
+  ["Außerirdische stehen im Stau", "trafikte kalan uzaylılar"],
+  ["Der Teppich fliegt ohne mich", "bensiz uçan halı"],
+  ["Ein Bär im Bällebad", "top havuzunda ayı"],
+  ["Die Banane rutscht aus", "kayıp düşen muz"],
+  ["Oma hackt den Computer", "bilgisayar korsanı babaanne"],
+  ["Ein Löwe mit schlechter Frisur", "saçı kötü aslan"],
+  ["Montagmorgen", "pazartesi sabahı"],
+  ["Ein Wal in der Badewanne", "küvette balina"],
+  ["Der Wecker hat verschlafen", "uyuyakalan çalar saat"],
+  ["Schwiegermutter im Weltall", "uzayda kaynana"],
+  ["Ein Igel kauft Luftballons", "balon alan kirpi"],
+  ["Der Regenschirm hat Angst vor Regen", "yağmurdan korkan şemsiye"],
+  ["Eine Maus jagt den Tiger", "kaplanı kovalayan fare"],
+  ["Tee trinken unter Wasser", "su altında çay keyfi"],
+  ["Der Nachbar bohrt wieder", "yine matkap çalıştıran komşu"],
+  ["Ein Ei mit Muskeln", "kaslı yumurta"],
+  ["Die Pizza ist zu heiß", "çok sıcak pizza"],
+  ["Ein Affe als Busfahrer", "otobüs süren maymun"],
+  ["Der unsichtbare Hund", "görünmez köpek"],
+  ["Picknick auf dem Vulkan", "yanardağda piknik"],
+  ["Eine Ameise im Fitnessstudio", "spor salonunda karınca"],
+  ["Zwei Einhörner streiten sich", "kavga eden iki tek boynuzlu at"],
+  ["Der Kühlschrank ist leer", "bomboş buzdolabı"],
+  ["Ein Frosch am Klavier", "piyano çalan kurbağa"],
+  ["Die Brille sucht ihren Opa", "dedesini arayan gözlük"],
+  ["Ein Dieb mit Sockenproblem", "çorap derdi olan hırsız"],
+  ["Der Schneemann im Sommer", "yazın kardan adam"],
+  ["Ein Krake beim Fotografen", "fotoğrafçıda ahtapot"],
+  ["Diät ab morgen", "diyete yarın başlıyorum"],
+  ["Die Ente fährt Ski", "kayak yapan ördek"],
+  ["Ein Ritter im Supermarkt", "markette bir şövalye"],
+  ["Der Kuchen wehrt sich", "kendini savunan pasta"],
+  ["Eine Kartoffel träumt vom Strand", "plaj hayali kuran patates"],
+  ["Mein Auto hat Schnupfen", "arabam nezle oldu"],
+  ["Ein Dinosaurier im Kindergarten", "anaokulunda dinozor"],
+  ["Der Fußball will nicht mehr", "futboldan bıkan top"],
+  ["Eine Hexe ohne Führerschein", "ehliyetsiz cadı"],
+  ["Pommes im Regen", "yağmurda patates kızartması"],
+  ["Ein Pferd im dritten Stock", "üçüncü katta bir at"],
+  ["Der Spiegel lügt", "yalan söyleyen ayna"],
+  ["Ein Panda hat Lampenfieber", "sahneden korkan panda"],
+  ["Die Suppe ist ein See", "göl kadar çorba"],
+  ["Kamel mit drei Höckern", "üç hörgüçlü deve"],
+  ["Der Zug hat sich verlaufen", "yolunu kaybeten tren"],
+  ["Ein Papagei verrät Geheimnisse", "sırları anlatan papağan"],
+  ["Der Sessel hat Opa verschluckt", "dedeyi yutan koltuk"],
+  ["Eine Biene mit Honigallergie", "bala alerjisi olan arı"],
+  ["Streit um die Fernbedienung", "kumanda kavgası"],
+  ["Ein Eisbär in der Sauna", "saunada kutup ayısı"],
+  ["Die Nase macht Feierabend", "paydos yapan burun"],
+  ["Ein Pirat wird seekrank", "deniz tutan korsan"],
+  ["Die Hose ist zu klein", "dar gelen pantolon"],
+  ["Ein Wurm gräbt zum Mond", "aya tünel kazan solucan"],
+  ["Der Zauberer hat sich weggezaubert", "kendini yok eden sihirbaz"],
+  ["Ein Huhn legt einen Fußball", "futbol topu yumurtlayan tavuk"],
+  ["Zu viele Taschen im Urlaub", "tatilde fazla bavul"],
+  ["Die Tomate wird rot", "utanan domates"],
+  ["Ein Hamster rettet die Welt", "dünyayı kurtaran hamster"],
+  ["Gewitter im Teeglas", "çay bardağında fırtına"],
+  ["Der König hat keinen Thron", "tahtsız kral"],
+  ["Ein Hund geht mit dem Mann Gassi", "adamı gezdiren köpek"],
+  ["Die Leiter hat Höhenangst", "yükseklik korkusu olan merdiven"],
+  ["Ein Zebra ohne Streifen", "çizgisiz zebra"],
+  ["Heimliches Essen um Mitternacht", "gece yarısı gizlice yemek"],
+  ["Die Sonne trägt Sonnencreme", "güneş kremi süren güneş"],
+  ["Ein Känguru verliert seine Post", "postasını düşüren kanguru"],
+  ["Das Sofa will auch mal sitzen", "biraz oturmak isteyen kanepe"],
+  ["Ein Skelett beim Arzt", "doktorda iskelet"],
+  ["Der Ball im Nachbargarten", "komşunun bahçesine kaçan top"],
+  ["Ein Pfau im Regen", "yağmurda ıslanan tavus kuşu"],
+  ["Die Zahnbürste kündigt", "istifa eden diş fırçası"],
+  ["Ein Meerschweinchen als Polizist", "polis olan kobay"],
+  ["Karaoke mit Wölfen", "kurtlarla karaoke"],
+  ["Der Berg hat Schluckauf", "hıçkırık tutan dağ"],
+  ["Eine Melone im Kinderwagen", "bebek arabasında karpuz"],
+  ["Der Kellner hat zehn Arme", "on kollu garson"],
+  ["Ein Faultier kommt zu spät", "işe geç kalan tembel hayvan"],
+  ["WLAN auf der einsamen Insel", "ıssız adada internet"],
+  ["Ein Storch liefert Pakete", "kargo getiren leylek"],
+  ["Die Brezel macht Gymnastik", "jimnastik yapan simit"],
+  ["Ein Kobold klaut Löffel", "kaşık çalan cin"],
+  ["Das Sandwich ist größer als ich", "benden büyük sandviç"],
+  ["Eine Eule mit Augenringen", "göz altı mor baykuş"],
+  ["Der Aufzug fährt in den Himmel", "gökyüzüne çıkan asansör"],
+  ["Ein Stier im Porzellanladen", "züccaciyede boğa"],
+  ["Der Gartenzwerg läuft weg", "kaçan bahçe cücesi"],
+  ["Ein Seepferdchen mit Sattel", "eyerli denizatı"],
+  ["Mein Gehirn vor dem ersten Kaffee", "ilk kahveden önce beynim"],
+  ["Der Hase gewinnt im Lotto", "piyangoyu kazanan tavşan"],
+  ["Eine Mücke spielt Trompete", "trompet çalan sivrisinek"],
+  ["Familienfoto mit Alien", "uzaylıyla aile fotoğrafı"],
+  ["Der Besen fegt allein", "kendi kendine süpüren süpürge"],
+  ["Ein Walross isst Spaghetti", "makarna yiyen mors"],
+  ["Parkplatz endlich gefunden", "sonunda bulunan park yeri"],
+  ["Das Gemüse macht Revolution", "sebzelerin isyanı"],
+  ["Ein Adler mit Flugangst", "uçmaktan korkan kartal"],
+  ["Der Bart ist länger als der Mann", "adamdan uzun sakal"],
+  ["Eine Schildkröte im Rennwagen", "yarış arabasında kaplumbağa"],
+  ["Der Strohhalm ist zu kurz", "kısa kalan pipet"],
+  ["Ein Maulwurf beim Optiker", "gözlükçüde köstebek"],
+  ["Das Haus hat Beine", "bacaklı ev"],
+  ["Eine Nudel im Schwimmbad", "havuzda yüzen makarna"],
+  ["Der Drucker ist beleidigt", "küsen yazıcı"],
+  ["Ein Flamingo auf Stelzen", "sırık üstünde flamingo"],
+  ["Das Kamel sucht den Eingang", "kapıyı arayan deve"],
+  ["Ein Fuchs verkauft Teppiche", "halı satan tilki"],
+  ["Der Käse läuft davon", "firar eden peynir"],
+  ["Eine Fliege in der Suppe schwimmt Bahnen", "çorbada kulaç atan sinek"],
+  ["Das Monster hat Angst im Dunkeln", "karanlıktan korkan canavar"],
+  ["Ein Gorilla strickt einen Schal", "atkı ören goril"],
+  ["Der Weihnachtsbaum im Juli", "temmuzda yılbaşı ağacı"],
+  ["Eine Qualle im Ballkleid", "balo elbiseli denizanası"],
+  ["Der Wind klaut Perücken", "peruk çalan rüzgâr"],
+  ["Ein Hirsch hängt Wäsche auf", "çamaşır asan geyik"],
+  ["Das Baby fährt den Bagger", "kepçe kullanan bebek"],
+  ["Ein Dackel, so lang wie die Straße", "sokak boyu uzun köpek"],
+  ["Der Popcorn-Vulkan", "patlamış mısır yanardağı"],
+  ["Eine Krähe mit Goldkette", "altın zincirli karga"],
+  ["Das Handy fällt ins Klo", "tuvalete düşen telefon"],
+  ["Ein Detektiv sucht seine Brille", "gözlüğünü arayan dedektif"],
+  ["Der Teig ist explodiert", "patlayan hamur"],
+  ["Eine Ziege auf dem Dach", "damda keçi"],
+  ["Die Gabel heiratet den Löffel", "kaşıkla evlenen çatal"],
+  ["Ein Astronaut hat den Schlüssel vergessen", "anahtarını unutan astronot"],
+  ["Das Kissen schnarcht", "horlayan yastık"],
+  ["Ein Waschbär im Spa", "hamamda rakun"],
+  ["Der Hahn hat Urlaub", "izne çıkan horoz"],
+  ["Eine Ampel tanzt", "dans eden trafik lambası"],
+  ["Fünf Katzen und ein Fisch", "beş kedi bir balık"],
+  ["Der Turm niest", "hapşıran kule"],
+  ["Ein Wolf im Schafspyjama", "koyun pijamalı kurt"],
+  ["Die Gurke wird Influencer", "fenomen olan salatalık"],
+];
+
+</script>
+<script>
 // Word Clash (wie „Kelime Oyunu“): Wörter mit Definition, 4 bis 10 Buchstaben, bewusst anspruchsvoll.
 // Pro Sprache: [WORT in Großbuchstaben, Definition]. Nur ein Wort ohne Leerzeichen; die Länge wird beim Laden berechnet.
 window.WORDW = {
@@ -19266,7 +19491,7 @@ window.__launchGate = (() => {
   const sess = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ''; sessionStorage.setItem(k, v); } catch { /* privater Modus */ } return ''; };
   const MAX_PLAYERS = 10;
   const INTRO_MS = 1800;
-  const BUILD = 'ff56cd1fac';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
+  const BUILD = 'd23341904e';   // von build.js gesetzt; Host und Gäste müssen dieselbe Version haben
   const REVEAL_MS = 22000;
   const HIT = Math.log10(1.05);       // Volltreffer: max. 5 % daneben
   const JOKER_MIN = 700;              // Joker gewinnt ab 700 Grundpunkten (≈ Faktor 2)
@@ -19626,12 +19851,12 @@ window.__launchGate = (() => {
   // Zwei Spiele auf einer Seite: Size Clash (Quiz) und Geo Clash (Street View)
   const APP_DEF = { size: { app: 'size', rounds: 10, time: 25 }, geo: { app: 'geo', rounds: 5, time: 120 }, reflex: { app: 'reflex', rounds: 7, time: 30 }, spy: { app: 'spy', rounds: 5, time: 30, teams: 0 },
     hit: { app: 'hit', rounds: 10, time: 25 }, price: { app: 'price', rounds: 10, time: 25 }, mimic: { app: 'mimic', time: 60, teams: 0, mimicpass: 1 }, deep: { app: 'deep', rounds: 7, time: 25 }, draw: { app: 'draw', time: 80, teams: 0, drawpass: 1 }, word: { app: 'word', rounds: 14, time: 45 }, sense: { app: 'sense', rounds: 10, time: 25 },
-    hide: { app: 'hide', rounds: 4, time: 75 }, bomb: { app: 'bomb', rounds: 4, time: 240, teams: 0 }, wolf: { app: 'wolf', rounds: 2, time: 120, teams: 0 } };
-  const APPS = ['wolf', 'bomb', 'hide', 'sense', 'deep', 'mimic', 'size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word', 'price'];   // Reihenfolge auf Startseite und in der Lobby: neue Spiele zuerst
-  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'], price: ['🏷️', 'PRICE'], mimic: ['🎤', 'MIMIC'], deep: ['🦐', 'TIEFGANG', 'TIEFGANG'], sense: ['👁️', 'SENSE'], hide: ['🙈', 'HIDE'], bomb: ['💣', 'BOMB'], wolf: ['🐺', 'WERWOLF', 'WERWOLF'] };
+    hide: { app: 'hide', rounds: 4, time: 75 }, bomb: { app: 'bomb', rounds: 4, time: 240, teams: 0 }, wolf: { app: 'wolf', rounds: 2, time: 120, teams: 0 }, bluff: { app: 'bluff', rounds: 1, time: 90 } };
+  const APPS = ['bluff', 'wolf', 'bomb', 'hide', 'sense', 'deep', 'mimic', 'size', 'geo', 'reflex', 'spy', 'hit', 'draw', 'word', 'price'];   // Reihenfolge auf Startseite und in der Lobby: neue Spiele zuerst
+  const APP_UI = { size: ['📏', 'SIZE'], geo: ['🌍', 'GEO'], reflex: ['⚡', 'REFLEX'], spy: ['🕵️', 'SPY'], hit: ['🎵', 'HIT'], draw: ['🎨', 'DRAW'], word: ['🔤', 'WORD'], price: ['🏷️', 'PRICE'], mimic: ['🎤', 'MIMIC'], deep: ['🦐', 'TIEFGANG', 'TIEFGANG'], sense: ['👁️', 'SENSE'], hide: ['🙈', 'HIDE'], bomb: ['💣', 'BOMB'], wolf: ['🐺', 'WERWOLF', 'WERWOLF'], bluff: ['🖼️', 'BLUFF'] };
   // Anzeigename: meist „X CLASH“, eigene Spiele behalten ihren Namen
   const appName = a => APP_UI[a][2] || `${APP_UI[a][1]} CLASH`;
-  const NEW_APPS = ['wolf', 'bomb', 'hide'];
+  const NEW_APPS = ['bluff', 'wolf', 'bomb'];
   me.app = APPS.includes(store.get('app', 'size')) ? store.get('app', 'size') : 'size';
   const curApp = () => (S ? S.settings.app : me.app) || 'size';
   const isGeoApp = () => (S ? S.settings.app === 'geo' : me.app === 'geo');
@@ -19645,7 +19870,7 @@ window.__launchGate = (() => {
     peer.on('open', () => {
       roomCode = code;
       H = {
-        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], sng: [], spycat: [], spypass: 2, spies: 1, hitcat: [], drawcat: [], drawpass: 1, pcat: [], mimiccat: [], mimicpass: 1, mimicmode: 0, memecat: [], deepcat: [], deeplang: window.I18N.lang === 'de' ? 'de' : 'tr', deepscore: 0, hidelvl: 1, bomblvl: 1, wolves: 1, wolfroles: ['seer', 'witch', 'hunter'], wolfn1: 0, wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
+        code, phase: 'lobby', settings: Object.assign({ app: 'size', rounds: 10, time: 25, cat: [], mode: 'mix', qcat: [], ncat: [], region: 'world', bans: 1, bonus: 1, teams: 0, rxg: [], sng: [], spycat: [], spypass: 2, spies: 1, hitcat: [], drawcat: [], drawpass: 1, pcat: [], mimiccat: [], mimicpass: 1, mimicmode: 0, memecat: [], deepcat: [], deeplang: window.I18N.lang === 'de' ? 'de' : 'tr', deepscore: 0, hidelvl: 1, bomblvl: 1, wolves: 1, wolfroles: ['seer', 'witch', 'hunter'], wolfn1: 0, blufflang: window.I18N.lang === 'de' ? 'de' : 'tr', wordlang: window.I18N.lang === 'de' ? 'de' : 'tr' }, APP_DEF[me.app] || {}), players: [], round: 0, total: 0,
         order: [], used: new Set(), q: null, range: null, guesses: {}, reveal: null, final: null,
         deadlineAt: 0, timer: null, best: null, worst: null, fast: null, qStart: 0,
       };
@@ -19723,6 +19948,7 @@ window.__launchGate = (() => {
       if (H.phase === 'question' && H.q?.type === 'deep') deepSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'bomb') bombSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'wolf') wolfSecrets([pid]);
+      if (H.phase === 'question' && H.q?.type === 'bluff') bluffSecrets(pid, true);
       if ((H.phase === 'question' || H.phase === 'reveal') && H.q?.type === 'hide') hideSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'hit') hitSecrets(pid);
       if (H.phase === 'question' && H.q?.type === 'mimic') mimicSecrets(pid);
@@ -19735,6 +19961,7 @@ window.__launchGate = (() => {
     if (d.t === 'hb') return;
     if (d.t === 'act') { const p = findP(pid); if (p) p.lastAct = Date.now(); return; }
     if (d.t === 'guess') return guessIn(pid, d);
+    if (d.t === 'art') { if (H.phase === 'reveal' && H.q?.type === 'bluff') bluffSecrets(pid, true); return; }   // Galerie nach dem Neuladen
     if (d.t === 'react') {
       if (!REACTIONS.includes(d.e) || !spamGuard(spamOf(pid, 'react')).ok) return;
       const msg = { t: 'react', pid, e: d.e };
@@ -19787,6 +20014,7 @@ window.__launchGate = (() => {
     // Draw Clash: das Wort darf niemand in den Chat schreiben (Raten geht über das Ratefeld)
     if (H.phase === 'question' && H.q?.type === 'draw' && H.q.cat && spyLeak(txt, drawForms(H.q.cat, H.q.w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     if (H.phase === 'question' && H.q?.type === 'deep' && txt.split(/[\s,;.!?]+/).some(w => w.length > 2 && deepFinde(H.q.lang, H.q.qid, w))) return reply({ t: 'chatNo', code: 'chatSpoiler' });
+    if (H.phase === 'question' && H.q?.type === 'bluff' && bluffSpoil(txt)) return reply({ t: 'chatNo', code: 'chatSpoiler' });
     // Werwolf: nachts schreiben nur die Wölfe untereinander, Ausgeschiedene nur mit Ausgeschiedenen (nicht ins allgemeine Protokoll)
     const wc = H.phase === 'question' && H.q?.type === 'wolf' ? wolfChat(pid) : null;
     if (wc?.no) return reply({ t: 'chatNo', code: 'wolfChatNo' });
@@ -19842,8 +20070,8 @@ window.__launchGate = (() => {
   }, HB_MS);
 
   // ---------- Entfernen: durch den Host (Lobby und laufendes Spiel) oder automatisch nach 1 Minute Inaktivität ----------
-  const AFK_MS = 60000, AFK_MIMIC_MS = 180000, AFK_BOMB_MS = 600000;   // Mimic Clash: Singen und Zuschauen geht ohne Tippen
-  const afkMs = () => ((H || S)?.settings.app === 'mimic' ? AFK_MIMIC_MS : (H || S)?.settings.app === 'bomb' || (H || S)?.settings.app === 'wolf' ? AFK_BOMB_MS : AFK_MS);   // Bombe: Helfer lesen nur vor; Werwolf: lange Diskussionen, Ausgeschiedene schauen zu
+  const AFK_MS = 60000, AFK_MIMIC_MS = 180000, AFK_BOMB_MS = 600000;   // Mimic Clash: Singen und Zuschauen geht ohne Tippen; Bluff Clash: wer gemalt hat, wartet ein ganzes Bild lang
+  const afkMs = () => (['mimic', 'bluff'].includes((H || S)?.settings.app) ? AFK_MIMIC_MS : (H || S)?.settings.app === 'bomb' || (H || S)?.settings.app === 'wolf' ? AFK_BOMB_MS : AFK_MS);   // Bombe: Helfer lesen nur vor; Werwolf: lange Diskussionen, Ausgeschiedene schauen zu
   function kickPlayer(pid, why) {
     const p = findP(pid);
     if (!H || !p || p.host) return;
@@ -19918,6 +20146,7 @@ window.__launchGate = (() => {
     if (H.q.type === 'hide') return hideIn(pid, d);
     if (H.q.type === 'bomb') return bombIn(pid, d);
     if (H.q.type === 'wolf') return wolfIn(pid, d);
+    if (H.q.type === 'bluff') return bluffIn(pid, d);
     const g = H.guesses[pid]; if (g && g.locked) return;
     if (H.q.type === 'geo') return geoGuessIn(pid, d);
     if (H.q.type === 'rx') return rxGuessIn(pid, d);
@@ -20006,6 +20235,7 @@ window.__launchGate = (() => {
     if (H.q?.type === 'hide') return hideCheck();
     if (H.q?.type === 'bomb') return bombCheck();
     if (H.q?.type === 'wolf') return wolfCheck();
+    if (H.q?.type === 'bluff') return bluffCheck();
     const on = H.players.filter(p => p.online);
     if (on.length && on.every(p => H.guesses[p.pid]?.locked || H.banned?.[p.pid])) {
       clearTimeout(H.timer);
@@ -20301,8 +20531,9 @@ window.__launchGate = (() => {
     if (H.settings.app === 'draw' && H.players.filter(p => p.online).length < DRAW_MIN) { overlay(T('error'), T('drawMin'), [{ t: 'OK', primary: true }]); return; }
     if (['hide', 'bomb'].includes(H.settings.app) && H.players.filter(p => p.online).length < 2) { overlay(T('error'), T(H.settings.app === 'hide' ? 'hideMin' : 'bombMin'), [{ t: 'OK', primary: true }]); return; }
     if (H.settings.app === 'wolf' && H.players.filter(p => p.online).length < WOLF_MIN) { overlay(T('error'), T('wolfMin', { n: WOLF_MIN }), [{ t: 'OK', primary: true }]); return; }
+    if (H.settings.app === 'bluff' && H.players.filter(p => p.online).length < BLUFF_MIN) { overlay(T('error'), T('bluffMin', { n: BLUFF_MIN }), [{ t: 'OK', primary: true }]); return; }
     const app = H.settings.app;
-    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : app === 'word' ? buildWordRounds() : app === 'price' ? buildPriceRounds() : app === 'mimic' ? buildMimicRounds() : app === 'deep' ? buildDeepRounds() : app === 'sense' ? buildSnRounds() : app === 'hide' ? buildHideRounds() : app === 'bomb' ? buildBombRounds() : app === 'wolf' ? buildWolfRounds() : buildRounds();
+    H.order = app === 'geo' ? buildGeoRounds() : app === 'reflex' ? buildRxRounds() : app === 'spy' ? buildSpyRounds() : app === 'hit' ? buildHitRounds() : app === 'draw' ? buildDrawRounds() : app === 'word' ? buildWordRounds() : app === 'price' ? buildPriceRounds() : app === 'mimic' ? buildMimicRounds() : app === 'deep' ? buildDeepRounds() : app === 'sense' ? buildSnRounds() : app === 'hide' ? buildHideRounds() : app === 'bomb' ? buildBombRounds() : app === 'wolf' ? buildWolfRounds() : app === 'bluff' ? buildBluffRounds() : buildRounds();
     if (!H.order.length) { overlay(T('error'), T(H.settings.app === 'geo' ? 'geoNoSpots' : 'noRounds'), [{ t: 'OK', primary: true }]); return; }
     if (H.order.some(r => QZBYID[r.id]?.kind === 'music')) {
       starting = true; busy(T('musicLoading'));
@@ -20314,7 +20545,7 @@ window.__launchGate = (() => {
       try { await prepareScenes(); } finally { starting = false; unbusy(); }
     }
     H.gid = (H.gid || 0) + 1;
-    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.snBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {}; H.wordStats = {}; H.mimicStats = {}; H.deepStats = {}; H.hideStats = {}; H.bombLog = []; H.wolfStats = {}; H.wolfBag = [];
+    H.total = H.order.length; H.round = 0; H.best = null; H.worst = null; H.final = null; H.geoBest = null; H.geoWorst = null; H.rxBest = null; H.snBest = null; H.jackpot = null; H.spyStats = {}; H.spyBag = []; H.hitStats = {}; H.drawStats = {}; H.wordStats = {}; H.mimicStats = {}; H.deepStats = {}; H.hideStats = {}; H.bombLog = []; H.wolfStats = {}; H.wolfBag = []; H.bluffStats = {};
     H.players = H.players.filter(p => p.online);
     H.players.forEach(p => Object.assign(p, { score: 0, joker: true, wins: 0, hits: 0, lastAct: Date.now() }));
     resetExtras();
@@ -20336,6 +20567,7 @@ window.__launchGate = (() => {
     if (spec.type === 'hide') return startHideRound(spec);
     if (spec.type === 'bomb') return startBombRound(spec);
     if (spec.type === 'wolf') return startWolfRound();
+    if (spec.type === 'bluff') return startBluffRound();
     let rxDur = 0;
     if (spec.type === 'geo') nextGeoRound(spec);
     else if (spec.type === 'hit') startHitRound(spec);
@@ -20456,6 +20688,7 @@ window.__launchGate = (() => {
     if (H.q.type === 'hide') return H.q.step === 'hide' ? hideSeek() : endHideRound();
     if (H.q.type === 'bomb') return endBombRound('stop');
     if (H.q.type === 'wolf') return wolfTimeout();
+    if (H.q.type === 'bluff') return bluffTimeout();
     const a = H.q.v;
     const before = rankOf(H.players);
     const res = [];
@@ -20513,7 +20746,7 @@ window.__launchGate = (() => {
     clearTimeout(H.timer);
     H.phase = 'final'; H.deadlineAt = 0;
     const victim = H.players.slice().sort((a, b) => (b.bannedN || 0) - (a.bannedN || 0))[0];
-    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, snBest: H.snBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, word: H.wordStats, mimic: H.mimicStats, deep: H.deepStats, hide: H.hideStats, bomb: H.bombLog, wolf: H.wolfStats, streak: H.maxStreak,
+    H.final = { best: H.best, worst: H.worst, fast: H.fast, geoBest: H.geoBest, geoWorst: H.geoWorst, rxBest: H.rxBest, snBest: H.snBest, jackpot: H.jackpot || null, spy: H.spyStats, hit: H.hitStats, draw: H.drawStats, word: H.wordStats, mimic: H.mimicStats, deep: H.deepStats, hide: H.hideStats, bomb: H.bombLog, wolf: H.wolfStats, bluff: H.bluffStats, streak: H.maxStreak,
       victim: victim && victim.bannedN ? { pid: victim.pid, n: victim.bannedN } : null };
     publish();
   }
@@ -20533,8 +20766,8 @@ window.__launchGate = (() => {
       players: H.players.map(({ pid, name, avatar, color, score, online, host, joker, wins, hits, bans, streak, team }) => ({ pid, name, avatar, color, score, online, host, joker, wins, hits, bans: bans || 0, streak: streak || 0, team: H.settings.teams && team != null ? team : null })),
       banned: H.phase === 'question' || H.phase === 'reveal' ? H.banned || {} : {},
       dbl: !!(H.q && H.q.double && H.phase !== 'lobby'),
-      ttot: H.phase === 'question' && (H.q?.type === 'spy' || H.q?.type === 'draw' || H.q?.type === 'mimic' || H.q?.type === 'hide' || H.q?.type === 'bomb' || H.q?.type === 'wolf') ? H.ttot || 0 : 0,
-      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'word' ? wordPublic(H.q) : H.q.type === 'mimic' ? mimicPublic(H.q) : H.q.type === 'deep' ? deepPublic(H.q) : H.q.type === 'hide' ? hidePublic(H.q) : H.q.type === 'bomb' ? bombPublic(H.q) : H.q.type === 'wolf' ? wolfPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' || H.q.type === 'sn' ? { type: H.q.type, id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
+      ttot: H.phase === 'question' && (H.q?.type === 'spy' || H.q?.type === 'draw' || H.q?.type === 'mimic' || H.q?.type === 'hide' || H.q?.type === 'bomb' || H.q?.type === 'wolf' || H.q?.type === 'bluff') ? H.ttot || 0 : 0,
+      q: H.q && H.phase !== 'lobby' ? (H.q.type === 'spy' ? spyPublic(H.q) : H.q.type === 'draw' ? drawPublic(H.q) : H.q.type === 'hit' ? hitPublic(H.q) : H.q.type === 'word' ? wordPublic(H.q) : H.q.type === 'mimic' ? mimicPublic(H.q) : H.q.type === 'deep' ? deepPublic(H.q) : H.q.type === 'hide' ? hidePublic(H.q) : H.q.type === 'bomb' ? bombPublic(H.q) : H.q.type === 'wolf' ? wolfPublic(H.q) : H.q.type === 'bluff' ? bluffPublic(H.q) : H.q.type === 'geo' ? { type: 'geo', id: H.q.id, i: H.q.i } : H.q.type === 'rx' || H.q.type === 'sn' ? { type: H.q.type, id: H.q.id, g: H.q.g, seed: H.q.seed } : H.q.type === 'num'
         ? { type: 'num', id: H.q.id, e: H.q.e, n: H.q.n, p: H.q.p, cat: H.q.cat, u: H.q.u, lo: H.range.lo, hi: H.range.hi }
         : H.q.type === 'quiz'
         ? { type: 'quiz', id: H.q.id, cat: H.q.cat, kind: H.q.kind, opts: H.q.opts, audio: H.q.audio, mc: !!H.q.mc, img: H.q.img || '' }
@@ -20645,6 +20878,9 @@ window.__launchGate = (() => {
       case 'hideMine': case 'hideFigs': case 'hideHit': case 'hideMiss': hideMsgIn(d); break;
       case 'bombsec': bombSecIn(d); break;
       case 'wolfsec': wolfSecIn(d); break;
+      case 'bluffsec': bluffSecIn(d); break;
+      case 'bluffart': bluffArtIn(d); break;
+      case 'bluffNo': bluffNoIn(d); break;
       case 'drawClose': toast('🤏 ' + T('drawCloseYou')); Sound.beep(520, 0.12, 'triangle', 0.08); break;
       case 'reject':
         // Andere Spielversion: einmal frisch laden (am Cache vorbei) und automatisch wieder beitreten; hilft es nicht, ist der Host veraltet
@@ -20787,7 +21023,7 @@ window.__launchGate = (() => {
         </div>
         <div class="card apppick">
           <div class="apppick-h"><span>${APP_UI[me.app][0]}</span><b>${appName(me.app)}</b></div>
-          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline', word: 'wordTagline', price: 'priceTagline', mimic: 'mimicTagline', deep: 'deepTagline', sense: 'snTagline', hide: 'hideTagline', bomb: 'bombTagline', wolf: 'wolfTagline' }[me.app])}</p>
+          <p class="tagline">${T({ size: 'tagline', geo: 'geoTagline', reflex: 'rxTagline', spy: 'spyTagline', hit: 'hitTagline', draw: 'drawTagline', word: 'wordTagline', price: 'priceTagline', mimic: 'mimicTagline', deep: 'deepTagline', sense: 'snTagline', hide: 'hideTagline', bomb: 'bombTagline', wolf: 'wolfTagline', bluff: 'bluffTagline' }[me.app])}</p>
         </div>
         <div class="card home-card">
           <div class="field">
@@ -20947,6 +21183,13 @@ window.__launchGate = (() => {
             ${seg('time', [[60, '1'], [120, '2'], [180, '3'], [300, '5']], T('wolfTimeL'))}
             ${seg('wolfn1', [[0, T('wolfN1a')], [1, T('wolfN1b')]], T('wolfN1'))}
             ${seg('rounds', [[1, '1'], [2, '2'], [3, '3'], [5, '5']], T('wolfRounds'))}`;
+    const bluffSettings = `
+            <div class="setting">
+              <div class="slabel">${T('bluffLang')}</div>
+              <div class="seg">${['tr', 'de'].map(l => `<button class="${(st.blufflang || 'tr') === l ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="blufflang" data-val="${l}">${l === 'tr' ? '🇹🇷 Türkçe' : '🇩🇪 Deutsch'}</button>`).join('')}</div>
+            </div>
+            ${seg('rounds', [[1, '1'], [2, '2'], [3, '3']], T('bluffRounds'))}
+            ${seg('time', [[60, '60 s'], [90, '90 s'], [120, '2 min'], [180, '3 min']], T('drawTimeL'))}`;
     const bombSettings = `
             ${seg('rounds', [[2, '2'], [4, '4'], [6, '6'], [10, '10']], T('bombRounds'))}
             ${seg('bomblvl', BOMB_MODS.map((n, i) => [i, `${T(['lvlEasy', 'lvlNormal', 'lvlHard'][i])} <small>${T('bombN', { n })}</small>`]), T('bombLvl'))}
@@ -21027,7 +21270,7 @@ window.__launchGate = (() => {
           <div class="card settings">
             <div class="card-head"><h3>${T('settings')}</h3>${host ? '' : `<span class="count">${T('hostOnly')}</span>`}</div>
             ${appSwitch}
-            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : st.app === 'word' ? wordSettings : st.app === 'price' ? priceSettings : st.app === 'mimic' ? mimicSettings : st.app === 'deep' ? deepSettings : st.app === 'sense' ? senseSettings : st.app === 'hide' ? hideSettings : st.app === 'bomb' ? bombSettings : st.app === 'wolf' ? wolfSettings : geo ? geoSettings : `<div class="setting">
+            ${st.app === 'spy' ? spySettings : st.app === 'reflex' ? rxSettings : st.app === 'hit' ? hitSettings : st.app === 'draw' ? drawSettings : st.app === 'word' ? wordSettings : st.app === 'price' ? priceSettings : st.app === 'mimic' ? mimicSettings : st.app === 'deep' ? deepSettings : st.app === 'sense' ? senseSettings : st.app === 'hide' ? hideSettings : st.app === 'bomb' ? bombSettings : st.app === 'wolf' ? wolfSettings : st.app === 'bluff' ? bluffSettings : geo ? geoSettings : `<div class="setting">
               <div class="slabel">${T('mode')}</div>
               <div class="cats modes">${Object.entries(MODES).map(([k, m]) => `<button class="${st.mode === k ? 'on' : ''}" ${host ? '' : 'disabled'} data-set="mode" data-val="${k}"><span>${m.e}</span>${T('modes')[k][0]}<small>${T('modes')[k][1]}</small></button>`).join('')}</div>
             </div>
@@ -21050,12 +21293,12 @@ window.__launchGate = (() => {
           </div>
           <div class="card rules">
             <h3>${T('rulesTitle')}</h3>
-            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules', word: 'wordRules', price: 'priceRules', mimic: 'mimicRules', deep: 'deepRules', sense: 'snRules', hide: 'hideRules', bomb: 'bombRules', wolf: 'wolfRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
+            <ul>${T({ spy: 'spyRules', reflex: 'rxRules', geo: 'geoRules', hit: 'hitRules', draw: 'drawRules', word: 'wordRules', price: 'priceRules', mimic: 'mimicRules', deep: 'deepRules', sense: 'snRules', hide: 'hideRules', bomb: 'bombRules', wolf: 'wolfRules', bluff: 'bluffRules' }[st.app] || 'rules').map(r => `<li>${r}</li>`).join('')}</ul>
           </div>
         </div>
         <div class="lobby-cta">
           ${host
-            ? `<button class="btn primary huge" id="startBtn">${T('start')}</button><div class="hint">${st.app === 'wolf' && S.players.length < WOLF_MIN ? T('wolfMin', { n: WOLF_MIN }) : st.app === 'spy' && S.players.length < SPY_MIN ? T('spyMin', { n: SPY_MIN }) : (st.app === 'draw' || st.app === 'mimic') && S.players.length < DRAW_MIN ? T('drawMin').replace('Draw Clash', st.app === 'mimic' ? 'Mimic Clash' : 'Draw Clash') : S.players.length < 2 ? T('alone') : T('allThere')}</div>`
+            ? `<button class="btn primary huge" id="startBtn">${T('start')}</button><div class="hint">${st.app === 'bluff' && S.players.length < BLUFF_MIN ? T('bluffMin', { n: BLUFF_MIN }) : st.app === 'wolf' && S.players.length < WOLF_MIN ? T('wolfMin', { n: WOLF_MIN }) : st.app === 'spy' && S.players.length < SPY_MIN ? T('spyMin', { n: SPY_MIN }) : (st.app === 'draw' || st.app === 'mimic') && S.players.length < DRAW_MIN ? T('drawMin').replace('Draw Clash', st.app === 'mimic' ? 'Mimic Clash' : 'Draw Clash') : S.players.length < 2 ? T('alone') : T('allThere')}</div>`
             : `<div class="waiting"><span class="dots"><i></i><i></i><i></i></span> ${T('waitHost')}</div>`}
         </div>
       </section>`;
@@ -21078,7 +21321,7 @@ window.__launchGate = (() => {
           H.settings[k] = sel;
         } else if (k === 'wolfroles') { const v = b.dataset.val, cur = H.settings.wolfroles || []; H.settings.wolfroles = cur.includes(v) ? cur.filter(x => x !== v) : [...cur, v];
         } else if (k === 'app') Object.assign(H.settings, APP_DEF[b.dataset.val]);
-        else H.settings[k] = k === 'mode' || k === 'region' || k === 'wordlang' || k === 'deeplang' ? b.dataset.val : +b.dataset.val;
+        else H.settings[k] = k === 'mode' || k === 'region' || k === 'wordlang' || k === 'deeplang' || k === 'blufflang' ? b.dataset.val : +b.dataset.val;
         if (k === 'teams') { if (H.settings.teams && !H.players.some(p => p.team != null && p.team < H.settings.teams)) teamShuffle(); else teamFill(); }
         Sound.pop(); publish();
       });
@@ -21440,7 +21683,7 @@ window.__launchGate = (() => {
     if (fresh) {
       const keep = G.round === S.round && G.gid === S.gid; // z. B. nach Sprachwechsel: Eingabe behalten
       if (!keep) G = { gid: S.gid, round: S.round, cur: 1, touched: false, locked: S.locked.includes(me.pid), known: false, joker: false, sendT: null };
-      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'word') mountWord(q, keep); else if (q.type === 'mimic') mountMimic(q, keep); else if (q.type === 'deep') mountDeep(q, keep); else if (q.type === 'hide') mountHide(q, keep); else if (q.type === 'bomb') mountBomb(q, keep); else if (q.type === 'wolf') mountWolf(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'sn') mountSn(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
+      if (q.type === 'spy') mountSpy(q, keep); else if (q.type === 'draw') mountDraw(q, keep); else if (q.type === 'hit') mountHit(q, keep); else if (q.type === 'word') mountWord(q, keep); else if (q.type === 'mimic') mountMimic(q, keep); else if (q.type === 'deep') mountDeep(q, keep); else if (q.type === 'hide') mountHide(q, keep); else if (q.type === 'bomb') mountBomb(q, keep); else if (q.type === 'wolf') mountWolf(q, keep); else if (q.type === 'bluff') mountBluff(q, keep); else if (q.type === 'rx') mountRx(q, keep); else if (q.type === 'sn') mountSn(q, keep); else if (q.type === 'geo') mountGeo(q, keep); else if (q.type === 'quiz') mountQuiz(q, keep); else if (q.type === 'cmp') mountCmp(q, keep); else mountGuess(q, keep);
     }
     if (S.locked.includes(me.pid)) G.locked = true;
     if (q.type === 'geo') { updateGeoUi(); updateLockstrip(); return; }
@@ -21454,6 +21697,7 @@ window.__launchGate = (() => {
     if (q.type === 'hide') { if (!fresh) hideRender(); return; }
     if (q.type === 'bomb') { if (!fresh) bombRender(); return; }
     if (q.type === 'wolf') { if (!fresh) wolfRender(); return; }
+    if (q.type === 'bluff') { if (!fresh) bluffRender(); return; }
     applyBan();
     updateGuessUi();
     updateLockstrip();
@@ -21491,7 +21735,7 @@ window.__launchGate = (() => {
 
   function lockIn() {
     if (S && S.q?.type === 'geo') return geoLock();
-    if (S && (S.q?.type === 'rx' || S.q?.type === 'sn' || S.q?.type === 'spy' || S.q?.type === 'hide' || S.q?.type === 'bomb' || S.q?.type === 'wolf')) return;
+    if (S && (S.q?.type === 'rx' || S.q?.type === 'sn' || S.q?.type === 'spy' || S.q?.type === 'hide' || S.q?.type === 'bomb' || S.q?.type === 'wolf' || S.q?.type === 'bluff')) return;
     if (G.locked || !S || S.phase !== 'question' || S.q.type === 'quiz') return;
     clearTimeout(G.sendT);
     G.locked = true; G.known = true;
@@ -21682,6 +21926,7 @@ window.__launchGate = (() => {
     if (S.q.type === 'hide') return renderHideReveal();
     if (S.q.type === 'bomb') return renderBombReveal();
     if (S.q.type === 'wolf') return renderWolfReveal();
+    if (S.q.type === 'bluff') return renderBluffReveal();
     const q = S.q; const R = S.reveal;
     const isCmp = q.type === 'cmp';
     const tx = qtext(isCmp ? q.tgt.id : q.id);
@@ -21795,7 +22040,7 @@ window.__launchGate = (() => {
     const ranked = S.players.slice().sort((a, b) => b.score - a.score);
     const rank = p => ranked.findIndex(x => x.score === p.score) + 1;
     const pod = [ranked[1], ranked[0], ranked[2]], tops = ranked.filter(p => p.score === ranked[0].score);
-    const noHits = ['mimic', 'deep', 'hide', 'wolf'].includes(S.settings.app);   // dort gibt es keine Volltreffer
+    const noHits = ['mimic', 'deep', 'hide', 'wolf', 'bluff'].includes(S.settings.app);   // dort gibt es keine Volltreffer
     const podium = pod.map((p, i) => p ? `
       <div class="pod p${[2, 1, 3][i]}" style="--pc:${p.color}">
         <div class="pav">${p.avatar}</div>
@@ -21806,7 +22051,7 @@ window.__launchGate = (() => {
     const F = S.final || {};
     const award = (icon, title, info, text) => info && pById(info.pid) ? `<div class="award"><div class="aicon">${icon}</div><div><div class="atitle">${title}</div><div><b>${esc(pById(info.pid).name)}</b> ${text}</div></div></div>` : '';
     const mostWins = S.players.slice().sort((a, b) => b.wins - a.wins)[0];
-    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'wolf' ? wolfAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : S.settings.app === 'word' ? wordAwards(F, award, mostWins) : S.settings.app === 'mimic' ? mimicAwards(F, award, mostWins) : S.settings.app === 'deep' ? deepAwards(F, award, mostWins) : S.settings.app === 'sense' ? snAwards(F, award, mostWins) : S.settings.app === 'hide' ? hideAwards(F, award, mostWins) : [
+    const awards = S.settings.app === 'geo' ? geoAwards(F, award, mostWins) : S.settings.app === 'reflex' ? rxAwards(F, award, mostWins) : S.settings.app === 'spy' ? spyAwards(F, award, mostWins) : S.settings.app === 'wolf' ? wolfAwards(F, award, mostWins) : S.settings.app === 'bluff' ? bluffAwards(F, award, mostWins) : S.settings.app === 'hit' ? hitAwards(F, award, mostWins) : S.settings.app === 'draw' ? drawAwards(F, award, mostWins) : S.settings.app === 'word' ? wordAwards(F, award, mostWins) : S.settings.app === 'mimic' ? mimicAwards(F, award, mostWins) : S.settings.app === 'deep' ? deepAwards(F, award, mostWins) : S.settings.app === 'sense' ? snAwards(F, award, mostWins) : S.settings.app === 'hide' ? hideAwards(F, award, mostWins) : [
       award('🎯', T('sharp'), F.best, F.best ? (Math.abs(F.best.v / F.best.a - 1) < 0.005 ? T('sharpExact', { q: esc(qLabel(F.best)) }) : T('sharpOff', { q: esc(qLabel(F.best)), off: offText(F.best.v, F.best.a) })) : ''),
       award('🤡', T('worst'), F.worst, F.worst ? T('worstText', { q: esc(qLabel(F.worst)), g: fmtVal(F.worst, F.worst.v), a: fmtVal(F.worst, F.worst.a, 4) }) : ''),
       F.fast ? award('⚡', T('fast'), F.fast, T('fastText', { q: esc(qLabel(F.fast)), s: num(F.fast.ms / 1000, 2) })) : '',
@@ -23339,6 +23584,20 @@ window.__launchGate = (() => {
     const g = drawGuessers();
     if (q.step === 'draw' && g.length && g.every(p => q.got[p.pid])) { clearTimeout(H.timer); H.timer = setTimeout(endDrawRound, 900); }
   }
+  // Punkte vom Zeichner prüfen und anhängen (auch für Bluff Clash)
+  function strokeIn(strokes, d) {
+    const p = Array.isArray(d.p) ? d.p.slice(0, 400).map(v => clamp(Math.round(+v) || 0, 0, 1000)) : [];
+    if (!p.length || p.length % 2) return null;
+    let s = strokes[strokes.length - 1];
+    if (!s || s.id !== d.id) {
+      if (strokes.length > 1500) return null;
+      s = { id: String(d.id).slice(0, 12), c: DRAW_COLORS.includes(d.c) ? d.c : '#111111', w: DRAW_SIZES.includes(+d.w) || +d.w === 60 ? +d.w : 6, p: [] };
+      strokes.push(s);
+    }
+    if (s.p.length > 20000) return null;
+    s.p.push(...p);
+    return { s, p };
+  }
   function drawIn(pid, d) {
     const q = H.q;
     if (d.a === 'sync') return drawSecrets(pid);
@@ -23346,16 +23605,8 @@ window.__launchGate = (() => {
       if (d.a === 'choose' && q.step === 'choose') return drawChoose(clamp(Math.floor(+d.n) || 0, 0, 2));
       if (q.step !== 'draw') return;
       if (d.a === 'pts') {
-        const p = Array.isArray(d.p) ? d.p.slice(0, 400).map(v => clamp(Math.round(+v) || 0, 0, 1000)) : [];
-        if (!p.length || p.length % 2) return;
-        let s = q.strokes[q.strokes.length - 1];
-        if (!s || s.id !== d.id) {
-          if (q.strokes.length > 1500) return;
-          s = { id: String(d.id).slice(0, 12), c: DRAW_COLORS.includes(d.c) ? d.c : '#111111', w: DRAW_SIZES.includes(+d.w) || +d.w === 60 ? +d.w : 6, p: [] };
-          q.strokes.push(s);
-        }
-        if (s.p.length > 20000) return;
-        s.p.push(...p);
+        const r = strokeIn(q.strokes, d); if (!r) return;
+        const { s, p } = r;
         return drawCast({ t: 'draw', k: 'pts', id: s.id, c: s.c, w: s.w, p });
       }
       if (d.a === 'undo') { q.strokes.pop(); return drawCast({ t: 'draw', k: 'all', id: q.id, strokes: q.strokes }); }
@@ -23483,6 +23734,8 @@ window.__launchGate = (() => {
     requestAnimationFrame(drawRepaint);
   }
   const isDrawer = () => S?.q?.drawer === me.pid;
+  const canPaint = () => (S?.q?.type === 'bluff' ? blDrawing() : isDrawer() && S.q.step === 'draw');
+  const paintRefresh = () => (S?.q?.type === 'bluff' ? bluffRender() : drawRender());
   function drawRender(force) {
     const q = S.q; if (!q || q.type !== 'draw' || !$('#drawFeed')) return;
     const sec = myDraw(), drawer = isDrawer(), got = q.got.includes(me.pid), sig = G.dsig || (G.dsig = {});
@@ -23554,24 +23807,24 @@ window.__launchGate = (() => {
         <button class="dsz ${eraser ? 'on' : ''}" data-er="1" title="${T('drawEraser')}">🧽</button>
         <button class="dsz" data-undo="1" title="${T('drawUndo')}">↶</button>
         <button class="dsz" data-clear="1" title="${T('drawClear')}">🗑️</button></div>`;
-    $$('[data-c]', t).forEach(b => b.onclick = () => { DR.tool = { c: b.dataset.c, w: DR.tool.c === 'eraser' ? 6 : DR.tool.w }; drawRender(); });
-    $$('[data-w]', t).forEach(b => b.onclick = () => { DR.tool = { c: DR.tool.c === 'eraser' ? '#111111' : DR.tool.c, w: +b.dataset.w }; drawRender(); });
-    $('[data-er]', t).onclick = () => { DR.tool = { c: 'eraser', w: 60 }; drawRender(); };
+    $$('[data-c]', t).forEach(b => b.onclick = () => { DR.tool = { c: b.dataset.c, w: DR.tool.c === 'eraser' ? 6 : DR.tool.w }; paintRefresh(); });
+    $$('[data-w]', t).forEach(b => b.onclick = () => { DR.tool = { c: DR.tool.c === 'eraser' ? '#111111' : DR.tool.c, w: +b.dataset.w }; paintRefresh(); });
+    $('[data-er]', t).onclick = () => { DR.tool = { c: 'eraser', w: 60 }; paintRefresh(); };
     $('[data-undo]', t).onclick = () => { DR.strokes.pop(); drawRepaint(); send({ t: 'guess', a: 'undo' }); };
     $('[data-clear]', t).onclick = () => { if (!DR.strokes.length) return; DR.strokes = []; drawRepaint(); send({ t: 'guess', a: 'clear' }); Sound.pop(); };
   }
   // Zeichnen mit Maus, Stift oder Finger; Punkte gesammelt alle 50 ms an den Host
   function drawBind() {
     const cv = $('#drawCv'), form = $('#drawForm'), inp = $('#drawIn');
-    inp.oninput = () => { G.drawDraft = inp.value; };
-    form.onsubmit = e => {
+    if (form) inp.oninput = () => { G.drawDraft = inp.value; };
+    if (form) form.onsubmit = e => {
       e.preventDefault();
       const txt = inp.value.trim(); if (!txt || inp.disabled) return;
       send({ t: 'guess', a: 'guess', txt }); inp.value = ''; G.drawDraft = '';
     };
     const pt = e => { const r = cv.getBoundingClientRect(); return [clamp(Math.round((e.clientX - r.left) / r.width * 1000), 0, 1000), clamp(Math.round((e.clientY - r.top) / r.height * 1000), 0, 1000)]; };
     cv.addEventListener('pointerdown', e => {
-      if (!isDrawer() || S.q.step !== 'draw') return;
+      if (!canPaint()) return;
       e.preventDefault(); cv.setPointerCapture?.(e.pointerId);
       const c = DR.tool.c === 'eraser' ? '#ffffff' : DR.tool.c, w = DR.tool.c === 'eraser' ? 60 : DR.tool.w;
       DR.cur = { id: Date.now().toString(36).slice(-5) + (++DR.n), c, w, p: [] };
@@ -23579,7 +23832,7 @@ window.__launchGate = (() => {
       drawAdd(pt(e));
     });
     cv.addEventListener('pointermove', e => {
-      if (!DR.cur || !isDrawer() || S.q.step !== 'draw') return;
+      if (!DR.cur || !canPaint()) return;
       e.preventDefault();
       const [x, y] = pt(e), p = DR.cur.p;
       if (Math.abs(p[p.length - 2] - x) + Math.abs(p[p.length - 1] - y) < 3) return;
@@ -23623,9 +23876,9 @@ window.__launchGate = (() => {
     const ctx = drawCtx(cv); if (!ctx) return;
     ctx.canvas._fresh = false;
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    for (const s of DR.strokes) { if (s.p.length) drawSeg(s, 0, cv); }
+    for (const s of cv._strokes || DR.strokes) { if (s.p.length) drawSeg(s, 0, cv); }
   }
-  addEventListener('resize', () => { if ($('#drawCv')) drawRepaint(); if ($('#drawRevCv')) drawRepaint($('#drawRevCv')); });
+  addEventListener('resize', () => { if ($('#drawCv')) drawRepaint(); if ($('#drawRevCv')) drawRepaint($('#drawRevCv')); bluffPaint(); });
 
   function renderDrawReveal() {
     const R = S.reveal, dp = pById(R.drawer), name = pid => esc(pById(pid)?.name || '?');
@@ -26150,6 +26403,326 @@ window.__launchGate = (() => {
   function wolfAwards(F, award, mostWins) {
     const W = F.wolf || {}, top = k => { const e = Object.entries(W).sort((a, b) => b[1][k] - a[1][k])[0]; return e && e[1][k] > 0 ? { pid: e[0], n: e[1][k] } : null; };
     return [['wolf', '🐺', 'wolfAwW'], ['right', '🔎', 'wolfAwR'], ['alive', '🛡️', 'wolfAwA'], ['first', '🪦', 'wolfAwF']].map(([k, e, t]) => { const x = top(k); return x ? award(e, T(t), x, T(t + 'X', { n: x.n })) : ''; }).join('') +
+      (mostWins && mostWins.wins ? award('👑', T('king'), { pid: mostWins.pid }, T('kingText', { n: mostWins.wins })) : '');
+  }
+
+  // =====================================================================
+  //  BLUFF CLASH: Museum der falschen Titel. Alle malen gleichzeitig einen geheimen, schrägen Titel.
+  //  Danach hängt ein Bild nach dem anderen an der Wand: Titel erfinden → den echten suchen → Auflösung, am Ende Lieblingsbild.
+  //  Eine „Runde“ = jeder malt ein Bild, alle Bilder werden gespielt. Der echte Titel bleibt bis zur Auflösung beim Host.
+  //  Striche gehen einzeln an den Host und erst beim Aufhängen an alle (bluffart). Zeichenfläche und Werkzeuge kommen aus draw.js.
+  //  (wird von build.js an der Stelle /* @include bluff.js */ in game.js eingefügt)
+  // =====================================================================
+  const BLUFFP = window.BLUFFP || [];
+  const BLUFF_MIN = 3, BL_LEN = 48, BL_OPTS = 4;
+  const BL_MS = { write: 50000, vote: 35000, show: 9000, fav: 30000 };
+  const BL_PTS = { right: 600, artist: 200, fooled: 400, fav: 100, best: 200 };
+  const blUp = (txt, lang) => String(txt).toLocaleUpperCase(lang === 'tr' ? 'tr-TR' : 'de-DE');
+  // Alle Titel gleich aussehen lassen, sonst verrät die Schreibweise den echten
+  const blClean = (txt, lang) => blUp(String(txt || '').replace(/\s+/g, ' ').trim().slice(0, BL_LEN).replace(/^["'„“”»«\s]+|["'„“”»«.!?,;:\s]+$/g, ''), lang);
+  function blNear(a, b) {
+    const x = qnorm(a).replace(/ /g, ''), y = qnorm(b).replace(/ /g, '');
+    return x === y || (y.length >= 5 && (x.includes(y) || lev(x, y) <= Math.max(1, Math.floor(y.length * 0.2))));
+  }
+
+  // ---------- Host ----------
+  const buildBluffRounds = () => Array.from({ length: H.settings.rounds }, () => ({ type: 'bluff' }));
+  const blTitle = i => blUp(BLUFFP[i][H.q.lang === 'tr' ? 1 : 0], H.q.lang);
+  const blHere = () => H.players.filter(p => !isGone(p.pid)).map(p => p.pid);
+  const blArt = () => H.q.arts[H.q.k];
+  const blVoters = () => blHere().filter(pid => pid !== blArt()?.pid);
+  const blFavers = () => blHere().filter(pid => H.q.arts.some(a => a.pid !== pid));
+  function blPick(skip) {
+    let i, k = 0;
+    do i = Math.floor(Math.random() * BLUFFP.length); while ((skip.includes(i) || H.used.has('bluff-' + i)) && ++k < 300);
+    while (skip.includes(i)) i = (i + 1) % BLUFFP.length;
+    return i;
+  }
+  function startBluffRound() {
+    const on = H.players.filter(p => p.online).map(p => p.pid);
+    if (on.length < 2) return finish();
+    const works = {}, taken = [];
+    for (const pid of on) { const i = blPick(taken); taken.push(i); H.used.add('bluff-' + i); works[pid] = { pid, i, strokes: [] }; }
+    H.q = { type: 'bluff', id: `bluff-${H.gid || 0}-${H.round}`, lang: H.settings.blufflang || 'tr', works, order: on, step: 'draw', done: [], arts: [], k: -1, fakes: {}, opts: [], votes: {}, favs: {}, show: null,
+      pts: {}, right: {}, fooled: {} };
+    H.range = null; H.banned = {}; H.guesses = {}; H.reveal = null; H.phase = 'question';
+    bluffStep('draw', H.settings.time * 1000 + INTRO_MS);
+  }
+  function bluffStep(step, ms) {
+    clearTimeout(H.timer);
+    H.q.step = step; H.ttot = ms; H.deadlineAt = Date.now() + ms;
+    H.timer = setTimeout(bluffTimeout, ms + 300);
+    publish(); bluffSecrets();
+  }
+  function bluffSecrets(only, full) {
+    const q = H.q;
+    for (const p of H.players) {
+      if (only && p.pid !== only) continue;
+      const w = q.works[p.pid], base = { t: 'bluffsec', gid: H.gid || 0, r: H.round, k: q.k, step: q.step };
+      if (H.phase === 'question') sendTo(p.pid, { ...base, title: w ? blTitle(w.i) : null, fake: q.fakes[p.pid] || null, mine: q.opts.findIndex(o => o.by.includes(p.pid)), vote: q.votes[p.pid] ?? null, fav: q.favs[p.pid] || null });
+      if (full) {
+        if (q.step === 'draw' && w) sendTo(p.pid, { t: 'bluffart', id: q.id, k: -1, strokes: w.strokes });
+        q.arts.slice(0, q.k + 1).forEach((a, k) => sendTo(p.pid, { t: 'bluffart', id: q.id, k, strokes: a.strokes }));
+      }
+    }
+  }
+  function bluffTimeout() {
+    const q = H.q; if (H.phase !== 'question' || q?.type !== 'bluff') return;
+    if (q.step === 'draw') { q.arts = shuffle(q.order.map(pid => q.works[pid]).filter(w => w.strokes.some(s => s.p.length))); return bluffNext(); }
+    if (q.step === 'write') return bluffVote();
+    if (q.step === 'vote') return bluffShow();
+    if (q.step === 'show') return bluffNext();
+    endBluffRound();
+  }
+  function bluffNext() {
+    const q = H.q; q.k++;
+    Object.assign(q, { fakes: {}, opts: [], votes: {}, show: null });
+    if (q.k >= q.arts.length) { q.k = q.arts.length - 1; return q.arts.length > 1 ? bluffStep('fav', BL_MS.fav) : endBluffRound(); }
+    const msg = { t: 'bluffart', id: q.id, k: q.k, strokes: blArt().strokes };
+    broadcast(msg); onClientMsg(msg);
+    bluffStep('write', BL_MS.write);
+  }
+  function bluffVote() {
+    const q = H.q, opts = [{ txt: blTitle(blArt().i), by: [], real: true }], skip = Object.values(q.works).map(w => w.i);
+    for (const [pid, txt] of Object.entries(q.fakes)) {
+      const same = opts.find(o => !o.real && qnorm(o.txt) === qnorm(txt));
+      if (same) same.by.push(pid); else opts.push({ txt, by: [pid] });
+    }
+    // Zu wenige Titel: das Museum hängt eigene falsche dazu
+    while (opts.length < BL_OPTS) { const i = blPick(skip); skip.push(i); opts.push({ txt: blTitle(i), by: [], house: true }); }
+    q.opts = shuffle(opts);
+    bluffStep('vote', BL_MS.vote);
+  }
+  function bluffShow() {
+    const q = H.q, art = blArt(), gain = {}, add = (pid, n) => { gain[pid] = (gain[pid] || 0) + n; q.pts[pid] = (q.pts[pid] || 0) + n; };
+    const opts = q.opts.map((o, i) => ({ ...o, votes: Object.keys(q.votes).filter(pid => q.votes[pid] === i) }));
+    for (const o of opts) for (const v of o.votes) {
+      if (o.real) { add(v, BL_PTS.right); add(art.pid, BL_PTS.artist); q.right[v] = (q.right[v] || 0) + 1; }
+      else o.by.forEach(pid => { add(pid, BL_PTS.fooled); q.fooled[pid] = (q.fooled[pid] || 0) + 1; });
+    }
+    q.show = { opts, gain };
+    bluffStep('show', BL_MS.show + opts.length * 1200);
+  }
+  // Auf Spieler, die weg sind, wartet keiner
+  function bluffCheck() {
+    const q = H.q; if (H.phase !== 'question' || q?.type !== 'bluff') return;
+    if (blHere().length < 2) return endBluffRound();
+    const all = (list, has) => list.length && list.every(has);
+    if (q.step === 'draw' && all(q.order.filter(pid => !isGone(pid)), pid => q.done.includes(pid))) return bluffTimeout();
+    if (q.step === 'write' && all(blVoters(), pid => q.fakes[pid])) return bluffTimeout();
+    if (q.step === 'vote' && all(blVoters(), pid => q.votes[pid] != null)) return bluffTimeout();
+    if (q.step === 'fav' && all(blFavers(), pid => q.favs[pid])) return bluffTimeout();
+  }
+  function bluffIn(pid, d) {
+    const q = H.q, w = q.works[pid];
+    if (d.a === 'sync') return bluffSecrets(pid, true);
+    if (q.step === 'draw') {
+      if (!w) return;
+      if (d.a === 'done') { q.done = q.done.filter(x => x !== pid); if (d.on && w.strokes.some(s => s.p.length)) q.done.push(pid); publish(); return bluffCheck(); }
+      if (q.done.includes(pid)) return;
+      if (d.a === 'pts' && w.strokes.reduce((a, s) => a + s.p.length, 0) < 40000) strokeIn(w.strokes, d);
+      else if (d.a === 'undo') w.strokes.pop();
+      else if (d.a === 'clear') w.strokes = [];
+      return;
+    }
+    const artist = pid === blArt()?.pid;
+    if (q.step === 'write' && d.a === 'fake' && !artist && !q.fakes[pid]) {
+      const txt = blClean(d.txt, q.lang);
+      if (qnorm(txt).length < 2) return sendTo(pid, { t: 'bluffNo', code: 'bluffShort' });
+      if (blNear(txt, blTitle(blArt().i))) return sendTo(pid, { t: 'bluffNo', code: 'bluffNear' });
+      q.fakes[pid] = txt; publish(); bluffSecrets(pid); return bluffCheck();
+    }
+    if (q.step === 'vote' && d.a === 'vote' && !artist && q.votes[pid] == null) {
+      const n = Math.floor(+d.n);
+      if (!(n >= 0 && n < q.opts.length) || q.opts[n].by.includes(pid)) return;
+      q.votes[pid] = n; publish(); bluffSecrets(pid); return bluffCheck();
+    }
+    if (q.step === 'fav' && d.a === 'fav' && !q.favs[pid]) {
+      const t = String(d.target || '');
+      if (t === pid || !q.arts.some(a => a.pid === t)) return;
+      q.favs[pid] = t; publish(); bluffSecrets(pid); return bluffCheck();
+    }
+  }
+  // Echte Titel, die noch nicht aufgelöst sind, gehören nicht in den Chat
+  function bluffSpoil(txt) {
+    const q = H.q, x = qnorm(txt).replace(/ /g, ''), shown = q.arts.slice(0, q.k + (q.step === 'show' || q.step === 'fav' ? 1 : 0));
+    return Object.values(q.works).some(w => !shown.includes(w) && (y => x.includes(y) || lev(x, y) <= 2)(qnorm(blTitle(w.i)).replace(/ /g, '')));
+  }
+  function endBluffRound() {
+    clearTimeout(H.timer);
+    const q = H.q, before = rankOf(H.players), fav = {}, res = [];
+    Object.values(q.favs).forEach(t => { fav[t] = (fav[t] || 0) + 1; });
+    const best = Math.max(0, ...Object.values(fav));
+    for (const p of H.players) {
+      const pid = p.pid, f = fav[pid] || 0;
+      if (!p.online && !q.pts[pid] && !f) continue;
+      const pts = (q.pts[pid] || 0) + f * BL_PTS.fav + (f && f === best ? BL_PTS.best : 0);
+      const s = (H.bluffStats[pid] = H.bluffStats[pid] || { fooled: 0, right: 0, fav: 0 });
+      s.fooled += q.fooled[pid] || 0; s.right += q.right[pid] || 0; s.fav += f;
+      p.score += pts; p.hits += q.right[pid] || 0;
+      res.push({ pid, pts, right: q.right[pid] || 0, fooled: q.fooled[pid] || 0, fav: f, crown: !!f && f === best });
+    }
+    res.sort((a, b) => b.pts - a.pts);
+    if (res[0]?.pts) res.filter(r => r.pts === res[0].pts).forEach(r => { findP(r.pid).wins++; });
+    const after = rankOf(H.players);
+    for (const r of res) { r.total = findP(r.pid).score; r.move = before[r.pid] - after[r.pid]; }
+    H.reveal = { id: q.id, res, arts: q.arts.slice(0, q.k + 1).map(a => ({ pid: a.pid, title: blTitle(a.i), fav: fav[a.pid] || 0 })) };
+    H.phase = 'reveal'; H.ttot = 0;
+    H.deadlineAt = Date.now() + REVEAL_MS;
+    H.timer = setTimeout(advance, REVEAL_MS);
+    publish();
+  }
+  const bluffPublic = q => ({ type: 'bluff', id: q.id, step: q.step, lang: q.lang, order: q.order, done: q.done, k: q.k, n: q.arts.length, artist: q.k >= 0 ? q.arts[q.k]?.pid : null,
+    wrote: Object.keys(q.fakes), voted: Object.keys(q.votes), faved: Object.keys(q.favs), opts: q.step === 'vote' ? q.opts.map(o => o.txt) : null, show: q.step === 'show' ? q.show : null,
+    arts: q.step === 'fav' ? q.arts.map(a => ({ pid: a.pid, title: blTitle(a.i) })) : null });
+
+  // ---------- Client ----------
+  let bluffSec = null;
+  const BL = { id: null, arts: {} };   // Bilder dieser Runde, sobald sie aufgehängt wurden
+  const myBluff = () => (bluffSec && S && bluffSec.gid === (S.gid || 0) && bluffSec.r === S.round ? bluffSec : null);
+  const blName = pid => esc(pById(pid)?.name || '?');
+  const blDrawing = () => S?.q?.type === 'bluff' && S.q.step === 'draw' && S.q.order.includes(me.pid) && !S.q.done.includes(me.pid);
+  function bluffSecIn(d) { bluffSec = d; if (S?.phase === 'question' && S.q?.type === 'bluff') bluffRender(); }
+  function bluffArtIn(d) {
+    if (BL.id !== d.id) { BL.id = d.id; BL.arts = {}; }
+    const st = (d.strokes || []).map(s => ({ ...s, p: s.p.slice() }));
+    if (d.k === -1) { DR.id = d.id; DR.strokes = st; if ($('#drawCv')) drawRepaint(); } else { BL.arts[d.k] = st; bluffPaint(); }
+  }
+  function bluffNoIn(d) {
+    toast('🖼️ ' + T(d.code)); Sound.beep(180, 0.2, 'square', 0.06);
+    G.blSent = false; const i = $('#blIn'), b = $('#blSend'); if (i) { i.disabled = false; i.focus(); shake(i); } if (b) b.disabled = false;
+  }
+  // Alle aufgehängten Bilder zeichnen (data-art = Nummer)
+  function bluffPaint() {
+    $$('canvas[data-art]').forEach(cv => { cv._strokes = BL.arts[+cv.dataset.art] || []; drawRepaint(cv); });
+  }
+  const blFrame = (k, cap = '') => `<figure class="blframe"><canvas data-art="${k}"></canvas>${cap ? `<figcaption>${cap}</figcaption>` : ''}</figure>`;
+  function mountBluff(q, keep) {
+    if (!keep) { Object.assign(G, { blDraft: '', blSent: false }); DR.id = q.id; DR.strokes = []; }
+    DR.cur = null; DR.buf = []; clearTimeout(DR.flushT); DR.flushT = 0;
+    app().innerHTML = `
+      <section class="screen drawq bluffq">
+        <div class="gamebar">
+          <div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div>
+          <div class="pill bluffbrand">🖼️ BLUFF CLASH</div>
+          <div class="pill" id="blStep"></div>
+          ${timerHtml()}
+        </div>
+        <div id="blMain"></div>
+        ${keep ? '' : `<div class="intro" id="intro"><div><small>${T('roundOf', { r: S.round, n: S.total })}</small><b>🖼️</b><em>${T('bluffIntro')}</em></div></div>`}
+      </section>`;
+    setTimeout(() => { const el = $('#intro'); if (el) el.remove(); }, keep ? 0 : INTRO_MS);
+    G.blSig = {};
+    // Nach Neuladen oder Sprachwechsel fehlen Bilder oder eigene Striche: nachholen
+    if (!myBluff() || keep || (q.k >= 0 && !(BL.id === q.id && BL.arts[q.k]))) send({ t: 'guess', a: 'sync' });
+    bluffRender();
+  }
+  const blWho = (list, done, skip) => `<div class="blwho">${S.players.filter(p => p.online && list(p.pid)).map(p => `<span class="${done.includes(p.pid) ? 'ok' : ''}" style="--pc:${p.color}" title="${esc(p.name)}">${p.avatar}${done.includes(p.pid) ? '<i>✓</i>' : ''}</span>`).join('')}</div>`;
+  function bluffRender() {
+    const q = S.q, main = $('#blMain'); if (!q || q.type !== 'bluff' || !main) return;
+    const sec = myBluff(), cur = sec && sec.step === q.step && sec.k === q.k ? sec : null, sig = G.blSig || (G.blSig = {}), art = q.artist === me.pid;
+    $('#blStep').textContent = q.step === 'draw' ? `🎨 ${T('bluffSDraw')}` : q.step === 'fav' ? `⭐ ${T('bluffSFav')}` : `${T('bluffPic')} ${q.k + 1}/${q.n}`;
+    // Grundgerüst nur beim Schrittwechsel neu, sonst gingen Zeichnung und Text im Feld verloren
+    const key = `${q.step}|${q.k}`;
+    if (sig.key !== key) {
+      const was = sig.key; sig.key = key; sig.a = sig.b = null;
+      G.blSent = false; if (was && q.step === 'write') G.blDraft = '';
+      if (q.step === 'draw') {
+        main.innerHTML = `<div class="card bltask" id="blTask"></div><div class="drawmain"><div class="drawboard" id="drawBoard"><canvas id="drawCv"></canvas></div><div class="drawtools" id="drawTools"></div></div><div class="blbar" id="blBar"></div>`;
+        drawBind(); requestAnimationFrame(() => drawRepaint());
+      } else if (q.step === 'fav') main.innerHTML = `<h2 class="blhead">${T('bluffFavQ')}</h2><p class="blsub" id="blBar"></p><div class="blgal" id="blTask"></div>`;
+      else main.innerHTML = `<div class="blgrid"><div class="blwall">${blFrame(q.k, `${T('drawBy', { name: blName(q.artist) })} ${pById(q.artist)?.avatar || ''}`)}</div><div class="blside"><div id="blTask"></div><div id="blBar"></div></div></div>`;
+      if (was) { if (q.step === 'show') Sound.win(); else Sound.pop(); }
+      if (was && q.step !== 'draw') scrollTo({ top: 0 });
+      requestAnimationFrame(bluffPaint);
+    }
+    const put = (k, id, html) => { if (sig[k] === html) return false; sig[k] = html; $('#' + id).innerHTML = html; return true; };
+    if (q.step === 'draw') {
+      const inR = q.order.includes(me.pid), done = q.done.includes(me.pid);
+      put('a', 'blTask', !inR ? `<b>${T('bluffWatch')}</b>` : sec?.title ? `<small>${T('bluffYour')}</small><b>${esc(sec.title)}</b>` : `<b>…</b>`);
+      const ts = JSON.stringify([inR && !done, DR.tool]); if (sig.tools !== ts) { sig.tools = ts; drawToolsRender(inR && !done); }
+      $('#drawBoard').classList.toggle('mine', inR && !done);
+      if (put('b', 'blBar', (inR ? `<button class="btn ${done ? 'ghost' : 'primary'}" id="blDone">${done ? `✏️ ${T('bluffEdit')}` : `✓ ${T('bluffDone')}`}</button>` : '') + blWho(pid => q.order.includes(pid), q.done)) && inR)
+        $('#blDone').onclick = () => { if (!done && !DR.strokes.length) { toast('🎨 ' + T('bluffEmpty')); return; } drawFlush(); DR.cur = null; send({ t: 'guess', a: 'done', on: !done }); Sound.lock(); };
+      return;
+    }
+    const wait = (txt, done) => `<p class="blwait">${txt}</p>${blWho(pid => pid !== q.artist, done)}`;
+    if (q.step === 'write') {
+      const mine = cur?.fake;
+      if (put('a', 'blTask', art ? `<h2 class="blhead">${T('bluffYours')}</h2><p class="blsub">${T('bluffYoursSub')}</p><div class="blplate">${esc(sec?.title || '')}</div>`
+        : mine ? `<h2 class="blhead">${T('bluffHung')}</h2><div class="blplate">${esc(mine)}</div>`
+        : `<h2 class="blhead">${T('bluffWriteQ')}</h2><p class="blsub">${T(q.lang === 'tr' ? 'bluffWriteTr' : 'bluffWriteDe')}</p><form class="qinput" id="blForm" autocomplete="off"><input id="blIn" maxlength="${BL_LEN}" autocomplete="off" spellcheck="false" placeholder="${T('bluffPh')}" value="${esc(G.blDraft || '')}"><button class="btn primary" id="blSend">${T('bluffHang')}</button></form>`) && $('#blForm')) {
+        const i = $('#blIn'); i.oninput = () => { G.blDraft = i.value; };
+        if (matchMedia('(pointer: fine)').matches && !chatTyping()) setTimeout(() => $('#blIn')?.focus(), 60);
+        $('#blForm').onsubmit = e => {
+          e.preventDefault(); const txt = i.value.trim(); if (!txt || G.blSent) return;
+          G.blSent = true; i.disabled = true; $('#blSend').disabled = true; send({ t: 'guess', a: 'fake', txt });
+          // Keine Antwort (Verbindung gewackelt): wieder freigeben, Text bleibt stehen
+          setTimeout(() => { G.blSent = false; const x = $('#blIn'), b = $('#blSend'); if (x) x.disabled = false; if (b) b.disabled = false; }, 2500);
+        };
+      }
+      put('b', 'blBar', wait(T('bluffWroteN', { n: q.wrote.length }), q.wrote));
+    } else if (q.step === 'vote') {
+      const v = cur?.vote;
+      if (put('a', 'blTask', `<h2 class="blhead">${T(art ? 'bluffVoteArt' : 'bluffVoteQ')}</h2><div class="blopts">${(q.opts || []).map((o, i) => `<button class="blopt ${v === i ? 'sel' : ''} ${cur?.mine === i ? 'own' : ''}" data-o="${i}" ${art || !cur || v != null || cur.mine === i ? 'disabled' : ''}>${esc(o)}${cur?.mine === i ? `<small>${T('bluffOwn')}</small>` : ''}</button>`).join('')}</div>`))
+        $$('[data-o]').forEach(b => b.onclick = () => { $$('[data-o]').forEach(x => { x.disabled = true; }); b.classList.add('sel'); Sound.lock(); send({ t: 'guess', a: 'vote', n: +b.dataset.o }); });
+      put('b', 'blBar', wait(T('bluffVotedN', { n: q.voted.length }), q.voted));
+    } else if (q.step === 'show' && q.show) {
+      const list = q.show.opts.slice().sort((a, b) => !!a.real - !!b.real || a.votes.length - b.votes.length), dots = l => l.map(pid => `<i style="--pc:${pById(pid)?.color || '#888'}" title="${blName(pid)}">${pById(pid)?.avatar || ''}</i>`).join('');
+      put('a', 'blTask', `<h2 class="blhead">${T('bluffShowQ')}</h2><div class="blres">${list.map((o, i) => `<div class="blr ${o.real ? 'real' : ''}" style="animation-delay:${0.2 + i * 0.45}s"><b>${esc(o.txt)}</b><small>${o.real ? `✅ ${T('bluffReal')}` : o.house ? `🏛️ ${T('bluffHouse')}` : `🎭 ${T('bluffFakeBy', { who: o.by.map(blName).join(', ') })}`}</small><span class="blv">${o.votes.length ? dots(o.votes) : ''}</span></div>`).join('')}</div>`);
+      const g = Object.entries(q.show.gain).sort((a, b) => b[1] - a[1]);
+      if (put('b', 'blBar', `<div class="blgain">${g.map(([pid, n]) => `<span style="--pc:${pById(pid)?.color || '#888'}">${pById(pid)?.avatar || ''} ${blName(pid)} <b>+${n}</b></span>`).join('') || T('bluffNoPts')}</div>${isHost() ? `<button class="btn primary" id="blNext">${T('bluffNext')}</button>` : ''}`) && isHost()) $('#blNext').onclick = () => { if (H?.q?.type === 'bluff' && H.q.step === 'show') advance(); };
+    } else if (q.step === 'fav') {
+      const f = cur?.fav;
+      if (put('a', 'blTask', (q.arts || []).map((a, k) => `<button class="blpic ${f === a.pid ? 'sel' : ''}" data-f="${esc(a.pid)}" ${a.pid === me.pid || f || !cur ? 'disabled' : ''}>${blFrame(k)}<b>${esc(a.title)}</b><small>${pById(a.pid)?.avatar || ''} ${blName(a.pid)}${a.pid === me.pid ? ` ${T('you')}` : ''}</small></button>`).join(''))) {
+        bluffPaint(); requestAnimationFrame(bluffPaint);
+        $$('[data-f]').forEach(b => b.onclick = () => { $$('[data-f]').forEach(x => { x.disabled = true; }); b.classList.add('sel'); Sound.lock(); send({ t: 'guess', a: 'fav', target: b.dataset.f }); });
+      }
+      put('b', 'blBar', f ? T('spyVotedWait', { n: q.faved.length, m: S.players.filter(p => p.online).length }) : T('bluffFavSub'));
+    }
+  }
+  // Bild mit Titel als PNG sichern
+  function bluffSave(k, title) {
+    const cv = document.createElement('canvas'), W = 1000, Hp = 750; cv.width = W; cv.height = Hp + 90;
+    const ctx = cv.getContext('2d'); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, W, Hp + 90); ctx.lineCap = ctx.lineJoin = 'round';
+    for (const s of BL.arts[k] || []) {
+      const p = s.p; if (!p.length) continue;
+      ctx.strokeStyle = ctx.fillStyle = s.c; ctx.lineWidth = s.w; ctx.beginPath();
+      if (p.length === 2) { ctx.arc(p[0], p[1] * 0.75, s.w / 2, 0, 6.29); ctx.fill(); continue; }
+      ctx.moveTo(p[0], p[1] * 0.75); for (let i = 2; i < p.length; i += 2) ctx.lineTo(p[i], p[i + 1] * 0.75); ctx.stroke();
+    }
+    ctx.fillStyle = '#14251f'; ctx.fillRect(0, Hp, W, 90); ctx.fillStyle = '#f3d58a'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = '700 34px system-ui, sans-serif'; ctx.fillText(title, W / 2, Hp + 46, W - 40);
+    const a = document.createElement('a'); a.href = cv.toDataURL('image/png'); a.download = `bluff-clash-${k + 1}.png`; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function renderBluffReveal() {
+    const R = S.reveal;
+    const rows = R.res.map((r, i) => {
+      const p = pById(r.pid); if (!p) return '';
+      const mv = r.move > 0 ? `<i class="up">▲${r.move}</i>` : r.move < 0 ? `<i class="down">▼${-r.move}</i>` : '';
+      return `<div class="rrow ${p.pid === me.pid ? 'me' : ''}" style="--pc:${p.color};animation-delay:${0.3 + i * 0.08}s">
+        <div class="rk">${i + 1}</div><div class="ra">${p.avatar}</div>
+        <div class="rn"><b>${esc(p.name)}</b><div class="tags">${r.crown ? `<span class="tag crown">⭐ ${T('bluffBest')}</span>` : ''}${r.fooled ? `<span class="tag">🎭 ${T('bluffFooledN', { n: r.fooled })}</span>` : ''}</div></div>
+        <div class="rg ${r.right ? 'ok' : 'no'}">✅ ${r.right}</div>
+        <div class="rp">+${r.pts}</div><div class="rt">${r.total}${mv}</div></div>`;
+    }).join('');
+    app().innerHTML = `
+      <section class="screen reveal bluffrev">
+        <div class="gamebar"><div class="pill">${T('round')} <b>${S.round}</b> / ${S.total}</div><div class="pill bluffbrand">🖼️ BLUFF CLASH</div>${timerHtml()}</div>
+        <div class="card results">
+          <div class="rrow head"><div class="rk">#</div><div class="ra"></div><div class="rn">${T('thPlayer')}</div><div class="rg">${T('bluffRightT')}</div><div class="rp">${T('thPoints')}</div><div class="rt">${T('thTotal')}</div></div>
+          ${rows}
+        </div>
+        ${R.arts.length ? `<h2 class="blhead">${T('bluffGallery')}</h2><div class="blgal">${R.arts.map((a, k) => `<div class="blpic">${blFrame(k)}<b>${esc(a.title)}</b><small>${pById(a.pid)?.avatar || ''} ${blName(a.pid)}${a.fav ? ` · ⭐ ${a.fav}` : ''}</small><button class="btn blsave" data-sv="${k}">⬇️ ${T('bluffSave')}</button></div>`).join('')}</div>` : `<p class="hint">${T('bluffNone')}</p>`}
+        <div class="reveal-foot" id="revealFoot"></div>
+      </section>`;
+    $$('[data-sv]').forEach(b => b.onclick = () => bluffSave(+b.dataset.sv, R.arts[+b.dataset.sv].title));
+    if (R.arts.length && BL.id !== R.id) send({ t: 'art' });
+    bluffPaint(); requestAnimationFrame(bluffPaint); Sound.win();
+    renderRevealFooter();
+  }
+  function bluffAwards(F, award, mostWins) {
+    const W = F.bluff || {}, top = k => { const e = Object.entries(W).sort((a, b) => b[1][k] - a[1][k])[0]; return e && e[1][k] > 0 ? { pid: e[0], n: e[1][k] } : null; };
+    return [['fooled', '🎭', 'bluffAwF'], ['right', '🔎', 'bluffAwR'], ['fav', '🎨', 'bluffAwA']].map(([k, e, t]) => { const x = top(k); return x ? award(e, T(t), x, T(t + 'X', { n: x.n })) : ''; }).join('') +
       (mostWins && mostWins.wins ? award('👑', T('king'), { pid: mostWins.pid }, T('kingText', { n: mostWins.wins })) : '');
   }
 

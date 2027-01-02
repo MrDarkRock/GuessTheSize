@@ -103,6 +103,20 @@
     const g = drawGuessers();
     if (q.step === 'draw' && g.length && g.every(p => q.got[p.pid])) { clearTimeout(H.timer); H.timer = setTimeout(endDrawRound, 900); }
   }
+  // Punkte vom Zeichner prüfen und anhängen (auch für Bluff Clash)
+  function strokeIn(strokes, d) {
+    const p = Array.isArray(d.p) ? d.p.slice(0, 400).map(v => clamp(Math.round(+v) || 0, 0, 1000)) : [];
+    if (!p.length || p.length % 2) return null;
+    let s = strokes[strokes.length - 1];
+    if (!s || s.id !== d.id) {
+      if (strokes.length > 1500) return null;
+      s = { id: String(d.id).slice(0, 12), c: DRAW_COLORS.includes(d.c) ? d.c : '#111111', w: DRAW_SIZES.includes(+d.w) || +d.w === 60 ? +d.w : 6, p: [] };
+      strokes.push(s);
+    }
+    if (s.p.length > 20000) return null;
+    s.p.push(...p);
+    return { s, p };
+  }
   function drawIn(pid, d) {
     const q = H.q;
     if (d.a === 'sync') return drawSecrets(pid);
@@ -110,16 +124,8 @@
       if (d.a === 'choose' && q.step === 'choose') return drawChoose(clamp(Math.floor(+d.n) || 0, 0, 2));
       if (q.step !== 'draw') return;
       if (d.a === 'pts') {
-        const p = Array.isArray(d.p) ? d.p.slice(0, 400).map(v => clamp(Math.round(+v) || 0, 0, 1000)) : [];
-        if (!p.length || p.length % 2) return;
-        let s = q.strokes[q.strokes.length - 1];
-        if (!s || s.id !== d.id) {
-          if (q.strokes.length > 1500) return;
-          s = { id: String(d.id).slice(0, 12), c: DRAW_COLORS.includes(d.c) ? d.c : '#111111', w: DRAW_SIZES.includes(+d.w) || +d.w === 60 ? +d.w : 6, p: [] };
-          q.strokes.push(s);
-        }
-        if (s.p.length > 20000) return;
-        s.p.push(...p);
+        const r = strokeIn(q.strokes, d); if (!r) return;
+        const { s, p } = r;
         return drawCast({ t: 'draw', k: 'pts', id: s.id, c: s.c, w: s.w, p });
       }
       if (d.a === 'undo') { q.strokes.pop(); return drawCast({ t: 'draw', k: 'all', id: q.id, strokes: q.strokes }); }
@@ -247,6 +253,8 @@
     requestAnimationFrame(drawRepaint);
   }
   const isDrawer = () => S?.q?.drawer === me.pid;
+  const canPaint = () => (S?.q?.type === 'bluff' ? blDrawing() : isDrawer() && S.q.step === 'draw');
+  const paintRefresh = () => (S?.q?.type === 'bluff' ? bluffRender() : drawRender());
   function drawRender(force) {
     const q = S.q; if (!q || q.type !== 'draw' || !$('#drawFeed')) return;
     const sec = myDraw(), drawer = isDrawer(), got = q.got.includes(me.pid), sig = G.dsig || (G.dsig = {});
@@ -318,24 +326,24 @@
         <button class="dsz ${eraser ? 'on' : ''}" data-er="1" title="${T('drawEraser')}">🧽</button>
         <button class="dsz" data-undo="1" title="${T('drawUndo')}">↶</button>
         <button class="dsz" data-clear="1" title="${T('drawClear')}">🗑️</button></div>`;
-    $$('[data-c]', t).forEach(b => b.onclick = () => { DR.tool = { c: b.dataset.c, w: DR.tool.c === 'eraser' ? 6 : DR.tool.w }; drawRender(); });
-    $$('[data-w]', t).forEach(b => b.onclick = () => { DR.tool = { c: DR.tool.c === 'eraser' ? '#111111' : DR.tool.c, w: +b.dataset.w }; drawRender(); });
-    $('[data-er]', t).onclick = () => { DR.tool = { c: 'eraser', w: 60 }; drawRender(); };
+    $$('[data-c]', t).forEach(b => b.onclick = () => { DR.tool = { c: b.dataset.c, w: DR.tool.c === 'eraser' ? 6 : DR.tool.w }; paintRefresh(); });
+    $$('[data-w]', t).forEach(b => b.onclick = () => { DR.tool = { c: DR.tool.c === 'eraser' ? '#111111' : DR.tool.c, w: +b.dataset.w }; paintRefresh(); });
+    $('[data-er]', t).onclick = () => { DR.tool = { c: 'eraser', w: 60 }; paintRefresh(); };
     $('[data-undo]', t).onclick = () => { DR.strokes.pop(); drawRepaint(); send({ t: 'guess', a: 'undo' }); };
     $('[data-clear]', t).onclick = () => { if (!DR.strokes.length) return; DR.strokes = []; drawRepaint(); send({ t: 'guess', a: 'clear' }); Sound.pop(); };
   }
   // Zeichnen mit Maus, Stift oder Finger; Punkte gesammelt alle 50 ms an den Host
   function drawBind() {
     const cv = $('#drawCv'), form = $('#drawForm'), inp = $('#drawIn');
-    inp.oninput = () => { G.drawDraft = inp.value; };
-    form.onsubmit = e => {
+    if (form) inp.oninput = () => { G.drawDraft = inp.value; };
+    if (form) form.onsubmit = e => {
       e.preventDefault();
       const txt = inp.value.trim(); if (!txt || inp.disabled) return;
       send({ t: 'guess', a: 'guess', txt }); inp.value = ''; G.drawDraft = '';
     };
     const pt = e => { const r = cv.getBoundingClientRect(); return [clamp(Math.round((e.clientX - r.left) / r.width * 1000), 0, 1000), clamp(Math.round((e.clientY - r.top) / r.height * 1000), 0, 1000)]; };
     cv.addEventListener('pointerdown', e => {
-      if (!isDrawer() || S.q.step !== 'draw') return;
+      if (!canPaint()) return;
       e.preventDefault(); cv.setPointerCapture?.(e.pointerId);
       const c = DR.tool.c === 'eraser' ? '#ffffff' : DR.tool.c, w = DR.tool.c === 'eraser' ? 60 : DR.tool.w;
       DR.cur = { id: Date.now().toString(36).slice(-5) + (++DR.n), c, w, p: [] };
@@ -343,7 +351,7 @@
       drawAdd(pt(e));
     });
     cv.addEventListener('pointermove', e => {
-      if (!DR.cur || !isDrawer() || S.q.step !== 'draw') return;
+      if (!DR.cur || !canPaint()) return;
       e.preventDefault();
       const [x, y] = pt(e), p = DR.cur.p;
       if (Math.abs(p[p.length - 2] - x) + Math.abs(p[p.length - 1] - y) < 3) return;
@@ -387,9 +395,9 @@
     const ctx = drawCtx(cv); if (!ctx) return;
     ctx.canvas._fresh = false;
     ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, ctx.canvas.width, ctx.canvas.height);
-    for (const s of DR.strokes) { if (s.p.length) drawSeg(s, 0, cv); }
+    for (const s of cv._strokes || DR.strokes) { if (s.p.length) drawSeg(s, 0, cv); }
   }
-  addEventListener('resize', () => { if ($('#drawCv')) drawRepaint(); if ($('#drawRevCv')) drawRepaint($('#drawRevCv')); });
+  addEventListener('resize', () => { if ($('#drawCv')) drawRepaint(); if ($('#drawRevCv')) drawRepaint($('#drawRevCv')); bluffPaint(); });
 
   function renderDrawReveal() {
     const R = S.reveal, dp = pById(R.drawer), name = pid => esc(pById(pid)?.name || '?');
